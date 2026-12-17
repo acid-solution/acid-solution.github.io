@@ -1,4 +1,5 @@
 import type {
+	CommentConfig,
 	ExpressiveCodeConfig,
 	LicenseConfig,
 	NavBarConfig,
@@ -8,34 +9,39 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Fuwari",
-	subtitle: "Demo Site",
-	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	title: "酸溶液",
+	subtitle: "记录灵感",
+	description: "记录周报、技术学习、算法题解、科研探索和求职复盘。",
+	lang: "zh_CN",
 	themeColor: {
-		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
-		fixed: false, // Hide the theme color picker for visitors
+		hue: 165, // 青绿色，接近旧站的强调色。访客可以在右上角的面板里自行调整
+		fixed: false, // 是否隐藏访客的主题色选择器
 	},
 	banner: {
 		enable: false,
-		src: "assets/images/demo-banner.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
+		src: "", // 相对 /src 目录；以 '/' 开头时相对 /public 目录
+		position: "center", // 等同于 object-position，只支持 'top'、'center'、'bottom'
 		credit: {
-			enable: false, // Display the credit text of the banner image
-			text: "", // Credit text to be displayed
-			url: "", // (Optional) URL link to the original artwork or artist's page
+			enable: false, // 是否显示横幅图片的出处文字
+			text: "",
+			url: "",
 		},
 	},
 	toc: {
-		enable: true, // Display the table of contents on the right side of the post
-		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
+		enable: true, // 在文章右侧显示目录
+		depth: 3, // 目录显示的最大标题层级，1 到 3
 	},
+	// 沿用旧站的图标，路径相对 /public 目录
 	favicon: [
-		// Leave this array empty to use the default favicon
-		// {
-		//   src: '/favicon/icon.png',    // Path of the favicon, relative to the /public directory
-		//   theme: 'light',              // (Optional) Either 'light' or 'dark', set only if you have different favicons for light and dark mode
-		//   sizes: '32x32',              // (Optional) Size of the favicon, set only if you have favicons of different sizes
-		// }
+		{ src: "/assets/img/favicons/favicon.svg", sizes: "any" },
+		{ src: "/assets/img/favicons/favicon-96x96.png", sizes: "96x96" },
+		{ src: "/assets/img/favicons/favicon-32x32.png", sizes: "32x32" },
+		{ src: "/assets/img/favicons/favicon-16x16.png", sizes: "16x16" },
+		{
+			src: "/assets/img/favicons/apple-touch-icon.png",
+			rel: "apple-touch-icon",
+			sizes: "180x180",
+		},
 	],
 };
 
@@ -46,45 +52,52 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		{
 			name: "GitHub",
-			url: "https://github.com/saicaca/fuwari", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
+			url: "https://github.com/acid-solution", // 站内链接不要带 base 路径，会自动补上
+			external: true, // 显示外链图标，并在新标签页打开
 		},
 	],
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/demo-avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Lorem Ipsum",
-	bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+	avatar: "assets/images/acid.jpg", // 相对 /src 目录；以 '/' 开头时相对 /public 目录
+	name: "acid",
+	bio: siteConfig.description,
 	links: [
 		{
-			name: "Twitter",
-			icon: "fa6-brands:twitter", // Visit https://icones.js.org/ for icon codes
-			// You will need to install the corresponding icon set if it's not already included
-			// `pnpm add @iconify-json/<icon-set-name>`
-			url: "https://twitter.com",
-		},
-		{
-			name: "Steam",
-			icon: "fa6-brands:steam",
-			url: "https://store.steampowered.com",
-		},
-		{
 			name: "GitHub",
-			icon: "fa6-brands:github",
-			url: "https://github.com/saicaca/fuwari",
+			icon: "fa6-brands:github", // 图标代码见 https://icones.js.org/
+			url: "https://github.com/acid-solution",
+		},
+		{
+			name: "Email",
+			icon: "fa6-regular:envelope",
+			url: "mailto:acidsolution233@gmail.com",
 		},
 	],
 };
 
 export const licenseConfig: LicenseConfig = {
-	enable: true,
+	// 旧站的文章页不显示许可协议，这里保持一致
+	enable: false,
 	name: "CC BY-NC-SA 4.0",
 	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
 
+export const commentConfig: CommentConfig = {
+	enable: true,
+	// 与旧站 _config.yml 里的 giscus 配置完全相同，参数说明见 https://giscus.app/zh-CN
+	repo: "acid-solution/acid-solution.github.io",
+	repoId: "R_kgDORpX_Ow",
+	category: "Announcements",
+	categoryId: "DIC_kwDORpX_O84C7Vn0",
+	// 旧评论是按页面标题关联的，页面标题必须保持“文章标题 | 酸溶液”的格式，否则旧评论不会被带过来
+	mapping: "title",
+	reactionsEnabled: true,
+	lang: "zh-CN",
+};
+
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	// Note: Some styles (such as background color) are being overridden, see the astro.config.mjs file.
-	// Please select a dark theme, as this blog theme currently only supports dark background color
+	// 注意：部分样式（如背景色）在 astro.config.mjs 里被覆盖了
+	// 请选择一个深色主题，这个博客主题目前只支持深色代码块背景
 	theme: "github-dark",
 };

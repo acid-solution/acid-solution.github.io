@@ -1,9 +1,17 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+> 宇宙虽有其起源，却没有终结。无限。<br>
+> 星球虽也有起源，却因其自身之力走向毁灭。有限。<br>
+> 智人最为愚昧有史可鉴。<br>
+> 海生之鱼不知有陆。<br>
+> 若其有智亦趋毁灭。
 
-::github{repo="saicaca/fuwari"}
+<p class="text-sm opacity-60">——<a href="https://steinsgate.jp/">《STEINS;GATE（命运石之门）》</a> · 开场独白</p>
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+---
+
+> 丘の前には君がいて随分久しいねって、笑いながら顔を寄せて<br>
+> さぁ、二人で行こうって言うんだ<br>
+> ラップランドの納屋の下<br>
+> ガムラスタンの古通り<br>
+> 夏草が邪魔をする
+
+<p class="text-sm opacity-60">——ヨルシカ《<a href="https://yorushika.com/lyrics/detail/31/">ノーチラス</a>》 · 词曲：n-buna</p>

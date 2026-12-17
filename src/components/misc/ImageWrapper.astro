@@ -29,9 +29,15 @@ const isPublic = src.startsWith("/");
 // biome-ignore lint/suspicious/noImplicitAnyLet: <check later>
 let img;
 if (isLocal) {
-	const files = import.meta.glob<ImageMetadata>("../../**", {
-		import: "default",
-	});
+	// Only image files. A catch-all glob used to live here, and Vite turns every
+	// stylesheet matched by a glob into a side-effect import, so the CSS under
+	// src/styles was being loaded by accident. It is now imported by Layout.astro.
+	const files = import.meta.glob<ImageMetadata>(
+		"../../**/*.{jpg,jpeg,png,webp,avif,gif,svg}",
+		{
+			import: "default",
+		},
+	);
 	let normalizedPath = path
 		.normalize(path.join("../../", basePath, src))
 		.replace(/\\/g, "/");

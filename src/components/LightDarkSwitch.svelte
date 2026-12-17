@@ -14,6 +14,11 @@ import type { LIGHT_DARK_MODE } from "@/types/config.ts";
 const seq: LIGHT_DARK_MODE[] = [LIGHT_MODE, DARK_MODE, AUTO_MODE];
 let mode: LIGHT_DARK_MODE = $state(AUTO_MODE);
 
+// This component takes no props. Declaring an open props type on purpose: Svelte
+// types a runes-mode component without props as `Record<string, never>`, which
+// makes `astro check` reject the `client:only` directive used in Navbar.astro.
+let _props: Record<string, unknown> = $props();
+
 onMount(() => {
 	mode = getStoredTheme();
 	const darkModePreference = window.matchMedia("(prefers-color-scheme: dark)");

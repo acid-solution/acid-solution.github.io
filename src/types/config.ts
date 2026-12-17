@@ -3,6 +3,7 @@ import type { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
 export type SiteConfig = {
 	title: string;
 	subtitle: string;
+	description: string;
 
 	lang:
 		| "en"
@@ -40,8 +41,20 @@ export type SiteConfig = {
 
 export type Favicon = {
 	src: string;
+	rel?: "icon" | "apple-touch-icon" | "shortcut icon";
 	theme?: "light" | "dark";
 	sizes?: string;
+};
+
+export type CommentConfig = {
+	enable: boolean;
+	repo: string;
+	repoId: string;
+	category: string;
+	categoryId: string;
+	mapping: string;
+	reactionsEnabled: boolean;
+	lang: string;
 };
 
 export enum LinkPreset {

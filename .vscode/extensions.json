@@ -1,3 +1,9 @@
 {
-  "recommendations": ["biomejs.biome", "astro-build.astro-vscode"]
+  "recommendations": [
+    "astro-build.astro-vscode",
+    "biomejs.biome",
+    "yzhang.markdown-all-in-one",
+    "ms-python.python",
+    "ms-vscode-remote.remote-containers"
+  ]
 }

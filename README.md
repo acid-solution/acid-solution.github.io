@@ -1,99 +1,75 @@
-# 🍥Fuwari  
-![Node.js >= 20](https://img.shields.io/badge/node.js-%3E%3D20-brightgreen) 
-![pnpm >= 9](https://img.shields.io/badge/pnpm-%3E%3D9-blue) 
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-saicaca%2Ffuwari-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/saicaca/fuwari)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_shield&issueType=license)
+# 酸溶液
 
-A static blog template built with [Astro](https://astro.build).
+个人博客，地址是 <https://acid-solution.github.io>。基于 [Astro](https://astro.build) 和 [Fuwari](https://github.com/saicaca/fuwari) 主题，推送到 `main` 后由 GitHub Actions 自动部署。根目录的 `LICENSE` 是 Fuwari 的 MIT 许可声明，沿用主题代码需要保留它。
 
-[**🖥️ Live Demo (Vercel)**](https://fuwari.vercel.app)
+2026 年 12 月从 Jekyll（Chirpy 主题）迁移过来，全部 32 篇文章的地址保持不变。
 
-![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+## 环境
 
-🌏 README in
-[**中文**](https://github.com/saicaca/fuwari/blob/main/docs/README.zh-CN.md) /
-[**日本語**](https://github.com/saicaca/fuwari/blob/main/docs/README.ja.md) /
-[**한국어**](https://github.com/saicaca/fuwari/blob/main/docs/README.ko.md) /
-[**Español**](https://github.com/saicaca/fuwari/blob/main/docs/README.es.md) /
-[**ไทย**](https://github.com/saicaca/fuwari/blob/main/docs/README.th.md) /
-[**Tiếng Việt**](https://github.com/saicaca/fuwari/blob/main/docs/README.vi.md) /
-[**Bahasa Indonesia**](https://github.com/saicaca/fuwari/blob/main/docs/README.id.md) (Provided by the community and may not always be up-to-date)
+- Node.js 22 或更高
+- pnpm（项目锁定 9.x）。没有全局安装的话，可以用 Node 自带的 corepack：`corepack pnpm install`
+- Python 3（可选，只用于两个写文章的辅助脚本）
 
-## ✨ Features
-
-- [x] Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com)
-- [x] Smooth animations and page transitions
-- [x] Light / dark mode
-- [x] Customizable theme colors & banner
-- [x] Responsive design
-- [x] Search functionality with [Pagefind](https://pagefind.app/)
-- [x] [Markdown extended features](https://github.com/saicaca/fuwari?tab=readme-ov-file#-markdown-extended-syntax)
-- [x] Table of contents
-- [x] RSS feed
-
-## 🚀 Getting Started
-
-1. Create your blog repository:
-    - [Generate a new repository](https://github.com/saicaca/fuwari/generate) from this template or fork this repository.
-    - Or run one of the following commands:
-       ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-       ```
-2. To edit your blog locally, clone your repository, run `pnpm install` to install dependencies.
-    - Install [pnpm](https://pnpm.io) `npm install -g pnpm` if you haven't.
-3. Edit the config file `src/config.ts` to customize your blog.
-4. Run `pnpm new-post <filename>` to create a new post and edit it in `src/content/posts/`.
-5. Deploy your blog to Vercel, Netlify, GitHub Pages, etc. following [the guides](https://docs.astro.build/en/guides/deploy/). You need to edit the site configuration in `astro.config.mjs` before deployment.
-
-## 📝 Frontmatter of Posts
-
-```yaml
----
-title: My First Blog Post
-published: 2023-09-09
-description: This is the first post of my new Astro blog.
-image: ./cover.jpg
-tags: [Foo, Bar]
-category: Front-end
-draft: false
-lang: jp      # Set only if the post's language differs from the site's language in `config.ts`
----
+```sh
+corepack pnpm install        # 安装依赖
+corepack pnpm dev            # 本地预览 http://localhost:4321，保存后自动刷新
+corepack pnpm build          # 完整构建到 dist/，并检查每篇文章都有正文
+corepack pnpm preview        # 预览构建结果
 ```
 
-## 🧩 Markdown Extended Syntax
+已经全局安装了 pnpm 的话，把 `corepack pnpm` 换成 `pnpm` 即可。
 
-In addition to Astro's default support for [GitHub Flavored Markdown](https://github.github.com/gfm/), several extra Markdown features are included:
+## 写文章
 
-- Admonitions ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- GitHub repository cards ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- Enhanced code blocks with Expressive Code ([Preview](https://fuwari.vercel.app/posts/expressive-code/) / [Docs](https://expressive-code.com/))
+文章放在 `src/content/posts/`，**文件名就是文章地址**：`hello-world.md` 对应 `/posts/hello-world/`（Astro 会把地址转成小写）。
 
-## ⚡ Commands
+```markdown
+---
+title: 文章标题
+published: 2026-12-06
+description: 一两句话的摘要，显示在列表和搜索结果里
+tags: [Go, 面试]
+category: 周报
+---
 
-All commands are run from the root of the project, from a terminal:
+正文
+```
 
-| Command                    | Action                                              |
-|:---------------------------|:----------------------------------------------------|
-| `pnpm install`             | Installs dependencies                               |
-| `pnpm dev`                 | Starts local dev server at `localhost:4321`         |
-| `pnpm build`               | Build your production site to `./dist/`             |
-| `pnpm preview`             | Preview your build locally, before deploying        |
-| `pnpm check`               | Run checks for errors in your code                  |
-| `pnpm format`              | Format your code using Biome                        |
-| `pnpm new-post <filename>` | Create a new post                                   |
-| `pnpm astro ...`           | Run CLI commands like `astro add`, `astro check`    |
-| `pnpm astro --help`        | Get help using the Astro CLI                        |
+| 字段 | 说明 |
+| --- | --- |
+| `title`、`published` | 必填。缺了任何一个，整站构建会失败 |
+| `description` | 可选。不写时自动取正文第一段 |
+| `tags` | 可选，列表。点击标签会跳到归档页筛选 |
+| `category` | 可选。首页的分栏和侧栏按它归类 |
+| `updated` | 可选。写了会在文章页显示“更新于” |
+| `draft` | 可选，`true` 时线上不发布，本地预览仍然可见 |
+| `slug` | 可选，用来固定地址。只在地址不能由文件名直接得到时才需要 |
 
-## ✏️ Contributing
+写作时注意：
 
-Check out the [Contributing Guide](https://github.com/saicaca/fuwari/blob/main/CONTRIBUTING.md) for details on how to contribute to this project.
+- 图片和下载文件放在 `public/` 下，用以 `/` 开头的路径引用，例如 `![说明](/assets/img/xxx.png)`。
+- 链接其他文章直接写地址：`[标题](/posts/文件名/)`。
+- 代码块要显示文件名时写成 <code>```go title="main.go"</code>，引号用英文半角。
+- 行内公式用 `$...$`，由 KaTeX 渲染。
 
-## 📄 License
+两个辅助脚本（在仓库根目录运行）：
 
-This project is licensed under the MIT License.
+- `python 新建笔记.py`：按提示生成一篇新文章。
+- `python 新建笔记的检查.py`：检查最近修改的文章，也可以在后面指定文件。它会核对站内链接和图片是否真实存在。
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_large&issueType=license)
+VS Code 里对应的任务是“Start dev server”“Build site”“Check latest post”。
+
+## 改站点
+
+几乎都在 `src/config.ts`：站点标题和描述、默认主题色、导航栏、头像和社交链接、favicon、评论设置。
+
+- 首页的分栏顺序在 `src/pages/index.astro` 顶部的 `homeSections`。
+- 评论用的是 giscus，组件是 `src/components/Comments.astro`。评论按**页面标题**关联，所以 `src/layouts/Layout.astro` 里标题的分隔符要保持 ` | `。
+- 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
+
+## 两条路径说明
+
+这个主题有两处和上游模板不同，升级 Fuwari 时留意不要被覆盖：
+
+1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
+2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。

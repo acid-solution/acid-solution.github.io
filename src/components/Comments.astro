@@ -1,0 +1,93 @@
+---
+/**
+ * giscus comments, loaded on demand under every post.
+ *
+ * Fuwari no longer ships a comment system, so this is a small custom component.
+ * The settings come from `commentConfig` in src/config.ts and are handed to the
+ * script through data attributes, because the script is bundled once per visit
+ * while the markup is replaced on every swup navigation.
+ */
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { commentConfig } from "../config";
+---
+
+{
+	commentConfig.enable && (
+		<section id="comment-section" class="card-base px-6 md:px-9 pt-6 pb-8 mb-4 onload-animation" aria-label={i18n(I18nKey.comments)}>
+			<div class="font-bold text-xl text-75 mb-3 transition">{i18n(I18nKey.comments)}</div>
+			<div
+				id="giscus-container"
+				data-repo={commentConfig.repo}
+				data-repo-id={commentConfig.repoId}
+				data-category={commentConfig.category}
+				data-category-id={commentConfig.categoryId}
+				data-mapping={commentConfig.mapping}
+				data-lang={commentConfig.lang}
+				data-reactions-enabled={commentConfig.reactionsEnabled ? "1" : "0"}
+			/>
+		</section>
+	)
+}
+
+<script>
+	const GISCUS_ORIGIN = "https://giscus.app";
+
+	type GiscusOptions = Record<string, string | undefined>;
+
+	const toCamelCase = (name: string) => name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+
+	function currentGiscusTheme(): string {
+		return document.documentElement.classList.contains("dark") ? "dark" : "light";
+	}
+
+	function loadComments(): void {
+		const container = document.getElementById("giscus-container");
+		// The container is replaced on every page visit, so a child means giscus is already in.
+		if (!container || container.firstElementChild) return;
+
+		const options: GiscusOptions = container.dataset;
+		const script = document.createElement("script");
+		script.src = `${GISCUS_ORIGIN}/client.js`;
+		script.async = true;
+		script.crossOrigin = "anonymous";
+		script.setAttribute("data-theme", currentGiscusTheme());
+		script.setAttribute("data-loading", "lazy");
+		for (const name of ["repo", "repo-id", "category", "category-id", "mapping", "lang", "reactions-enabled"]) {
+			const value = options[toCamelCase(name)];
+			if (value !== undefined) {
+				script.setAttribute(`data-${name}`, value);
+			}
+		}
+		container.appendChild(script);
+	}
+
+	// Keep the comment iframe in step with the site's own light/dark switch.
+	function syncGiscusTheme(): void {
+		const theme = currentGiscusTheme();
+		for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe.giscus-frame")) {
+			frame.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, GISCUS_ORIGIN);
+		}
+	}
+
+	// The site uses swup for client-side navigation. Its global type is wrong,
+	// so describe the little bit that is used here.
+	type SwupLike = { hooks: { on: (name: string, handler: () => void) => void } };
+	const getSwup = () => (window as unknown as { swup?: SwupLike }).swup;
+
+	const setup = () => {
+		// `page:view` fires after the new page content has been swapped in.
+		getSwup()?.hooks.on("page:view", loadComments);
+	};
+
+	loadComments();
+	new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["class"],
+	});
+	if (getSwup()) {
+		setup();
+	} else {
+		document.addEventListener("swup:enable", setup);
+	}
+</script>

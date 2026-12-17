@@ -13,10 +13,12 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "biomejs.biome"
   },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "quickfix.biome": "always",
     "source.organizeImports.biome": "always"
-  },
-  "frontMatter.dashboard.openOnStart": false
+  }
 }

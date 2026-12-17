@@ -1,0 +1,26 @@
+// 如果使用 VS Code 的开发容器：Node 22 + 项目锁定的 pnpm 版本
+{
+  "name": "Astro blog",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "postCreateCommand": "sudo corepack enable && pnpm install --frozen-lockfile",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      },
+      "extensions": [
+        // Astro 语言支持
+        "astro-build.astro-vscode",
+        // 代码格式化和检查
+        "biomejs.biome",
+        "EditorConfig.EditorConfig",
+        // 写文章
+        "yzhang.markdown-all-in-one",
+        "ms-python.python",
+        // Git
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}
