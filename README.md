@@ -1,43 +1,79 @@
-# Chirpy Starter
+# 酸溶液
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+个人博客，地址是 <https://acid-solution.github.io>。基于 [Astro](https://astro.build) 和 [Fuwari](https://github.com/saicaca/fuwari) 主题，推送到 `main` 后由 GitHub Actions 自动部署。根目录的 `LICENSE` 是 Fuwari 的 MIT 许可声明，沿用主题代码需要保留它。
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+2026 年 12 月从 Jekyll（Chirpy 主题）迁移过来，全部 32 篇文章的地址保持不变。
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+## 环境
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+- Node.js 22 或更高
+- pnpm（项目锁定 9.x）。没有全局安装的话，可以用 Node 自带的 corepack：`corepack pnpm install`
+- Python 3（可选，只用于两个写文章的辅助脚本）
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```sh
+corepack pnpm install        # 安装依赖
+corepack pnpm dev            # 本地预览 http://localhost:4321，保存后自动刷新
+corepack pnpm build          # 完整构建到 dist/，并检查每篇文章都有正文
+corepack pnpm preview        # 预览构建结果
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+已经全局安装了 pnpm 的话，把 `corepack pnpm` 换成 `pnpm` 即可。
 
-## Usage
+## 写文章
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+文章放在 `src/content/posts/`，**文件名就是文章地址**：`hello-world.md` 对应 `/posts/hello-world/`（Astro 会把地址转成小写）。
 
-## Contributing
+```markdown
+---
+title: 文章标题
+published: 2026-12-06
+description: 一两句话的摘要，显示在列表和搜索结果里
+tags: [Go, 面试]
+category: 周报
+---
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+正文
+```
 
-## License
+| 字段 | 说明 |
+| --- | --- |
+| `title`、`published` | 必填。缺了任何一个，整站构建会失败 |
+| `description` | 可选。不写时自动取正文第一段 |
+| `tags` | 可选，列表。点击标签会跳到归档页筛选 |
+| `category` | 可选。首页的分栏和侧栏按它归类 |
+| `updated` | 可选。写了会在文章页显示“更新于” |
+| `draft` | 可选，`true` 时线上不发布，本地预览仍然可见 |
+| `slug` | 可选，用来固定地址。只在地址不能由文件名直接得到时才需要 |
 
-This work is published under [MIT][mit] License.
+写作时注意：
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+- 图片和下载文件放在 `public/` 下，用以 `/` 开头的路径引用，例如 `![说明](/assets/img/xxx.png)`。
+- 链接其他文章直接写地址：`[标题](/posts/文件名/)`。
+- 代码块要显示文件名时写成 <code>```go title="main.go"</code>，引号用英文半角。
+- 行内公式用 `$...$`，由 KaTeX 渲染。
+- 加粗和删除线可以紧贴中文标点写，例如 `**名词（English）**说明`、`~~“旧说法”~~已经过时`。
+
+两个辅助脚本（在仓库根目录运行）：
+
+- `python 新建笔记.py`：按提示生成一篇新文章。
+- `python 新建笔记的检查.py`：检查最近修改的文章，也可以在后面指定文件。它会核对站内链接和图片是否真实存在。
+
+VS Code 里对应的任务是“Start dev server”“Build site”“Check latest post”。
+
+主题自带的 `corepack pnpm new-post <文件名>` 也还在，它只会用文件名当标题生成一个空文章，分类、标签都要自己补。
+
+## 改站点
+
+几乎都在 `src/config.ts`：站点标题和描述、默认主题色、导航栏、头像和社交链接、favicon、评论设置。
+
+- 首页的分栏顺序在 `src/pages/index.astro` 顶部的 `homeSections`。
+- 评论用的是 giscus，组件是 `src/components/Comments.astro`。评论按**页面标题**关联，所以 `src/layouts/Layout.astro` 里标题的分隔符要保持 ` | `。
+- 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
+
+## 三处和上游模板不同的地方
+
+这个主题有三处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
+
+1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
+2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。
+3. 中文里紧贴标点的加粗和删除线，靠 `astro.config.mjs` 里的两个插件：`remark-cjk-friendly` 和 `remark-cjk-friendly-gfm-strikethrough`。按 CommonMark 的规则，`**` 内侧是标点、外侧是汉字时不算闭合，`**名词（English）**说明` 会原样显示出星号（旧站用的 kramdown 没有这条限制，迁移时有一篇文章的 11 处加粗因此失效）。这两个插件放宽了这一条，只影响中文、日文、韩文。它们要挂在纯 JavaScript 的解析器上，而 Astro 6.4 起默认改用 Rust 实现（Sätteri），升级到那个版本后要继续使用 `@astrojs/markdown-remark`，否则加粗会失效但不报错。`scripts/check-build.mjs` 发现正文里残留 `**` 时会给出提醒。

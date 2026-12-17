@@ -14,3 +14,23 @@
 *.png binary
 *.jpg binary
 *.ico binary
+
+# Keep source files as LF on every platform. Biome reports CRLF as a formatting
+# error, so without this a Windows checkout (core.autocrlf=true) fails locally
+# while CI on Linux passes. Git patterns do not expand braces, so every
+# extension is listed on its own line.
+*.ts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.astro text eol=lf
+*.svelte text eol=lf
+*.css text eol=lf
+*.styl text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.py text eol=lf

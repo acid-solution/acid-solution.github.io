@@ -1,0 +1,375 @@
+---
+/**
+ * Home page: a dashboard instead of Fuwari's default post list.
+ * Ported from the previous Jekyll site (_layouts/home.html and assets/css/home.scss).
+ */
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPosts } from "@utils/content-utils";
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
+import { getCategoryUrl, getPostUrlBySlug, url } from "@utils/url-utils";
+import { siteConfig } from "../config";
+
+// Category sections, in display order. A section stays hidden until it has a post.
+const homeSections = ["周报", "技术与学习", "力扣", "面试相关", "杂项"];
+
+type Post = Awaited<ReturnType<typeof getSortedPosts>>[number];
+
+const posts = await getSortedPosts();
+
+// Posts without a description fall back to their first paragraph,
+// which is what Jekyll's `post.excerpt` did on the old site.
+const excerpts = new Map<string, string>();
+await Promise.all(
+	posts.map(async (post) => {
+		const { remarkPluginFrontmatter } = await post.render();
+		excerpts.set(post.slug, remarkPluginFrontmatter.excerpt ?? "");
+	}),
+);
+
+// Same behaviour as Liquid's `truncate`: cut to `length - 3` characters and add "...".
+function truncate(text: string, length: number): string {
+	return text.length > length ? `${text.slice(0, length - 3)}...` : text;
+}
+
+const summaryOf = (post: Post, length: number) =>
+	truncate(
+		(post.data.description || excerpts.get(post.slug) || "").trim(),
+		length,
+	);
+
+const fullDate = (date: Date) =>
+	formatDateToYYYYMMDD(date).replaceAll("-", ".");
+const shortDate = (date: Date) => fullDate(date).slice(5);
+
+const latestPosts = posts.slice(0, 2);
+const sections = homeSections
+	.map((name, index) => ({
+		index,
+		name,
+		posts: posts.filter((post) => post.data.category === name).slice(0, 6),
+	}))
+	.filter((section) => section.posts.length > 0);
+---
+
+<MainGridLayout description={siteConfig.description}>
+<div class="card-base px-6 md:px-10 pt-8 pb-6 mb-4">
+	<div class="home-dashboard">
+		<header class="home-hero">
+			<p class="home-kicker">ACID SOLUTION</p>
+			<h1>{siteConfig.title}</h1>
+		</header>
+
+		<section class="home-block" aria-labelledby="latest-posts-heading">
+			<div class="home-section-heading">
+				<div>
+					<p class="home-section-kicker">LATEST</p>
+					<h2 id="latest-posts-heading">最新文章</h2>
+				</div>
+				<a class="home-view-all" href={url("/archive/")}>查看归档 <span aria-hidden="true">↗</span></a>
+			</div>
+
+			<div class="home-latest-grid">
+				{latestPosts.map((post) => (
+					<a class="home-latest-card" href={getPostUrlBySlug(post.slug)}>
+						<div class="home-card-meta">
+							<span>{post.data.category}</span>
+							<time datetime={formatDateToYYYYMMDD(post.data.published)}>{fullDate(post.data.published)}</time>
+						</div>
+						<h3>{post.data.title}</h3>
+						<p>{summaryOf(post, 112)}</p>
+						<span class="home-card-link">阅读全文 <span aria-hidden="true">→</span></span>
+					</a>
+				))}
+			</div>
+		</section>
+
+		{sections.map((section) => (
+			<section class="home-block home-category" aria-labelledby={`section-${section.index + 1}-heading`}>
+				<div class="home-section-heading">
+					<div>
+						<p class="home-section-kicker">SECTION {String(section.index + 1).padStart(2, "0")}</p>
+						<h2 id={`section-${section.index + 1}-heading`}>{section.name}</h2>
+					</div>
+					<a class="home-view-all" href={getCategoryUrl(section.name)}>查看全部 <span aria-hidden="true">↗</span></a>
+				</div>
+
+				<ul class="home-post-list">
+					{section.posts.map((post) => (
+						<li>
+							<a href={getPostUrlBySlug(post.slug)}>
+								<span class="home-list-main">
+									<strong>{post.data.title}</strong>
+									<span class="home-list-summary">{summaryOf(post, 96)}</span>
+								</span>
+								<time datetime={formatDateToYYYYMMDD(post.data.published)}>{shortDate(post.data.published)}</time>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
+	</div>
+</div>
+</MainGridLayout>
+
+<style>
+	/* Colours come from Fuwari's theme variables, so the page follows light/dark mode
+	   and the visitor's theme colour. The old site used a fixed green (#55736a). */
+	.home-dashboard {
+		--home-border: rgb(127 127 127 / 18%);
+		--home-accent: var(--btn-content);
+		--home-text: var(--btn-content);
+		--home-text-muted: color-mix(in oklab, var(--btn-content) 62%, transparent);
+		--home-accent-soft: color-mix(in oklab, var(--btn-content) 12%, transparent);
+		--home-accent-line: color-mix(in oklab, var(--btn-content) 42%);
+
+		width: 100%;
+		padding-bottom: 1.5rem;
+	}
+
+	.home-hero {
+		padding: 1.4rem 0 2.25rem;
+		border-bottom: 1px solid var(--home-border);
+	}
+
+	.home-kicker,
+	.home-section-kicker {
+		margin: 0 0 0.45rem;
+		color: var(--home-accent);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+	}
+
+	.home-hero h1 {
+		margin: 0;
+		color: var(--home-text);
+		font-size: clamp(2.2rem, 6vw, 4.2rem);
+		font-weight: 750;
+		letter-spacing: -0.055em;
+		line-height: 1;
+	}
+
+	.home-block {
+		margin-top: 2.8rem;
+	}
+
+	.home-section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.home-section-heading h2 {
+		margin: 0;
+		color: var(--home-text);
+		font-size: 1.45rem;
+		letter-spacing: -0.025em;
+	}
+
+	.home-view-all {
+		flex: 0 0 auto;
+		padding-bottom: 0.15rem;
+		color: var(--home-text-muted);
+		font-size: 0.86rem;
+		text-decoration: none;
+		transition: color 160ms ease;
+	}
+
+	.home-view-all:hover {
+		color: var(--home-accent);
+	}
+
+	.home-latest-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.home-latest-card {
+		display: flex;
+		min-width: 0;
+		min-height: 14rem;
+		flex-direction: column;
+		padding: 1.35rem;
+		overflow: hidden;
+		border: 1px solid var(--home-border);
+		border-radius: 1rem;
+		background:
+			radial-gradient(circle at 100% 0, var(--home-accent-soft), transparent 42%),
+			var(--card-bg);
+		box-shadow: 0 12px 32px rgb(20 30 27 / 5%);
+		color: var(--home-text);
+		text-decoration: none;
+		transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+	}
+
+	.home-latest-card:hover {
+		border-color: var(--home-accent-line);
+		box-shadow: 0 16px 38px rgb(20 30 27 / 9%);
+		color: var(--home-text);
+		transform: translateY(-2px);
+	}
+
+	:global(.dark) .home-latest-card {
+		box-shadow: none;
+	}
+
+	:global(.dark) .home-latest-card:hover {
+		box-shadow: none;
+	}
+
+	.home-card-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		color: var(--home-text-muted);
+		font-size: 0.76rem;
+	}
+
+	.home-card-meta span {
+		padding: 0.24rem 0.55rem;
+		border-radius: 999px;
+		background: var(--home-accent-soft);
+		color: var(--home-accent);
+	}
+
+	.home-latest-card h3 {
+		margin: 1.4rem 0 0.7rem;
+		color: var(--home-text);
+		font-size: clamp(1.3rem, 2vw, 1.7rem);
+		letter-spacing: -0.035em;
+		line-height: 1.35;
+	}
+
+	.home-latest-card p {
+		display: -webkit-box;
+		margin: 0;
+		overflow: hidden;
+		color: var(--home-text-muted);
+		font-size: 0.92rem;
+		line-height: 1.7;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	.home-card-link {
+		margin-top: auto;
+		padding-top: 1.25rem;
+		color: var(--home-accent);
+		font-size: 0.86rem;
+		font-weight: 600;
+	}
+
+	.home-category {
+		padding-top: 0.1rem;
+	}
+
+	.home-post-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--home-border);
+		list-style: none;
+	}
+
+	.home-post-list li {
+		min-width: 0;
+		border-bottom: 1px solid var(--home-border);
+	}
+
+	.home-post-list li:nth-child(odd) {
+		padding-right: 1rem;
+	}
+
+	.home-post-list li:nth-child(even) {
+		padding-left: 1rem;
+		border-left: 1px solid var(--home-border);
+	}
+
+	.home-post-list a {
+		display: flex;
+		min-height: 5.8rem;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 0;
+		color: var(--home-text);
+		text-decoration: none;
+	}
+
+	.home-post-list a:hover strong {
+		color: var(--home-accent);
+	}
+
+	.home-list-main {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.home-list-main strong {
+		color: var(--home-text);
+		font-size: 0.98rem;
+		font-weight: 600;
+		line-height: 1.5;
+		transition: color 160ms ease;
+	}
+
+	.home-list-summary {
+		display: -webkit-box;
+		overflow: hidden;
+		color: var(--home-text-muted);
+		font-size: 0.84rem;
+		line-height: 1.65;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	.home-post-list time {
+		flex: 0 0 auto;
+		padding-top: 0.15rem;
+		color: var(--home-text-muted);
+		font-size: 0.74rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (max-width: 767.98px) {
+		.home-hero {
+			padding-top: 0.8rem;
+		}
+
+		.home-latest-grid,
+		.home-post-list {
+			grid-template-columns: 1fr;
+		}
+
+		.home-latest-card {
+			min-height: 12.5rem;
+		}
+
+		.home-post-list li:nth-child(odd),
+		.home-post-list li:nth-child(even) {
+			padding-right: 0;
+			padding-left: 0;
+			border-left: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.home-latest-card,
+		.home-view-all,
+		.home-list-main strong {
+			transition: none;
+		}
+
+		.home-latest-card:hover {
+			transform: none;
+		}
+	}
+</style>

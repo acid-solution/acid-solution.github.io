@@ -1,26 +1,23 @@
+// 如果使用 VS Code 的开发容器：Node 22 + 项目锁定的 pnpm 版本
 {
-  "name": "Jekyll",
-  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bullseye",
+  "name": "Astro blog",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
-  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postCreateCommand": "sudo corepack enable && pnpm install --frozen-lockfile",
   "customizations": {
     "vscode": {
       "settings": {
         "terminal.integrated.defaultProfile.linux": "zsh"
       },
       "extensions": [
-        // Liquid tags auto-complete
-        "killalau.vscode-liquid-snippets",
-        // Liquid syntax highlighting and formatting
-        "Shopify.theme-check-vscode",
-        // Shell
-        "timonwong.shellcheck",
-        "mkhl.shfmt",
-        // Common formatter
+        // Astro 语言支持
+        "astro-build.astro-vscode",
+        // 代码格式化和检查
+        "biomejs.biome",
         "EditorConfig.EditorConfig",
-        "esbenp.prettier-vscode",
-        "stylelint.vscode-stylelint",
+        // 写文章
         "yzhang.markdown-all-in-one",
+        "ms-python.python",
         // Git
         "mhutchie.git-graph"
       ]

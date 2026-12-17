@@ -2,25 +2,36 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Jekyll Server",
+      "label": "Start dev server",
       "type": "shell",
-      "command": "./tools/run.sh",
+      "command": "pnpm dev",
+      "isBackground": true,
       "group": {
         "kind": "build",
         "isDefault": true
       },
       "problemMatcher": [],
-      "detail": "Runs the Jekyll server with live reload."
+      "detail": "启动本地预览（http://localhost:4321），保存后自动刷新。"
     },
     {
-      "label": "Build Jekyll Site",
+      "label": "Build site",
       "type": "shell",
-      "command": "./tools/test.sh",
+      "command": "pnpm build",
       "group": {
         "kind": "build"
       },
       "problemMatcher": [],
-      "detail": "Build the Jekyll site for production."
+      "detail": "按线上方式完整构建；任何一篇文章正文为空都会直接报错。"
+    },
+    {
+      "label": "Check latest post",
+      "type": "shell",
+      "command": "python 新建笔记的检查.py",
+      "group": {
+        "kind": "test"
+      },
+      "problemMatcher": [],
+      "detail": "检查最近修改的文章有没有常见格式问题。"
     }
   ]
 }

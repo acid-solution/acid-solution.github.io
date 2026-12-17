@@ -1,0 +1,18 @@
+/*
+ * Single entry point for the site-wide CSS.
+ *
+ * postcss-import inlines every file below into this one, so Tailwind compiles
+ * them as a single unit. That guarantees classes such as `.link`, which main.css
+ * defines under `@layer components`, exist when markdown.css uses them through
+ * `@apply`. Compiled as separate roots the outcome depended on timing, and the
+ * build failed at random with "The `link` class does not exist".
+ *
+ * Keep the list in cascade order. variables.styl and markdown-extend.styl are
+ * Stylus files and are imported directly by Layout.astro.
+ */
+@import './expressive-code.css';
+@import './main.css';
+@import './markdown.css';
+@import './photoswipe.css';
+@import './scrollbar.css';
+@import './transition.css';
