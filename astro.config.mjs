@@ -11,6 +11,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeComponents from "rehype-components"; /* Render the custom directive content */
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
+import remarkCjkFriendly from "remark-cjk-friendly/parseOnly"; /* Close ** next to CJK punctuation */
+import remarkCjkFriendlyGfmStrikethrough from "remark-cjk-friendly-gfm-strikethrough/parseOnly"; /* Same for ~~ */
 import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
@@ -105,6 +107,14 @@ export default defineConfig({
 	],
 	markdown: {
 		remarkPlugins: [
+			// CommonMark refuses to close `**` or `~~` when the inner side is CJK
+			// punctuation and the outer side a CJK letter, so `**名词（English）**说明`
+			// kept its asterisks. The site is written in Chinese, where that shape is
+			// everywhere. Both must come after remark-gfm, which Astro adds itself
+			// ahead of this list, and need the JS parser: on Astro >= 6.4 keep
+			// @astrojs/markdown-remark rather than Sätteri, which ignores them.
+			remarkCjkFriendly,
+			remarkCjkFriendlyGfmStrikethrough,
 			remarkMath,
 			remarkReadingTime,
 			remarkExcerpt,

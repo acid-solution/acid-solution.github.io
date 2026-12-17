@@ -13,6 +13,7 @@ const DIST = join(ROOT, "dist");
 const POSTS_SOURCE = join(ROOT, "src", "content", "posts");
 
 const problems = [];
+const warnings = [];
 
 // True when the Markdown region of a page, between two markers, holds real
 // content. HTML comments are removed first: the layout keeps commented-out
@@ -25,6 +26,20 @@ function hasRenderedContent(html, startMarker, endMarker) {
 	}
 	const body = html.slice(start, end).replace(/<!--[\s\S]*?-->/g, "");
 	return /<(p|h[1-6]|pre|ul|ol|table|blockquote|img)\b/.test(body);
+}
+
+// The visible prose of a post body, without code, where Markdown is literal.
+function proseOfPost(html) {
+	const start = html.indexOf("markdown-content");
+	if (start === -1) {
+		return "";
+	}
+	return html
+		.slice(start, html.indexOf('id="comment-section"', start))
+		.replace(/<!--[\s\S]*?-->/g, "")
+		.replace(/<pre\b[\s\S]*?<\/pre>/g, "")
+		.replace(/<code\b[\s\S]*?<\/code>/g, "")
+		.replace(/<[^>]+>/g, "");
 }
 
 // 1. Every non-draft post must have a page, and no other page may exist.
@@ -73,6 +88,18 @@ if (existsSync(join(DIST, "about", "index.html"))) {
 	}
 }
 
+// Emphasis that did not take effect is published as a literal `**`. That is
+// minor, and a post may show the markers on purpose when it teaches Markdown,
+// so this is a warning rather than a failure.
+for (const page of pages) {
+	const prose = proseOfPost(readFileSync(join(DIST, "posts", page, "index.html"), "utf8"));
+	const at = prose.indexOf("**");
+	if (at !== -1) {
+		const around = prose.slice(Math.max(0, at - 12), at + 16).trim().replaceAll("\n", " ");
+		warnings.push(`/posts/${page}/: a paragraph still shows ** (bold that did not take effect?): …${around}…`);
+	}
+}
+
 // 3. The site-wide pages must exist.
 for (const route of ["index.html", "about/index.html", "archive/index.html", "rss.xml", "sitemap-index.xml"]) {
 	if (!existsSync(join(DIST, route))) {
@@ -86,6 +113,13 @@ if (problems.length > 0) {
 		console.error(`  - ${problem}`);
 	}
 	process.exit(1);
+}
+
+if (warnings.length > 0) {
+	console.warn("\n[check-build] Warnings (the site is still published):");
+	for (const warning of warnings) {
+		console.warn(`  - ${warning}`);
+	}
 }
 
 console.log(`[check-build] OK: ${pages.length} post pages and the about page, all with content.`);

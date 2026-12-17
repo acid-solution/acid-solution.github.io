@@ -51,6 +51,7 @@ category: 周报
 - 链接其他文章直接写地址：`[标题](/posts/文件名/)`。
 - 代码块要显示文件名时写成 <code>```go title="main.go"</code>，引号用英文半角。
 - 行内公式用 `$...$`，由 KaTeX 渲染。
+- 加粗和删除线可以紧贴中文标点写，例如 `**名词（English）**说明`、`~~“旧说法”~~已经过时`。
 
 两个辅助脚本（在仓库根目录运行）：
 
@@ -58,6 +59,8 @@ category: 周报
 - `python 新建笔记的检查.py`：检查最近修改的文章，也可以在后面指定文件。它会核对站内链接和图片是否真实存在。
 
 VS Code 里对应的任务是“Start dev server”“Build site”“Check latest post”。
+
+主题自带的 `corepack pnpm new-post <文件名>` 也还在，它只会用文件名当标题生成一个空文章，分类、标签都要自己补。
 
 ## 改站点
 
@@ -67,9 +70,10 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 - 评论用的是 giscus，组件是 `src/components/Comments.astro`。评论按**页面标题**关联，所以 `src/layouts/Layout.astro` 里标题的分隔符要保持 ` | `。
 - 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
 
-## 两条路径说明
+## 三处和上游模板不同的地方
 
-这个主题有两处和上游模板不同，升级 Fuwari 时留意不要被覆盖：
+这个主题有三处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
 
 1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
 2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。
+3. 中文里紧贴标点的加粗和删除线，靠 `astro.config.mjs` 里的两个插件：`remark-cjk-friendly` 和 `remark-cjk-friendly-gfm-strikethrough`。按 CommonMark 的规则，`**` 内侧是标点、外侧是汉字时不算闭合，`**名词（English）**说明` 会原样显示出星号（旧站用的 kramdown 没有这条限制，迁移时有一篇文章的 11 处加粗因此失效）。这两个插件放宽了这一条，只影响中文、日文、韩文。它们要挂在纯 JavaScript 的解析器上，而 Astro 6.4 起默认改用 Rust 实现（Sätteri），升级到那个版本后要继续使用 `@astrojs/markdown-remark`，否则加粗会失效但不报错。`scripts/check-build.mjs` 发现正文里残留 `**` 时会给出提醒。
