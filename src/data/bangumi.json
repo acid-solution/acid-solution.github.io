@@ -1,0 +1,2685 @@
+{
+	"user": {
+		"id": 1175001,
+		"username": "1175001",
+		"nickname": "AcidSolution",
+		"avatar": "/bangumi/avatar.webp"
+	},
+	"counts": {
+		"doing": 11,
+		"wish": 37,
+		"watched": 207,
+		"onhold": 4,
+		"dropped": 5
+	},
+	"items": [
+		{
+			"id": 622288,
+			"status": 3,
+			"title": "FX战士久留美",
+			"original": "FX戦士くるみちゃん",
+			"date": "2026-10-01",
+			"rate": 0,
+			"progress": 11,
+			"episodes": 12,
+			"score": 6.7,
+			"updated": "2026-12-12T12:05:06+08:00",
+			"cover": {
+				"src": "/bangumi/622288.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 665390,
+			"status": 3,
+			"title": "冰之城墙 第二季",
+			"original": "氷の城壁 第2期",
+			"date": "2026-10-01",
+			"rate": 8,
+			"progress": 11,
+			"episodes": 13,
+			"score": 7.5,
+			"updated": "2026-12-12T11:56:12+08:00",
+			"cover": {
+				"src": "/bangumi/665390.webp",
+				"width": 320,
+				"height": 448
+			}
+		},
+		{
+			"id": 554779,
+			"status": 3,
+			"title": "学生会也有洞！",
+			"original": "生徒会にも穴はある！",
+			"date": "2026-10-03",
+			"rate": 8,
+			"progress": 9,
+			"episodes": 12,
+			"score": 7.8,
+			"updated": "2026-12-06T19:58:51+08:00",
+			"cover": {
+				"src": "/bangumi/554779.webp",
+				"width": 320,
+				"height": 456
+			}
+		},
+		{
+			"id": 639938,
+			"status": 3,
+			"title": "飙马野郎 JOJO的奇妙冒险 第二&第三赛段",
+			"original": "スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE",
+			"date": "2026-09-25",
+			"rate": 0,
+			"progress": 8,
+			"episodes": 11,
+			"score": 7.2,
+			"updated": "2026-11-19T11:59:15+08:00",
+			"cover": {
+				"src": "/bangumi/639938.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 584847,
+			"status": 3,
+			"title": "弹珠汽水瓶里的千岁同学 第2部分",
+			"original": "千歳くんはラムネ瓶のなか 第2クール",
+			"date": "2026-10-13",
+			"rate": 7,
+			"progress": 6,
+			"episodes": 11,
+			"score": 4.8,
+			"updated": "2026-11-19T11:57:27+08:00",
+			"cover": {
+				"src": "/bangumi/584847.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 324,
+			"status": 3,
+			"title": "攻壳机动队 STAND ALONE COMPLEX",
+			"original": "攻殻機動隊 STAND ALONE COMPLEX",
+			"date": "2002-10-01",
+			"rate": 0,
+			"progress": 5,
+			"episodes": 26,
+			"score": 9.1,
+			"updated": "2026-11-10T18:22:46+08:00",
+			"cover": {
+				"src": "/bangumi/324.webp",
+				"width": 320,
+				"height": 420
+			}
+		},
+		{
+			"id": 41488,
+			"status": 3,
+			"title": "樱花庄的宠物女孩",
+			"original": "さくら荘のペットな彼女",
+			"date": "2012-10-08",
+			"rate": 0,
+			"progress": 5,
+			"episodes": 24,
+			"score": 7.4,
+			"updated": "2026-10-11T18:40:36+08:00",
+			"cover": {
+				"src": "/bangumi/41488.webp",
+				"width": 320,
+				"height": 436
+			}
+		},
+		{
+			"id": 373247,
+			"status": 3,
+			"title": "无职转生 第二季 ～到了异世界就拿出真本事～",
+			"original": "無職転生Ⅱ ～異世界行ったら本気だす～",
+			"date": "2023-07-02",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.3,
+			"updated": "2025-12-30T18:33:48+08:00",
+			"cover": {
+				"src": "/bangumi/373247.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 325585,
+			"status": 3,
+			"title": "无职转生～到了异世界就拿出真本事～ 第2部分",
+			"original": "無職転生 ～異世界行ったら本気だす～ 第2クール",
+			"date": "2021-10-03",
+			"rate": 8,
+			"progress": 6,
+			"episodes": 12,
+			"score": 8.3,
+			"updated": "2025-12-30T18:33:25+08:00",
+			"cover": {
+				"src": "/bangumi/325585.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 430699,
+			"status": 3,
+			"title": "金牌得主",
+			"original": "メダリスト",
+			"date": "2025-01-04",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8,
+			"updated": "2025-12-15T19:05:24+08:00",
+			"cover": {
+				"src": "/bangumi/430699.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 508958,
+			"status": 3,
+			"title": "绝妙舞步",
+			"original": "ワンダンス",
+			"date": "2025-10-08",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 12,
+			"score": 6.1,
+			"updated": "2025-11-22T19:07:45+08:00",
+			"cover": {
+				"src": "/bangumi/508958.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 420628,
+			"status": 1,
+			"title": "药屋少女的呢喃",
+			"original": "薬屋のひとりごと",
+			"date": "2023-10-21",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 7.5,
+			"updated": "2026-10-14T17:57:06+08:00",
+			"cover": {
+				"src": "/bangumi/420628.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 150746,
+			"status": 1,
+			"title": "这个美术社大有问题！",
+			"original": "この美術部には問題がある！",
+			"date": "2016-07-07",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-09-17T19:50:34+08:00",
+			"cover": {
+				"src": "/bangumi/150746.webp",
+				"width": 320,
+				"height": 450
+			}
+		},
+		{
+			"id": 486347,
+			"status": 1,
+			"title": "药屋少女的呢喃 第二季",
+			"original": "薬屋のひとりごと 第2期",
+			"date": "2025-01-10",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 7.5,
+			"updated": "2026-09-09T19:47:40+08:00",
+			"cover": {
+				"src": "/bangumi/486347.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 85204,
+			"status": 1,
+			"title": "妄想学生会＊",
+			"original": "生徒会役員共*",
+			"date": "2014-01-04",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.6,
+			"updated": "2026-09-09T19:45:53+08:00",
+			"cover": {
+				"src": "/bangumi/85204.webp",
+				"width": 320,
+				"height": 468
+			}
+		},
+		{
+			"id": 185943,
+			"status": 1,
+			"title": "末日时在做什么？有没有空？可以来拯救吗？",
+			"original": "終末なにしてますか？ 忙しいですか？ 救ってもらっていいですか？",
+			"date": "2017-04-11",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-09-09T19:45:40+08:00",
+			"cover": {
+				"src": "/bangumi/185943.webp",
+				"width": 320,
+				"height": 459
+			}
+		},
+		{
+			"id": 185792,
+			"status": 1,
+			"title": "小魔女学园",
+			"original": "リトルウィッチアカデミア",
+			"date": "2017-01-08",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 25,
+			"score": 7.7,
+			"updated": "2026-09-09T19:44:50+08:00",
+			"cover": {
+				"src": "/bangumi/185792.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 928,
+			"status": 1,
+			"title": "现视研",
+			"original": "げんしけん",
+			"date": "2004-10-10",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.8,
+			"updated": "2026-09-09T19:42:22+08:00",
+			"cover": {
+				"src": "/bangumi/928.webp",
+				"width": 320,
+				"height": 412
+			}
+		},
+		{
+			"id": 211311,
+			"status": 1,
+			"title": "恶魔人 crybaby",
+			"original": "DEVILMAN crybaby",
+			"date": "2018-01-05",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 10,
+			"score": 7.8,
+			"updated": "2026-09-09T19:42:02+08:00",
+			"cover": {
+				"src": "/bangumi/211311.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 243981,
+			"status": 1,
+			"title": "终将成为你",
+			"original": "やがて君になる",
+			"date": "2018-10-05",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.8,
+			"updated": "2026-09-09T19:41:13+08:00",
+			"cover": {
+				"src": "/bangumi/243981.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 68035,
+			"status": 1,
+			"title": "有顶天家族",
+			"original": "有頂天家族",
+			"date": "2013-07-07",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.8,
+			"updated": "2026-09-09T19:41:01+08:00",
+			"cover": {
+				"src": "/bangumi/68035.webp",
+				"width": 320,
+				"height": 450
+			}
+		},
+		{
+			"id": 282,
+			"status": 1,
+			"title": "狼与香辛料",
+			"original": "狼と香辛料",
+			"date": "2008-01-08",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.8,
+			"updated": "2026-09-09T19:40:51+08:00",
+			"cover": {
+				"src": "/bangumi/282.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 448478,
+			"status": 1,
+			"title": "失忆投捕",
+			"original": "忘却バッテリー",
+			"date": "2024-04-09",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-09T19:40:19+08:00",
+			"cover": {
+				"src": "/bangumi/448478.webp",
+				"width": 320,
+				"height": 440
+			}
+		},
+		{
+			"id": 24790,
+			"status": 1,
+			"title": "男子高中生的日常",
+			"original": "男子高校生の日常",
+			"date": "2012-01-09",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-09T19:39:51+08:00",
+			"cover": {
+				"src": "/bangumi/24790.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 282433,
+			"status": 1,
+			"title": "别对映像研出手！",
+			"original": "映像研には手を出すな！",
+			"date": "2020-01-05",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 8.1,
+			"updated": "2026-09-09T19:38:01+08:00",
+			"cover": {
+				"src": "/bangumi/282433.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 509986,
+			"status": 1,
+			"title": "末日后酒店",
+			"original": "アポカリプスホテル",
+			"date": "2025-04-08",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 8.2,
+			"updated": "2026-09-09T19:36:17+08:00",
+			"cover": {
+				"src": "/bangumi/509986.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 282684,
+			"status": 1,
+			"title": "悠哉日常大王 Nonstop",
+			"original": "のんのんびより のんすとっぷ",
+			"date": "2021-01-10",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 8.2,
+			"updated": "2026-09-09T19:35:46+08:00",
+			"cover": {
+				"src": "/bangumi/282684.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 203526,
+			"status": 1,
+			"title": "来自深渊",
+			"original": "メイドインアビス",
+			"date": "2017-07-07",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8.2,
+			"updated": "2026-09-09T19:35:13+08:00",
+			"cover": {
+				"src": "/bangumi/203526.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 262897,
+			"status": 1,
+			"title": "摇曳露营△ 第二季",
+			"original": "ゆるキャン△ SEASON 2",
+			"date": "2021-01-07",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8.3,
+			"updated": "2026-09-09T19:33:52+08:00",
+			"cover": {
+				"src": "/bangumi/262897.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 211567,
+			"status": 1,
+			"title": "3月的狮子 第二季",
+			"original": "3月のライオン 第2シリーズ",
+			"date": "2017-10-14",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 22,
+			"score": 8.8,
+			"updated": "2026-09-09T19:30:10+08:00",
+			"cover": {
+				"src": "/bangumi/211567.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 3892,
+			"status": 1,
+			"title": "赌博默示录",
+			"original": "逆境無頼カイジ Ultimate Survivor",
+			"date": "2007-10-02",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 26,
+			"score": 7.9,
+			"updated": "2026-09-09T19:27:46+08:00",
+			"cover": {
+				"src": "/bangumi/3892.webp",
+				"width": 320,
+				"height": 465
+			}
+		},
+		{
+			"id": 37685,
+			"status": 1,
+			"title": "心理测量者",
+			"original": "PSYCHO-PASS サイコパス",
+			"date": "2012-10-11",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 22,
+			"score": 7.9,
+			"updated": "2026-09-09T19:24:14+08:00",
+			"cover": {
+				"src": "/bangumi/37685.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 8402,
+			"status": 1,
+			"title": "吊带袜天使",
+			"original": "Panty & Stocking with Garterbelt",
+			"date": "2010-10-01",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8,
+			"updated": "2026-05-18T20:16:19+08:00",
+			"cover": {
+				"src": "/bangumi/8402.webp",
+				"width": 320,
+				"height": 467
+			}
+		},
+		{
+			"id": 995,
+			"status": 1,
+			"title": "欢迎加入NHK！",
+			"original": "N・H・Kにようこそ！",
+			"date": "2006-07-09",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 8.2,
+			"updated": "2026-05-18T20:15:08+08:00",
+			"cover": {
+				"src": "/bangumi/995.webp",
+				"width": 312,
+				"height": 441
+			}
+		},
+		{
+			"id": 484623,
+			"status": 1,
+			"title": "彻夜之歌 第二季",
+			"original": "よふかしのうた Season 2",
+			"date": "2025-07-04",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.7,
+			"updated": "2026-04-20T12:33:39+08:00",
+			"cover": {
+				"src": "/bangumi/484623.webp",
+				"width": 320,
+				"height": 456
+			}
+		},
+		{
+			"id": 218708,
+			"status": 1,
+			"title": "比宇宙更远的地方",
+			"original": "宇宙よりも遠い場所",
+			"date": "2018-01-02",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8.2,
+			"updated": "2026-04-20T12:33:23+08:00",
+			"cover": {
+				"src": "/bangumi/218708.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 110467,
+			"status": 1,
+			"title": "白箱",
+			"original": "SHIROBAKO",
+			"date": "2014-10-09",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 8.7,
+			"updated": "2026-04-20T12:33:17+08:00",
+			"cover": {
+				"src": "/bangumi/110467.webp",
+				"width": 320,
+				"height": 462
+			}
+		},
+		{
+			"id": 5649,
+			"status": 1,
+			"title": "妄想学生会",
+			"original": "生徒会役員共",
+			"date": "2010-07-03",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.6,
+			"updated": "2026-04-16T17:40:34+08:00",
+			"cover": {
+				"src": "/bangumi/5649.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 72941,
+			"status": 1,
+			"title": "斩服少女",
+			"original": "キルラキル",
+			"date": "2013-10-03",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 8.1,
+			"updated": "2026-04-14T13:05:17+08:00",
+			"cover": {
+				"src": "/bangumi/72941.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 347888,
+			"status": 1,
+			"title": "擅长捉弄的高木同学 剧场版",
+			"original": "劇場版 からかい上手の高木さん",
+			"date": "2022-06-10",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 1,
+			"score": 7.7,
+			"updated": "2026-04-08T12:58:59+08:00",
+			"cover": {
+				"src": "/bangumi/347888.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 2567,
+			"status": 1,
+			"title": "学生会的一己之见",
+			"original": "生徒会の一存",
+			"date": "2009-10-02",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.4,
+			"updated": "2026-04-08T12:34:42+08:00",
+			"cover": {
+				"src": "/bangumi/2567.webp",
+				"width": 320,
+				"height": 480
+			}
+		},
+		{
+			"id": 512190,
+			"status": 1,
+			"title": "琉璃的宝石",
+			"original": "瑠璃の宝石",
+			"date": "2025-07-06",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8.1,
+			"updated": "2026-04-08T12:34:31+08:00",
+			"cover": {
+				"src": "/bangumi/512190.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 137722,
+			"status": 1,
+			"title": "只有我不存在的城市",
+			"original": "僕だけがいない街",
+			"date": "2016-01-07",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-03-31T11:31:54+08:00",
+			"cover": {
+				"src": "/bangumi/137722.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 265,
+			"status": 1,
+			"title": "新世纪福音战士",
+			"original": "新世紀エヴァンゲリオン",
+			"date": "1995-10-04",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 26,
+			"score": 8.7,
+			"updated": "2025-12-15T19:05:11+08:00",
+			"cover": {
+				"src": "/bangumi/265.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 276,
+			"status": 1,
+			"title": "幸运星",
+			"original": "らき☆すた",
+			"date": "2007-04-08",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 24,
+			"score": 8.3,
+			"updated": "2025-12-15T19:05:06+08:00",
+			"cover": {
+				"src": "/bangumi/276.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 302189,
+			"status": 1,
+			"title": "86 -不存在的战区-",
+			"original": "86―エイティシックス―",
+			"date": "2021-04-10",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 11,
+			"score": 7.6,
+			"updated": "2025-12-09T16:12:08+08:00",
+			"cover": {
+				"src": "/bangumi/302189.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 770,
+			"status": 1,
+			"title": "天元突破 红莲螺岩",
+			"original": "天元突破グレンラガン",
+			"date": "2007-04-01",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 27,
+			"score": 8.5,
+			"updated": "2025-12-04T19:05:58+08:00",
+			"cover": {
+				"src": "/bangumi/770.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 147068,
+			"status": 1,
+			"title": "3月的狮子",
+			"original": "3月のライオン",
+			"date": "2016-10-08",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 22,
+			"score": 8.3,
+			"updated": "2025-12-03T20:05:32+08:00",
+			"cover": {
+				"src": "/bangumi/147068.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 395378,
+			"status": 2,
+			"title": "迷宫饭",
+			"original": "ダンジョン飯",
+			"date": "2024-01-04",
+			"rate": 8,
+			"progress": 24,
+			"episodes": 24,
+			"score": 7.9,
+			"updated": "2026-11-06T18:48:48+08:00",
+			"cover": {
+				"src": "/bangumi/395378.webp",
+				"width": 320,
+				"height": 435
+			}
+		},
+		{
+			"id": 526448,
+			"status": 2,
+			"title": "古诺希亚",
+			"original": "グノーシア",
+			"date": "2025-10-11",
+			"rate": 6,
+			"progress": 21,
+			"episodes": 21,
+			"score": 7.5,
+			"updated": "2026-11-04T20:10:00+08:00",
+			"cover": {
+				"src": "/bangumi/526448.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 513878,
+			"status": 2,
+			"title": "赛博朋克：边缘行者 2",
+			"original": "Cyberpunk: Edgerunners 2",
+			"date": "2026-10-20",
+			"rate": 5,
+			"progress": 10,
+			"episodes": 10,
+			"score": 5.5,
+			"updated": "2026-10-22T13:52:58+08:00",
+			"cover": {
+				"src": "/bangumi/513878.webp",
+				"width": 320,
+				"height": 401
+			}
+		},
+		{
+			"id": 607340,
+			"status": 2,
+			"title": "与奔驰于透明之夜的你，谈一场看不见的恋爱。",
+			"original": "透明な夜に駆ける君と、目に見えない恋をした。",
+			"date": "2026-07-06",
+			"rate": 8,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-10-13T19:46:03+08:00",
+			"cover": {
+				"src": "/bangumi/607340.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 535669,
+			"status": 2,
+			"title": "冰之城墙",
+			"original": "氷の城壁",
+			"date": "2026-04-02",
+			"rate": 8,
+			"progress": 14,
+			"episodes": 14,
+			"score": 7.3,
+			"updated": "2026-10-10T13:15:17+08:00",
+			"cover": {
+				"src": "/bangumi/535669.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 213816,
+			"status": 2,
+			"title": "ReLIFE 完结篇",
+			"original": "ReLIFE 完結編",
+			"date": "2018-03-21",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 4,
+			"score": 7.7,
+			"updated": "2026-10-08T19:57:36+08:00",
+			"cover": {
+				"src": "/bangumi/213816.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 23119,
+			"status": 2,
+			"title": "命运石之门 负荷领域的既视感",
+			"original": "STEINS;GATE 負荷領域のデジャヴ",
+			"date": "2013-04-20",
+			"rate": 10,
+			"progress": 0,
+			"episodes": 1,
+			"score": 7.9,
+			"updated": "2026-10-08T19:56:41+08:00",
+			"cover": {
+				"src": "/bangumi/23119.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 160209,
+			"status": 2,
+			"title": "你的名字。",
+			"original": "君の名は。",
+			"date": "2016-08-26",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 1,
+			"score": 8.1,
+			"updated": "2026-10-08T19:54:18+08:00",
+			"cover": {
+				"src": "/bangumi/160209.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 278569,
+			"status": 2,
+			"title": "高分少女 第二季",
+			"original": "ハイスコアガールⅡ",
+			"date": "2019-10-25",
+			"rate": 8,
+			"progress": 9,
+			"episodes": 9,
+			"score": 8.1,
+			"updated": "2026-10-08T19:50:48+08:00",
+			"cover": {
+				"src": "/bangumi/278569.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 587109,
+			"status": 2,
+			"title": "花织即使是转生也想打架",
+			"original": "花織さんは転生しても喧嘩がしたい",
+			"date": "2026-07-11",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.8,
+			"updated": "2026-10-06T18:15:21+08:00",
+			"cover": {
+				"src": "/bangumi/587109.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 638497,
+			"status": 2,
+			"title": "相反的你和我 第二季",
+			"original": "正反対な君と僕 第2期",
+			"date": "2026-07-05",
+			"rate": 8,
+			"progress": 13,
+			"episodes": 13,
+			"score": 8.1,
+			"updated": "2026-10-06T12:53:46+08:00",
+			"cover": {
+				"src": "/bangumi/638497.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 545917,
+			"status": 2,
+			"title": "画完这个再去死",
+			"original": "これ描いて死ね",
+			"date": "2026-07-03",
+			"rate": 9,
+			"progress": 12,
+			"episodes": 12,
+			"score": 8,
+			"updated": "2026-10-01T15:52:09+08:00",
+			"cover": {
+				"src": "/bangumi/545917.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 501963,
+			"status": 2,
+			"title": "无职转生 第三季 ～到了异世界就拿出真本事～",
+			"original": "無職転生Ⅲ ～異世界行ったら本気だす～",
+			"date": "2026-07-04",
+			"rate": 8,
+			"progress": 14,
+			"episodes": 14,
+			"score": 8,
+			"updated": "2026-09-29T12:33:23+08:00",
+			"cover": {
+				"src": "/bangumi/501963.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 571784,
+			"status": 2,
+			"title": "在超市后门吸烟的二人",
+			"original": "スーパーの裏でヤニ吸うふたり",
+			"date": "2026-07-09",
+			"rate": 7,
+			"progress": 12,
+			"episodes": 12,
+			"score": 6.8,
+			"updated": "2026-09-25T12:20:59+08:00",
+			"cover": {
+				"src": "/bangumi/571784.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 622206,
+			"status": 2,
+			"title": "尼古喵喵",
+			"original": "ヤニねこ",
+			"date": "2026-07-02",
+			"rate": 7,
+			"progress": 13,
+			"episodes": 12,
+			"score": 7.5,
+			"updated": "2026-09-25T12:20:46+08:00",
+			"cover": {
+				"src": "/bangumi/622206.webp",
+				"width": 320,
+				"height": 448
+			}
+		},
+		{
+			"id": 545008,
+			"status": 2,
+			"title": "恶女不才，请多关照 ～雏宫蝶鼠换身传～",
+			"original": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～",
+			"date": "2026-07-12",
+			"rate": 7,
+			"progress": 11,
+			"episodes": 11,
+			"score": 7,
+			"updated": "2026-09-23T13:10:23+08:00",
+			"cover": {
+				"src": "/bangumi/545008.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 569116,
+			"status": 2,
+			"title": "碧蓝之海 第三季",
+			"original": "ぐらんぶる Season 3",
+			"date": "2026-07-06",
+			"rate": 7,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7,
+			"updated": "2026-09-23T13:09:56+08:00",
+			"cover": {
+				"src": "/bangumi/569116.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 325767,
+			"status": 2,
+			"title": "感谢对战。 ～大小姐才不玩格斗游戏～",
+			"original": "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～",
+			"date": "2026-07-07",
+			"rate": 9,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.4,
+			"updated": "2026-09-23T13:09:46+08:00",
+			"cover": {
+				"src": "/bangumi/325767.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 515880,
+			"status": 2,
+			"title": "碧蓝之海 第二季",
+			"original": "ぐらんぶる Season 2",
+			"date": "2025-07-07",
+			"rate": 7,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-09-17T19:40:51+08:00",
+			"cover": {
+				"src": "/bangumi/515880.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 235130,
+			"status": 2,
+			"title": "碧蓝之海",
+			"original": "ぐらんぶる",
+			"date": "2018-07-13",
+			"rate": 8,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-17T19:40:41+08:00",
+			"cover": {
+				"src": "/bangumi/235130.webp",
+				"width": 320,
+				"height": 476
+			}
+		},
+		{
+			"id": 91205,
+			"status": 2,
+			"title": "高分少女",
+			"original": "ハイスコアガール",
+			"date": "2018-07-13",
+			"rate": 9,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-16T15:09:22+08:00",
+			"cover": {
+				"src": "/bangumi/91205.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 552533,
+			"status": 2,
+			"title": "穹庐下的魔女",
+			"original": "天幕のジャードゥーガル",
+			"date": "2026-07-04",
+			"rate": 9,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-14T12:35:42+08:00",
+			"cover": {
+				"src": "/bangumi/552533.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 583729,
+			"status": 2,
+			"title": "BanG Dream! YUME∞MITA",
+			"original": "BanG Dream! ゆめ∞みた",
+			"date": "2026-07-02",
+			"rate": 6,
+			"progress": 13,
+			"episodes": 13,
+			"score": 4.7,
+			"updated": "2026-09-11T19:13:38+08:00",
+			"cover": {
+				"src": "/bangumi/583729.webp",
+				"width": 320,
+				"height": 499
+			}
+		},
+		{
+			"id": 215425,
+			"status": 2,
+			"title": "电影 中二病也要谈恋爱！ -Take On Me-",
+			"original": "映画 中二病でも恋がしたい！ -Take On Me-",
+			"date": "2018-01-06",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 1,
+			"score": 7.5,
+			"updated": "2026-09-09T19:48:11+08:00",
+			"cover": {
+				"src": "/bangumi/215425.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 187276,
+			"status": 2,
+			"title": "游戏人生 零",
+			"original": "ノーゲーム・ノーライフ ゼロ",
+			"date": "2017-07-15",
+			"rate": 10,
+			"progress": 0,
+			"episodes": 1,
+			"score": 8.2,
+			"updated": "2026-09-09T19:36:30+08:00",
+			"cover": {
+				"src": "/bangumi/187276.webp",
+				"width": 320,
+				"height": 449
+			}
+		},
+		{
+			"id": 44693,
+			"status": 2,
+			"title": "剧场版 魔法少女小圆 [新篇] 叛逆的物语",
+			"original": "劇場版 魔法少女まどか☆マギカ [新編] 叛逆の物語",
+			"date": "2013-10-26",
+			"rate": 10,
+			"progress": 0,
+			"episodes": 1,
+			"score": 8.6,
+			"updated": "2026-09-09T19:31:26+08:00",
+			"cover": {
+				"src": "/bangumi/44693.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 3375,
+			"status": 2,
+			"title": "凉宫春日的消失",
+			"original": "涼宮ハルヒの消失",
+			"date": "2010-02-06",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 1,
+			"score": 8.7,
+			"updated": "2026-09-09T19:30:22+08:00",
+			"cover": {
+				"src": "/bangumi/3375.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 207573,
+			"status": 2,
+			"title": "月色真美",
+			"original": "月がきれい",
+			"date": "2017-04-06",
+			"rate": 7,
+			"progress": 8,
+			"episodes": 12,
+			"score": 7.9,
+			"updated": "2026-09-06T22:47:18+08:00",
+			"cover": {
+				"src": "/bangumi/207573.webp",
+				"width": 320,
+				"height": 459
+			}
+		},
+		{
+			"id": 207195,
+			"status": 2,
+			"title": "摇曳露营△",
+			"original": "ゆるキャン△",
+			"date": "2018-01-04",
+			"rate": 9,
+			"progress": 15,
+			"episodes": 12,
+			"score": 8.2,
+			"updated": "2026-08-09T12:15:54+08:00",
+			"cover": {
+				"src": "/bangumi/207195.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 590353,
+			"status": 2,
+			"title": "婚姻剧毒",
+			"original": "マリッジトキシン",
+			"date": "2026-04-07",
+			"rate": 6,
+			"progress": 13,
+			"episodes": 13,
+			"score": 6.1,
+			"updated": "2026-07-05T09:35:01+08:00",
+			"cover": {
+				"src": "/bangumi/590353.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 543360,
+			"status": 2,
+			"title": "上伊那牡丹，酒醉身姿似百合花般",
+			"original": "上伊那ぼたん、酔へる姿は百合の花",
+			"date": "2026-04-10",
+			"rate": 7,
+			"progress": 12,
+			"episodes": 12,
+			"score": 7.1,
+			"updated": "2026-07-05T09:34:57+08:00",
+			"cover": {
+				"src": "/bangumi/543360.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 510710,
+			"status": 2,
+			"title": "欢迎来到实力至上主义的教室 第四季",
+			"original": "ようこそ実力至上主義の教室へ 4th Season",
+			"date": "2026-04-01",
+			"rate": 6,
+			"progress": 16,
+			"episodes": 16,
+			"score": 6,
+			"updated": "2026-07-05T09:34:24+08:00",
+			"cover": {
+				"src": "/bangumi/510710.webp",
+				"width": 320,
+				"height": 449
+			}
+		},
+		{
+			"id": 508004,
+			"status": 2,
+			"title": "石纪元 科学与未来 第3部分",
+			"original": "Dr.STONE SCIENCE FUTURE 第3クール",
+			"date": "2026-04-02",
+			"rate": 6,
+			"progress": 13,
+			"episodes": 13,
+			"score": 7.3,
+			"updated": "2026-07-05T09:33:44+08:00",
+			"cover": {
+				"src": "/bangumi/508004.webp",
+				"width": 320,
+				"height": 450
+			}
+		},
+		{
+			"id": 3774,
+			"status": 2,
+			"title": "轻音少女 第二季",
+			"original": "けいおん！！",
+			"date": "2010-04-06",
+			"rate": 8,
+			"progress": 27,
+			"episodes": 26,
+			"score": 8.4,
+			"updated": "2026-06-16T17:07:17+08:00",
+			"cover": {
+				"src": "/bangumi/3774.webp",
+				"width": 320,
+				"height": 450
+			}
+		},
+		{
+			"id": 27364,
+			"status": 2,
+			"title": "冰菓",
+			"original": "氷菓",
+			"date": "2012-04-22",
+			"rate": 10,
+			"progress": 22,
+			"episodes": 22,
+			"score": 8.1,
+			"updated": "2026-06-16T17:06:56+08:00",
+			"cover": {
+				"src": "/bangumi/27364.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 55770,
+			"status": 2,
+			"title": "进击的巨人",
+			"original": "進撃の巨人",
+			"date": "2013-04-06",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 25,
+			"score": 8.2,
+			"updated": "2026-06-16T17:05:34+08:00",
+			"cover": {
+				"src": "/bangumi/55770.webp",
+				"width": 320,
+				"height": 442
+			}
+		},
+		{
+			"id": 202240,
+			"status": 2,
+			"title": "春宵苦短，少女前进吧！",
+			"original": "夜は短し歩けよ乙女",
+			"date": "2017-04-07",
+			"rate": 10,
+			"progress": 1,
+			"episodes": 1,
+			"score": 8.1,
+			"updated": "2026-06-16T14:11:08+08:00",
+			"cover": {
+				"src": "/bangumi/202240.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 1609,
+			"status": 2,
+			"title": "游戏王5D's",
+			"original": "遊☆戯☆王5D's",
+			"date": "2008-04-02",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 154,
+			"score": 8,
+			"updated": "2026-06-15T23:49:47+08:00",
+			"cover": {
+				"src": "/bangumi/1609.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 508003,
+			"status": 2,
+			"title": "石纪元 科学与未来 第2部分",
+			"original": "Dr.STONE SCIENCE FUTURE 第2クール",
+			"date": "2025-07-10",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-06-15T23:45:50+08:00",
+			"cover": {
+				"src": "/bangumi/508003.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 471578,
+			"status": 2,
+			"title": "石纪元 科学与未来",
+			"original": "Dr.STONE SCIENCE FUTURE",
+			"date": "2025-01-09",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-06-15T23:44:00+08:00",
+			"cover": {
+				"src": "/bangumi/471578.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 363600,
+			"status": 2,
+			"title": "pop子和pipi美的日常 第二季",
+			"original": "ポプテピピック TVアニメーション作品第二シリーズ",
+			"date": "2022-10-01",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 5.2,
+			"updated": "2026-06-15T23:43:15+08:00",
+			"cover": {
+				"src": "/bangumi/363600.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 331479,
+			"status": 2,
+			"title": "石纪元 龙水",
+			"original": "Dr.STONE 龍水",
+			"date": "2022-07-10",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 1,
+			"score": 7.1,
+			"updated": "2026-06-15T23:42:15+08:00",
+			"cover": {
+				"src": "/bangumi/331479.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 363242,
+			"status": 2,
+			"title": "古见同学有交流障碍症 第二季",
+			"original": "古見さんは、コミュ症です。2期",
+			"date": "2022-04-06",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-06-15T23:41:45+08:00",
+			"cover": {
+				"src": "/bangumi/363242.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 163046,
+			"status": 2,
+			"title": "迷家",
+			"original": "迷家-マヨイガ-",
+			"date": "2016-04-01",
+			"rate": 1,
+			"progress": 0,
+			"episodes": 12,
+			"score": 3.6,
+			"updated": "2026-06-15T23:41:37+08:00",
+			"cover": {
+				"src": "/bangumi/163046.webp",
+				"width": 320,
+				"height": 462
+			}
+		},
+		{
+			"id": 424372,
+			"status": 2,
+			"title": "石纪元 新世界 第2部分",
+			"original": "Dr.STONE NEW WORLD 第2クール",
+			"date": "2023-10-12",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 11,
+			"score": 7.4,
+			"updated": "2026-06-15T23:41:32+08:00",
+			"cover": {
+				"src": "/bangumi/424372.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 114968,
+			"status": 2,
+			"title": "无头骑士异闻录×2 结",
+			"original": "デュラララ!!×2 結",
+			"date": "2016-01-09",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.2,
+			"updated": "2026-06-15T23:41:22+08:00",
+			"cover": {
+				"src": "/bangumi/114968.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 505895,
+			"status": 2,
+			"title": "悲喜渔生",
+			"original": "ネガポジアングラー",
+			"date": "2024-10-03",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-06-15T23:40:59+08:00",
+			"cover": {
+				"src": "/bangumi/505895.webp",
+				"width": 320,
+				"height": 447
+			}
+		},
+		{
+			"id": 363101,
+			"status": 2,
+			"title": "石纪元 新世界",
+			"original": "Dr.STONE NEW WORLD",
+			"date": "2023-04-06",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 11,
+			"score": 7.2,
+			"updated": "2026-06-15T23:40:45+08:00",
+			"cover": {
+				"src": "/bangumi/363101.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 460306,
+			"status": 2,
+			"title": "青之箱",
+			"original": "アオのハコ",
+			"date": "2024-10-03",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 25,
+			"score": 6.8,
+			"updated": "2026-06-15T23:40:34+08:00",
+			"cover": {
+				"src": "/bangumi/460306.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 167434,
+			"status": 2,
+			"title": "少女编号",
+			"original": "ガーリッシュ ナンバー",
+			"date": "2016-10-06",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.6,
+			"updated": "2026-06-15T23:40:04+08:00",
+			"cover": {
+				"src": "/bangumi/167434.webp",
+				"width": 320,
+				"height": 467
+			}
+		},
+		{
+			"id": 302076,
+			"status": 2,
+			"title": "全员恶玉",
+			"original": "アクダマドライブ",
+			"date": "2020-10-08",
+			"rate": 3,
+			"progress": 0,
+			"episodes": 12,
+			"score": 4.7,
+			"updated": "2026-06-15T23:39:42+08:00",
+			"cover": {
+				"src": "/bangumi/302076.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 114967,
+			"status": 2,
+			"title": "无头骑士异闻录×2 转",
+			"original": "デュラララ!!×2 転",
+			"date": "2015-07-04",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.2,
+			"updated": "2026-06-15T23:39:27+08:00",
+			"cover": {
+				"src": "/bangumi/114967.webp",
+				"width": 320,
+				"height": 460
+			}
+		},
+		{
+			"id": 357962,
+			"status": 2,
+			"title": "魔都精兵的奴隶",
+			"original": "魔都精兵のスレイブ",
+			"date": "2024-01-04",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.1,
+			"updated": "2026-06-15T23:38:22+08:00",
+			"cover": {
+				"src": "/bangumi/357962.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 99941,
+			"status": 2,
+			"title": "无头骑士异闻录×2 承",
+			"original": "デュラララ!!×2 承",
+			"date": "2015-01-10",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.4,
+			"updated": "2026-06-15T23:37:50+08:00",
+			"cover": {
+				"src": "/bangumi/99941.webp",
+				"width": 320,
+				"height": 456
+			}
+		},
+		{
+			"id": 587454,
+			"status": 2,
+			"title": "我们不可能成为恋人！绝对不行。 (※似乎可行？) 〜再次闪耀！〜",
+			"original": "わたしが恋人になれるわけないじゃん、ムリムリ!（※ムリじゃなかった!?）〜ネクストシャイン！〜",
+			"date": "2026-01-01",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 5,
+			"score": 7.3,
+			"updated": "2026-06-15T23:37:29+08:00",
+			"cover": {
+				"src": "/bangumi/587454.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 306429,
+			"status": 2,
+			"title": "成神之日",
+			"original": "神様になった日",
+			"date": "2020-10-10",
+			"rate": 3,
+			"progress": 0,
+			"episodes": 12,
+			"score": 3.9,
+			"updated": "2026-06-15T23:37:11+08:00",
+			"cover": {
+				"src": "/bangumi/306429.webp",
+				"width": 320,
+				"height": 481
+			}
+		},
+		{
+			"id": 93377,
+			"status": 2,
+			"title": "瑞克和莫蒂 第一季",
+			"original": "Rick and Morty Season 1",
+			"date": "2013-12-02",
+			"rate": 9,
+			"progress": 0,
+			"episodes": 11,
+			"score": 8.4,
+			"updated": "2026-06-15T23:36:43+08:00",
+			"cover": {
+				"src": "/bangumi/93377.webp",
+				"width": 320,
+				"height": 480
+			}
+		},
+		{
+			"id": 296261,
+			"status": 2,
+			"title": "石纪元 石之战争",
+			"original": "Dr.STONE STONE WARS",
+			"date": "2021-01-14",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 11,
+			"score": 7.1,
+			"updated": "2026-06-15T23:36:31+08:00",
+			"cover": {
+				"src": "/bangumi/296261.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 52170,
+			"status": 2,
+			"title": "问题儿童都来自异世界？",
+			"original": "問題児たちが異世界から来るそうですよ?",
+			"date": "2013-01-11",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 10,
+			"score": 6.5,
+			"updated": "2026-06-15T23:36:06+08:00",
+			"cover": {
+				"src": "/bangumi/52170.webp",
+				"width": 320,
+				"height": 480
+			}
+		},
+		{
+			"id": 212279,
+			"status": 2,
+			"title": "pop子和pipi美的日常",
+			"original": "ポプテピピック",
+			"date": "2018-01-06",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 5.7,
+			"updated": "2026-06-15T23:35:56+08:00",
+			"cover": {
+				"src": "/bangumi/212279.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 213076,
+			"status": 2,
+			"title": "如果有妹妹就好了。",
+			"original": "妹さえいればいい。",
+			"date": "2017-10-08",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.7,
+			"updated": "2026-06-15T23:35:23+08:00",
+			"cover": {
+				"src": "/bangumi/213076.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 226540,
+			"status": 2,
+			"title": "魔法禁书目录 第三季",
+			"original": "とある魔術の禁書目録Ⅲ",
+			"date": "2018-10-05",
+			"rate": 4,
+			"progress": 0,
+			"episodes": 26,
+			"score": 5.4,
+			"updated": "2026-06-15T23:35:03+08:00",
+			"cover": {
+				"src": "/bangumi/226540.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 282000,
+			"status": 2,
+			"title": "五等分的新娘∬",
+			"original": "五等分の花嫁∬",
+			"date": "2021-01-07",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.6,
+			"updated": "2026-06-15T23:34:54+08:00",
+			"cover": {
+				"src": "/bangumi/282000.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 325286,
+			"status": 2,
+			"title": "薇薇 -萤石眼之歌-",
+			"original": "Vivy -Fluorite Eye's Song-",
+			"date": "2021-04-03",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.1,
+			"updated": "2026-06-15T23:34:33+08:00",
+			"cover": {
+				"src": "/bangumi/325286.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 23685,
+			"status": 2,
+			"title": "加速世界",
+			"original": "アクセル・ワールド",
+			"date": "2012-04-06",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 24,
+			"score": 6.7,
+			"updated": "2026-06-15T23:34:13+08:00",
+			"cover": {
+				"src": "/bangumi/23685.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 371546,
+			"status": 2,
+			"title": "欢迎来到实力至上主义的教室 第二季",
+			"original": "ようこそ実力至上主義の教室へ 2nd Season",
+			"date": "2022-07-04",
+			"rate": 5,
+			"progress": 0,
+			"episodes": 13,
+			"score": 5.8,
+			"updated": "2026-06-15T23:34:01+08:00",
+			"cover": {
+				"src": "/bangumi/371546.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 228254,
+			"status": 2,
+			"title": "约会大作战 第三季",
+			"original": "デート・ア・ライブⅢ",
+			"date": "2019-01-11",
+			"rate": 5,
+			"progress": 0,
+			"episodes": 12,
+			"score": 5.2,
+			"updated": "2026-06-15T23:33:47+08:00",
+			"cover": {
+				"src": "/bangumi/228254.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 217660,
+			"status": 2,
+			"title": "盾之勇者成名录",
+			"original": "盾の勇者の成り上がり",
+			"date": "2019-01-09",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 25,
+			"score": 5.6,
+			"updated": "2026-06-15T23:33:34+08:00",
+			"cover": {
+				"src": "/bangumi/217660.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 313852,
+			"status": 2,
+			"title": "街角魔族 2丁目",
+			"original": "まちカドまぞく 2丁目",
+			"date": "2022-04-07",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.8,
+			"updated": "2026-06-15T23:33:24+08:00",
+			"cover": {
+				"src": "/bangumi/313852.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 142758,
+			"status": 2,
+			"title": "线上游戏的老婆不可能是女生？",
+			"original": "ネトゲの嫁は女の子じゃないと思った?",
+			"date": "2016-04-07",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6,
+			"updated": "2026-06-15T23:33:15+08:00",
+			"cover": {
+				"src": "/bangumi/142758.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 204145,
+			"status": 2,
+			"title": "调教咖啡厅",
+			"original": "ブレンド・S",
+			"date": "2017-10-07",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.8,
+			"updated": "2026-06-15T23:33:02+08:00",
+			"cover": {
+				"src": "/bangumi/204145.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 220566,
+			"status": 2,
+			"title": "杀戮天使",
+			"original": "殺戮の天使",
+			"date": "2018-07-06",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 16,
+			"score": 6.4,
+			"updated": "2026-06-15T23:32:45+08:00",
+			"cover": {
+				"src": "/bangumi/220566.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 209408,
+			"status": 2,
+			"title": "狂赌之渊",
+			"original": "賭ケグルイ",
+			"date": "2017-07-01",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7,
+			"updated": "2026-06-15T23:32:26+08:00",
+			"cover": {
+				"src": "/bangumi/209408.webp",
+				"width": 320,
+				"height": 461
+			}
+		},
+		{
+			"id": 227718,
+			"status": 2,
+			"title": "MEGALO BOX",
+			"original": "メガロボクス",
+			"date": "2018-04-05",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.6,
+			"updated": "2026-06-15T23:32:20+08:00",
+			"cover": {
+				"src": "/bangumi/227718.webp",
+				"width": 320,
+				"height": 441
+			}
+		},
+		{
+			"id": 287488,
+			"status": 2,
+			"title": "佐贺偶像是传奇 复仇",
+			"original": "ゾンビランドサガ リベンジ",
+			"date": "2021-04-08",
+			"rate": 9,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.8,
+			"updated": "2026-06-15T23:32:08+08:00",
+			"cover": {
+				"src": "/bangumi/287488.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 251831,
+			"status": 2,
+			"title": "齐木楠雄的灾难 完结篇",
+			"original": "斉木楠雄のΨ難 完結編",
+			"date": "2018-12-28",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 2,
+			"score": 7.6,
+			"updated": "2026-06-15T23:32:00+08:00",
+			"cover": {
+				"src": "/bangumi/251831.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 225631,
+			"status": 2,
+			"title": "黑社会的超能力女儿",
+			"original": "ヒナまつり",
+			"date": "2018-04-06",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.2,
+			"updated": "2026-06-15T23:31:29+08:00",
+			"cover": {
+				"src": "/bangumi/225631.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 266794,
+			"status": 2,
+			"title": "石纪元",
+			"original": "Dr.STONE",
+			"date": "2019-07-05",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 24,
+			"score": 7.3,
+			"updated": "2026-06-15T23:30:59+08:00",
+			"cover": {
+				"src": "/bangumi/266794.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 56093,
+			"status": 2,
+			"title": "弹丸论破 希望学园与绝望高中生",
+			"original": "ダンガンロンパ 希望の学園と絶望の高校生 THE ANIMATION",
+			"date": "2013-07-04",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 13,
+			"score": 6.6,
+			"updated": "2026-06-15T23:30:51+08:00",
+			"cover": {
+				"src": "/bangumi/56093.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 357961,
+			"status": 2,
+			"title": "跃动青春",
+			"original": "スキップとローファー",
+			"date": "2023-04-04",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.7,
+			"updated": "2026-06-15T23:30:37+08:00",
+			"cover": {
+				"src": "/bangumi/357961.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 356756,
+			"status": 2,
+			"title": "派对浪客诸葛孔明",
+			"original": "パリピ孔明",
+			"date": "2022-04-05",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7,
+			"updated": "2026-06-15T23:30:19+08:00",
+			"cover": {
+				"src": "/bangumi/356756.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 11834,
+			"status": 2,
+			"title": "银魂'",
+			"original": "銀魂'",
+			"date": "2011-04-04",
+			"rate": 9,
+			"progress": 0,
+			"episodes": 51,
+			"score": 8.7,
+			"updated": "2026-06-15T23:30:04+08:00",
+			"cover": {
+				"src": "/bangumi/11834.webp",
+				"width": 320,
+				"height": 480
+			}
+		},
+		{
+			"id": 17883,
+			"status": 2,
+			"title": "我的朋友很少",
+			"original": "僕は友達が少ない",
+			"date": "2011-10-06",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.8,
+			"updated": "2026-06-15T23:29:42+08:00",
+			"cover": {
+				"src": "/bangumi/17883.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 271687,
+			"status": 2,
+			"title": "虚构推理",
+			"original": "虚構推理",
+			"date": "2020-01-11",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.3,
+			"updated": "2026-06-15T23:29:32+08:00",
+			"cover": {
+				"src": "/bangumi/271687.webp",
+				"width": 320,
+				"height": 437
+			}
+		},
+		{
+			"id": 272510,
+			"status": 2,
+			"title": "街角魔族",
+			"original": "まちカドまぞく",
+			"date": "2019-07-11",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.5,
+			"updated": "2026-06-15T23:29:12+08:00",
+			"cover": {
+				"src": "/bangumi/272510.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 76325,
+			"status": 2,
+			"title": "约会大作战 第二季",
+			"original": "デート・ア・ライブII",
+			"date": "2014-04-11",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 10,
+			"score": 6.1,
+			"updated": "2026-06-15T23:29:07+08:00",
+			"cover": {
+				"src": "/bangumi/76325.webp",
+				"width": 320,
+				"height": 450
+			}
+		},
+		{
+			"id": 214799,
+			"status": 2,
+			"title": "宝石之国",
+			"original": "宝石の国",
+			"date": "2017-10-07",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-06-15T23:28:53+08:00",
+			"cover": {
+				"src": "/bangumi/214799.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 411427,
+			"status": 2,
+			"title": "间谍过家家 第二季",
+			"original": "SPY×FAMILY Season 2",
+			"date": "2023-10-07",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.2,
+			"updated": "2026-06-15T23:28:44+08:00",
+			"cover": {
+				"src": "/bangumi/411427.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 256114,
+			"status": 2,
+			"title": "五等分的新娘",
+			"original": "五等分の花嫁",
+			"date": "2019-01-10",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.1,
+			"updated": "2026-06-15T23:28:31+08:00",
+			"cover": {
+				"src": "/bangumi/256114.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 265708,
+			"status": 2,
+			"title": "女高中生的无所事事",
+			"original": "女子高生の無駄づかい",
+			"date": "2019-07-05",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-06-15T23:28:25+08:00",
+			"cover": {
+				"src": "/bangumi/265708.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 296367,
+			"status": 2,
+			"title": "SSSS.电光机王",
+			"original": "SSSS.DYNAZENON",
+			"date": "2021-04-02",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.5,
+			"updated": "2026-06-15T23:28:13+08:00",
+			"cover": {
+				"src": "/bangumi/296367.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 243916,
+			"status": 2,
+			"title": "约定的梦幻岛",
+			"original": "約束のネバーランド",
+			"date": "2019-01-10",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 7.6,
+			"updated": "2026-06-15T23:28:03+08:00",
+			"cover": {
+				"src": "/bangumi/243916.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 288,
+			"status": 2,
+			"title": "寒蝉鸣泣之时 解",
+			"original": "ひぐらしのなく頃に解",
+			"date": "2007-07-05",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 24,
+			"score": 8.1,
+			"updated": "2026-06-15T23:27:54+08:00",
+			"cover": {
+				"src": "/bangumi/288.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 211027,
+			"status": 2,
+			"title": "OVERLORD 第二季",
+			"original": "オーバーロードⅡ",
+			"date": "2018-01-09",
+			"rate": 6,
+			"progress": 0,
+			"episodes": 13,
+			"score": 6.6,
+			"updated": "2026-06-15T23:27:47+08:00",
+			"cover": {
+				"src": "/bangumi/211027.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 204027,
+			"status": 2,
+			"title": "齐木楠雄的灾难 第二季",
+			"original": "斉木楠雄のΨ難 第2期",
+			"date": "2018-01-16",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 24,
+			"score": 7.7,
+			"updated": "2026-06-15T23:27:34+08:00",
+			"cover": {
+				"src": "/bangumi/204027.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 2463,
+			"status": 2,
+			"title": "无头骑士异闻录",
+			"original": "デュラララ!!",
+			"date": "2010-01-07",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 26,
+			"score": 7.9,
+			"updated": "2026-06-15T23:27:16+08:00",
+			"cover": {
+				"src": "/bangumi/2463.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 249637,
+			"status": 2,
+			"title": "天使降临到了我身边！",
+			"original": "私に天使が舞い降りた！",
+			"date": "2019-01-08",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.3,
+			"updated": "2026-06-15T23:27:12+08:00",
+			"cover": {
+				"src": "/bangumi/249637.webp",
+				"width": 320,
+				"height": 457
+			}
+		},
+		{
+			"id": 126173,
+			"status": 2,
+			"title": "ReLIFE",
+			"date": "2016-07-01",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.7,
+			"updated": "2026-06-15T23:27:03+08:00",
+			"cover": {
+				"src": "/bangumi/126173.webp",
+				"width": 320,
+				"height": 456
+			}
+		},
+		{
+			"id": 277954,
+			"status": 2,
+			"title": "我的青春恋爱物语果然有问题 完",
+			"original": "やはり俺の青春ラブコメはまちがっている。完",
+			"date": "2020-07-09",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 12,
+			"score": 6.7,
+			"updated": "2026-06-15T23:26:56+08:00",
+			"cover": {
+				"src": "/bangumi/277954.webp",
+				"width": 320,
+				"height": 447
+			}
+		},
+		{
+			"id": 114685,
+			"status": 2,
+			"title": "可塑性记忆",
+			"original": "プラスティック・メモリーズ",
+			"date": "2015-04-04",
+			"rate": 7,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7,
+			"updated": "2026-06-15T23:26:31+08:00",
+			"cover": {
+				"src": "/bangumi/114685.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 321885,
+			"status": 4,
+			"title": "链锯人",
+			"original": "チェンソーマン",
+			"date": "2022-10-11",
+			"rate": 0,
+			"progress": 3,
+			"episodes": 12,
+			"score": 6.9,
+			"updated": "2026-11-07T19:49:42+08:00",
+			"cover": {
+				"src": "/bangumi/321885.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 218707,
+			"status": 4,
+			"title": "少女终末旅行",
+			"original": "少女終末旅行",
+			"date": "2017-10-06",
+			"rate": 0,
+			"progress": 2,
+			"episodes": 12,
+			"score": 8.1,
+			"updated": "2026-08-09T12:15:03+08:00",
+			"cover": {
+				"src": "/bangumi/218707.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 282372,
+			"status": 4,
+			"title": "安达与岛村",
+			"original": "安達としまむら",
+			"date": "2020-10-08",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 12,
+			"score": 7.3,
+			"updated": "2026-08-09T12:14:53+08:00",
+			"cover": {
+				"src": "/bangumi/282372.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
+			"id": 551123,
+			"status": 4,
+			"title": "木头风纪委员和迷你裙JK的故事",
+			"original": "ポンコツ風紀委員とスカート丈が不適切なJKの話",
+			"date": "2026-04-06",
+			"rate": 0,
+			"progress": 7,
+			"episodes": 12,
+			"score": 7.1,
+			"updated": "2026-08-09T12:14:35+08:00",
+			"cover": {
+				"src": "/bangumi/551123.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 496276,
+			"status": 5,
+			"title": "攻壳机动队 THE GHOST IN THE SHELL",
+			"original": "攻殻機動隊 THE GHOST IN THE SHELL",
+			"date": "2026-07-07",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 10,
+			"score": 7.1,
+			"updated": "2026-09-09T19:13:45+08:00",
+			"cover": {
+				"src": "/bangumi/496276.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
+		{
+			"id": 541285,
+			"status": 5,
+			"title": "与你相恋到生命尽头",
+			"original": "きみが死ぬまで恋をしたい",
+			"date": "2026-07-07",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 13,
+			"score": 6.6,
+			"updated": "2026-09-09T19:13:40+08:00",
+			"cover": {
+				"src": "/bangumi/541285.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 606263,
+			"status": 5,
+			"title": "主播女孩重度依赖",
+			"original": "NEEDY GIRL OVERDOSE",
+			"date": "2026-04-04",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 13,
+			"score": 4.7,
+			"updated": "2026-09-06T22:49:19+08:00",
+			"cover": {
+				"src": "/bangumi/606263.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 486054,
+			"status": 5,
+			"title": "魔都精兵的奴隶 第二季",
+			"original": "魔都精兵のスレイブ2",
+			"date": "2026-01-08",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 12,
+			"score": 6.5,
+			"updated": "2026-09-06T22:49:15+08:00",
+			"cover": {
+				"src": "/bangumi/486054.webp",
+				"width": 320,
+				"height": 453
+			}
+		},
+		{
+			"id": 564289,
+			"status": 5,
+			"title": "想结束这场“我爱你”的游戏",
+			"original": "愛してるゲームを終わらせたい",
+			"date": "2026-04-14",
+			"rate": 0,
+			"progress": 1,
+			"episodes": 12,
+			"score": 6.5,
+			"updated": "2026-09-06T22:49:13+08:00",
+			"cover": {
+				"src": "/bangumi/564289.webp",
+				"width": 320,
+				"height": 452
+			}
+		}
+	]
+}
