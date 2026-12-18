@@ -49,6 +49,11 @@ export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
 		LinkPreset.Archive,
+		{
+			// 数据由 GitHub Actions 每天从 Bangumi 同步，见 scripts/fetch-bangumi.mjs
+			name: "追番",
+			url: "/bangumi/",
+		},
 		LinkPreset.About,
 		{
 			name: "GitHub",

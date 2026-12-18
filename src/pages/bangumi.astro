@@ -1,0 +1,365 @@
+---
+/**
+ * 追番页：把 scripts/fetch-bangumi.mjs 同步进仓库的数据静态渲染出来。
+ * 标签的切换靠单选按钮加 CSS 完成，不需要脚本。
+ */
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+type Item = {
+	id: number;
+	status: number;
+	title: string;
+	original?: string;
+	date: string;
+	rate: number;
+	progress: number;
+	episodes: number | null;
+	score: number;
+	updated: string;
+	cover: { src: string; width: number; height: number } | null;
+};
+
+type Data = {
+	user: {
+		id: number;
+		username: string;
+		nickname: string;
+		avatar: string | null;
+	};
+	counts: Record<string, number>;
+	items: Item[];
+};
+
+// 顺序和数量上限都跟着 scripts/fetch-bangumi.mjs 里的 STATUSES。
+const TABS = [
+	{ key: "doing", status: 3, label: "在看" },
+	{ key: "wish", status: 1, label: "想看" },
+	{ key: "watched", status: 2, label: "看过" },
+	{ key: "onhold", status: 4, label: "搁置" },
+	{ key: "dropped", status: 5, label: "抛弃" },
+] as const;
+
+// 仓库里还没有数据文件时（第一次同步之前）页面照常构建，只是没有内容。
+const dataFiles = import.meta.glob("../data/bangumi.json", { eager: true });
+const data = dataFiles["../data/bangumi.json"] as Data | undefined;
+const items = data?.items ?? [];
+
+const storedOf = (status: number) =>
+	items.filter((item) => item.status === status).length;
+
+// 每张卡片下面的一行小字，按标签显示不同的信息。
+const metaOf = (item: Item) => {
+	if (item.status === 3 || item.status === 4) {
+		return item.episodes
+			? `${item.progress} / ${item.episodes} 话`
+			: `已看 ${item.progress} 话`;
+	}
+	if (item.rate > 0) {
+		return `★ ${item.rate}`;
+	}
+	return item.date.slice(0, 4);
+};
+
+const noteOf = (key: string, status: number, label: string) => {
+	const total = data?.counts[key] ?? 0;
+	const stored = storedOf(status);
+	if (total === 0) {
+		return `${label}里还没有东西。`;
+	}
+	if (stored < total) {
+		return `Bangumi 上${label}的有 ${total} 部，这里列出最近更新的 ${stored} 部。`;
+	}
+	return "";
+};
+---
+
+<MainGridLayout title="追番" description="我在 Bangumi 上记录的动画">
+	<div class="card-base px-6 md:px-10 pt-8 pb-8 mb-4">
+		{!data && <p class="bgm-pending">追番数据还没有同步进来。</p>}
+		{data && items.length === 0 && <p class="bgm-pending">Bangumi 上还没有收藏动画。</p>}
+		{
+			data && items.length > 0 && (
+				<section class="bgm" aria-label="追番列表">
+					<header class="bgm-header">
+						<div>
+							<p class="bgm-kicker">BANGUMI</p>
+							<h1>追番</h1>
+						</div>
+						<a class="bgm-profile" href={`https://bgm.tv/user/${data.user.id}`} target="_blank" rel="noopener">
+							{data.user.avatar && <img src={data.user.avatar} alt="" width="28" height="28" />}
+							<span>{data.user.nickname || data.user.username}</span>
+						</a>
+					</header>
+
+					{/* 单选按钮是网格前面的同级元素，CSS 靠这个关系决定显示哪一栏 */}
+					{TABS.map((tab, index) => (
+						<>
+							<input
+								type="radio"
+								class="bgm-radio"
+								name="bgm-tab"
+								id={`bgm-tab-${tab.key}`}
+								value={tab.key}
+								checked={index === 0}
+							/>
+							<label class="bgm-tab" for={`bgm-tab-${tab.key}`}>
+								{tab.label}
+								<span class="bgm-count">{data.counts[tab.key] ?? 0}</span>
+							</label>
+						</>
+					))}
+
+					{TABS.map((tab) => {
+						const note = noteOf(tab.key, tab.status, tab.label);
+						return note ? <p class="bgm-note" data-note={tab.key}>{note}</p> : null;
+					})}
+
+					<ul class="bgm-grid">
+						{items.map((item) => (
+							<li class="bgm-item" data-status={item.status} data-reveal>
+								<a
+									class="bgm-card"
+									href={`https://bgm.tv/subject/${item.id}`}
+									target="_blank"
+									rel="noopener"
+									title={item.original}
+								>
+									{item.cover ? (
+										<img
+											class="bgm-cover"
+											src={item.cover.src}
+											width={item.cover.width}
+											height={item.cover.height}
+											alt=""
+											loading="lazy"
+											decoding="async"
+										/>
+									) : (
+										<span class="bgm-cover bgm-cover-empty" aria-hidden="true">?</span>
+									)}
+									<span class="bgm-title">{item.title}</span>
+									<span class="bgm-meta">{metaOf(item)}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</div>
+</MainGridLayout>
+
+<style>
+	/* Colours come from Fuwari's theme variables, so the page follows light/dark mode
+	   and the visitor's theme colour, like the home page does. */
+	.bgm {
+		--bgm-text: var(--btn-content);
+		--bgm-text-muted: color-mix(in oklab, var(--btn-content) 62%, transparent);
+	}
+
+	.bgm-pending {
+		margin: 0;
+		color: var(--btn-content);
+	}
+
+	.bgm-header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.9rem;
+	}
+
+	.bgm-header h1 {
+		margin: 0;
+		color: var(--bgm-text);
+		font-size: clamp(2rem, 5vw, 3rem);
+		font-weight: 750;
+		letter-spacing: -0.045em;
+		line-height: 1.1;
+	}
+
+	.bgm-kicker {
+		margin: 0 0 0.45rem;
+		color: var(--primary);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+	}
+
+	.bgm-profile {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-bottom: 0.2rem;
+		color: var(--bgm-text-muted);
+		font-size: 0.86rem;
+		text-decoration: none;
+		transition: color 160ms ease;
+	}
+
+	.bgm-profile:hover {
+		color: var(--primary);
+	}
+
+	.bgm-profile img {
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 999px;
+	}
+
+	/*
+	 * The tabs are radio buttons, so switching needs no script. The buttons themselves are
+	 * hidden but stay focusable; their labels are what is seen, and the grid and the notes
+	 * follow them as siblings, which is how CSS knows which tab is selected.
+	 */
+	.bgm-radio {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.bgm-tab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0 0.35rem 1.1rem 0;
+		padding: 0.4rem 0.9rem;
+		border: 1px solid var(--line-divider);
+		border-radius: 999px;
+		color: var(--bgm-text-muted);
+		font-size: 0.86rem;
+		font-weight: 600;
+		vertical-align: top;
+		cursor: pointer;
+		transition:
+			color 160ms ease,
+			border-color 160ms ease,
+			background-color 160ms ease;
+	}
+
+	.bgm-tab:hover {
+		border-color: var(--primary);
+		color: var(--bgm-text);
+	}
+
+	.bgm-radio:checked + .bgm-tab {
+		border-color: var(--primary);
+		background: color-mix(in oklab, var(--primary) 12%, transparent);
+		color: var(--primary);
+	}
+
+	.bgm-radio:focus-visible + .bgm-tab {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+
+	.bgm-count {
+		font-size: 0.75rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.85;
+	}
+
+	.bgm-note {
+		display: none;
+		margin: 0 0 1rem;
+		color: var(--bgm-text-muted);
+		font-size: 0.86rem;
+	}
+
+	.bgm-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+		gap: 1.4rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Only the selected tab's items are listed. */
+	.bgm-item {
+		display: none;
+		min-width: 0;
+	}
+
+	.bgm-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		color: var(--bgm-text);
+		text-decoration: none;
+	}
+
+	.bgm-cover {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		border-radius: 0.75rem;
+		background: var(--btn-regular-bg);
+		box-shadow: 0 10px 24px rgb(20 30 27 / 7%);
+		transition:
+			transform 220ms var(--ease-out-quint),
+			box-shadow 220ms ease;
+	}
+
+	:global(.dark) .bgm-cover {
+		box-shadow: none;
+	}
+
+	.bgm-card:hover .bgm-cover {
+		box-shadow: 0 16px 32px rgb(20 30 27 / 12%);
+		transform: translateY(-3px);
+	}
+
+	:global(.dark) .bgm-card:hover .bgm-cover {
+		box-shadow: none;
+	}
+
+	.bgm-cover-empty {
+		display: grid;
+		place-items: center;
+		color: var(--bgm-text-muted);
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	.bgm-title {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 0.84rem;
+		font-weight: 600;
+		line-height: 1.45;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		transition: color 160ms ease;
+	}
+
+	.bgm-card:hover .bgm-title {
+		color: var(--primary);
+	}
+
+	.bgm-meta {
+		min-height: 1.2em;
+		color: var(--bgm-text-muted);
+		font-size: 0.74rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	#bgm-tab-doing:checked ~ .bgm-grid .bgm-item[data-status="3"],
+	#bgm-tab-wish:checked ~ .bgm-grid .bgm-item[data-status="1"],
+	#bgm-tab-watched:checked ~ .bgm-grid .bgm-item[data-status="2"],
+	#bgm-tab-onhold:checked ~ .bgm-grid .bgm-item[data-status="4"],
+	#bgm-tab-dropped:checked ~ .bgm-grid .bgm-item[data-status="5"] {
+		display: block;
+	}
+
+	#bgm-tab-doing:checked ~ .bgm-note[data-note="doing"],
+	#bgm-tab-wish:checked ~ .bgm-note[data-note="wish"],
+	#bgm-tab-watched:checked ~ .bgm-note[data-note="watched"],
+	#bgm-tab-onhold:checked ~ .bgm-note[data-note="onhold"],
+	#bgm-tab-dropped:checked ~ .bgm-note[data-note="dropped"] {
+		display: block;
+	}
+</style>

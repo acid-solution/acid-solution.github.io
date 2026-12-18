@@ -7,12 +7,6 @@ on:
   schedule:
     - cron: "40 21 * * *" # 每天北京时间 05:40
   workflow_dispatch:
-  # 开发期间用：这两个文件有改动时自动跑一次
-  push:
-    branches: [ bangumi ]
-    paths:
-      - ".github/workflows/bangumi-sync.yml"
-      - "scripts/fetch-bangumi.mjs"
 
 permissions:
   contents: write
