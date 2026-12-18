@@ -1,30 +1,34 @@
 ---
+import { toneStyle } from "../../utils/tones";
+
 interface Props {
 	badge?: string;
 	url?: string;
 	label?: string;
+	/** The category this entry is for. It decides the colour: see src/utils/tones.ts. */
+	tone?: string;
 }
-const { badge, url, label } = Astro.props;
+const { badge, url, label, tone } = Astro.props;
 ---
 <a href={url} aria-label={label}>
     <button
-        class:list={`
+        class:list={[`
             w-full
             h-10
-            rounded-lg
+            rounded-xl
             bg-none
             hover:bg-[var(--btn-plain-bg-hover)]
             active:bg-[var(--btn-plain-bg-active)]
             transition-all
             pl-2
             hover:pl-3
-            
+
             text-neutral-700
             hover:text-[var(--primary)]
             dark:text-neutral-300
             dark:hover:text-[var(--primary)]
-        `
-        }
+        `, { "category-button": tone }]}
+        style={tone ? toneStyle(tone) : undefined}
     >
         <div class="flex items-center justify-between relative mr-2">
             <div class="overflow-hidden text-left whitespace-nowrap overflow-ellipsis  ">
@@ -41,3 +45,32 @@ const { badge, url, label } = Astro.props;
         </div>
     </button>
 </a>
+
+<style>
+    /* A category's entry has a dot in its colour before the name, and its count is a
+       pill in the same colour. */
+    .category-button {
+        --tone: var(--primary);
+    }
+
+    .category-button > div > div:first-child::before {
+        content: "";
+        display: inline-block;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin-right: 0.55rem;
+        border-radius: 50%;
+        background: var(--tone);
+        vertical-align: 1px;
+    }
+
+    .category-button > div > div:last-child {
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--tone) 16%, transparent);
+        color: var(--tone);
+    }
+
+    .category-button:hover {
+        color: var(--tone);
+    }
+</style>

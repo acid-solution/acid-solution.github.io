@@ -6,6 +6,7 @@
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
+import { toneStyle } from "@utils/tones";
 import { getCategoryUrl, getPostUrlBySlug, url } from "@utils/url-utils";
 import { siteConfig } from "../config";
 
@@ -76,7 +77,7 @@ const sections = homeSections
 
 			<div class="home-latest-grid">
 				{latestPosts.map((post, index) => (
-					<a class="home-latest-card motion-rise" href={getPostUrlBySlug(post.slug)} style={`--i: ${index + 2}`}>
+                    <a class="home-latest-card motion-rise" href={getPostUrlBySlug(post.slug)} style={`${toneStyle(post.data.category ?? "")}--i: ${index + 2}`}>
 						<div class="home-card-meta">
 							<span>{post.data.category}</span>
 							<time datetime={formatDateToYYYYMMDD(post.data.published)}>{fullDate(post.data.published)}</time>
@@ -90,7 +91,7 @@ const sections = homeSections
 		</section>
 
 		{sections.map((section) => (
-			<section class="home-block home-category" aria-labelledby={`section-${section.index + 1}-heading`}>
+			<section class="home-block home-category" aria-labelledby={`section-${section.index + 1}-heading`} style={toneStyle(section.name)}>
 				<div class="home-section-heading" data-reveal>
 					<div>
 						<p class="home-section-kicker">SECTION {String(section.index + 1).padStart(2, "0")}</p>
@@ -119,20 +120,24 @@ const sections = homeSections
 </MainGridLayout>
 
 <style>
-	/* Colours come from Fuwari's theme variables, so the page follows light/dark mode
-	   and the visitor's theme colour. The old site used a fixed green (#55736a). */
+	/* Colours come from Fuwari's theme variables, so the page follows light/dark mode.
+	   Each category also has a colour of its own, set as `--tone` on its section and on the
+	   cards above (src/utils/tones.ts); what has none takes the site's primary colour. */
 	.home-dashboard {
-		--home-border: rgb(127 127 127 / 18%);
-		--home-accent: var(--btn-content);
+		--home-border: var(--line-divider);
+		--home-accent: var(--primary);
 		--home-text: var(--btn-content);
 		--home-text-muted: color-mix(in oklab, var(--btn-content) 62%, transparent);
-		--home-accent-soft: color-mix(in oklab, var(--btn-content) 12%, transparent);
-		--home-accent-line: color-mix(in oklab, var(--btn-content) 42%);
+		--home-panel: #f7fbf7;
 		/* The card itself fades in first (Fuwari's own entrance); the items inside start after that. */
 		--rise-delay: 120ms;
 
 		width: 100%;
 		padding-bottom: 1.5rem;
+	}
+
+	:global(.dark) .home-dashboard {
+		--home-panel: rgb(24 39 32 / 88%);
 	}
 
 	.home-hero {
@@ -149,13 +154,21 @@ const sections = homeSections
 		letter-spacing: 0.13em;
 	}
 
+	/* The site's name in the acid gradient. The dark mode lets it glow. */
 	.home-hero h1 {
 		margin: 0;
-		color: var(--home-text);
+		background: var(--accent-gradient);
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: transparent;
 		font-size: clamp(2.2rem, 6vw, 4.2rem);
 		font-weight: 750;
 		letter-spacing: -0.055em;
 		line-height: 1;
+	}
+
+	:global(.dark) .home-hero h1 {
+		filter: drop-shadow(0 0 20px rgb(163 230 53 / 40%));
 	}
 
 	.home-block {
@@ -196,37 +209,49 @@ const sections = homeSections
 		gap: 1rem;
 	}
 
+	/* Each card takes the colour of its category: a strip along the top edge, and the
+	   category, the "read" link and the hover in the same colour. */
 	.home-latest-card {
+		--tone: var(--primary);
+
+		position: relative;
 		display: flex;
 		min-width: 0;
 		min-height: 14rem;
 		flex-direction: column;
 		padding: 1.35rem;
 		overflow: hidden;
-		border: 1px solid var(--home-border);
+		border: 1px solid color-mix(in oklab, var(--tone) 24%, transparent);
 		border-radius: 1rem;
-		background:
-			radial-gradient(circle at 100% 0, var(--home-accent-soft), transparent 42%),
-			var(--card-bg);
-		box-shadow: 0 12px 32px rgb(20 30 27 / 5%);
+		background: var(--home-panel);
+		box-shadow: 0 6px 18px rgb(12 60 40 / 6%);
 		color: var(--home-text);
 		text-decoration: none;
 		transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 	}
 
+	.home-latest-card::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 0.4rem;
+		background: linear-gradient(90deg, var(--tone), color-mix(in oklab, var(--tone) 55%, #a3e635));
+	}
+
 	.home-latest-card:hover {
-		border-color: var(--home-accent-line);
-		box-shadow: 0 16px 38px rgb(20 30 27 / 9%);
+		border-color: var(--tone);
+		box-shadow: 0 18px 40px color-mix(in oklab, var(--tone) 24%, transparent);
 		color: var(--home-text);
 		transform: translateY(-2px);
 	}
 
 	:global(.dark) .home-latest-card {
-		box-shadow: none;
+		border-color: color-mix(in oklab, var(--tone) 34%, transparent);
+		box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 	}
 
-	:global(.dark) .home-latest-card:hover {
-		box-shadow: none;
+	:global(.dark) .home-latest-card::before {
+		box-shadow: 0 0 18px var(--tone);
 	}
 
 	.home-card-meta {
@@ -241,8 +266,9 @@ const sections = homeSections
 	.home-card-meta span {
 		padding: 0.24rem 0.55rem;
 		border-radius: 999px;
-		background: var(--home-accent-soft);
-		color: var(--home-accent);
+		background: color-mix(in oklab, var(--tone) 14%, transparent);
+		color: var(--tone);
+		font-weight: 700;
 	}
 
 	.home-latest-card h3 {
@@ -267,13 +293,42 @@ const sections = homeSections
 	.home-card-link {
 		margin-top: auto;
 		padding-top: 1.25rem;
-		color: var(--home-accent);
+		color: var(--tone);
 		font-size: 0.86rem;
 		font-weight: 600;
 	}
 
+	/* A category's section: a dot in its colour before the name, and its links take the
+	   colour on hover. */
 	.home-category {
+		--tone: var(--primary);
+
 		padding-top: 0.1rem;
+	}
+
+	.home-category .home-section-kicker {
+		color: var(--tone);
+	}
+
+	.home-category .home-section-heading h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.home-category .home-section-heading h2::before {
+		content: "";
+		flex: none;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--tone);
+		box-shadow: 0 0 0 4px color-mix(in oklab, var(--tone) 18%, transparent);
+	}
+
+	.home-category .home-view-all:hover,
+	.home-category .home-post-list a:hover strong {
+		color: var(--tone);
 	}
 
 	.home-post-list {
@@ -378,6 +433,15 @@ const sections = homeSections
 
 		.home-latest-card:hover {
 			transform: none;
+		}
+	}
+
+	/* On paper the gradient would not print, so the name goes back to plain text. */
+	@media print {
+		.home-hero h1 {
+			background: none;
+			color: var(--home-text);
+			filter: none;
 		}
 	}
 </style>

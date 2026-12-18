@@ -19,6 +19,41 @@
         }
     }
 
+    /* Section titles: a bar in the site's gradient before an h2, a dot before an h3. */
+    h2, h3 {
+        position: relative;
+    }
+
+    h2 {
+        padding-left: 1.05rem;
+
+        &:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.26em;
+            bottom: 0.26em;
+            width: 0.32rem;
+            border-radius: 999px;
+            background: var(--accent-gradient);
+        }
+    }
+
+    h3 {
+        padding-left: 0.95rem;
+
+        &:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.46em;
+            width: 0.42rem;
+            height: 0.42rem;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+    }
+
     a:not(.no-styling) {
         @apply relative bg-none link font-medium text-[var(--primary)]
         underline decoration-[var(--link-underline)] decoration-1 decoration-dashed underline-offset-4;
@@ -97,19 +132,23 @@
         }
     }
 
+    /* A quoted passage has the primary colour along its left side and a tint of it behind. */
     blockquote {
-        @apply not-italic border-transparent relative;
+        @apply not-italic relative;
+        border-left: 4px solid var(--primary);
+        border-radius: 0 0.75rem 0.75rem 0;
+        background: color-mix(in oklab, var(--primary) 8%, transparent);
         font-weight: inherit;
-
-        &:before {
-            @apply content-[''] absolute -left-1 block transition bg-[var(--btn-regular-bg)] h-full w-1 rounded-full;
-        }
 
         /* Remove the double quotes from default styles */
         p:before, p:after {
             @apply content-none;
         }
 
+    }
+
+    table thead th {
+        background: color-mix(in oklab, var(--primary) 13%, transparent);
     }
 
     .katex-display-container {

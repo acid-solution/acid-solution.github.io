@@ -91,7 +91,7 @@ html.theme-reveal *::after {
 	height: 100%;
 	transform: scaleX(0);
 	transform-origin: 0 50%;
-	background: var(--primary);
+	background: var(--accent-gradient);
 }
 
 /* Reduced motion: nothing animates, nothing slides, everything is simply there. */

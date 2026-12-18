@@ -1,4 +1,8 @@
 .expressive-code {
+    /* A thin edge and a halo in the primary colour round the dark block. */
+    border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 6%, transparent);
+
     .frame {
         @apply !shadow-none;
     }

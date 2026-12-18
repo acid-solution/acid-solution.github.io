@@ -4,10 +4,33 @@ interface Props {
 	dot?: boolean;
 	href?: string;
 	label?: string;
+	/** Sets `--tone`, the pill's colour: see src/utils/tones.ts. */
+	style?: string;
 }
-const { dot, href, label }: Props = Astro.props;
+const { dot, href, label, style } = Astro.props;
 ---
-<a href={href} aria-label={label} class="btn-regular h-8 text-sm px-3 rounded-lg">
-    {dot && <div class="h-1 w-1 bg-[var(--btn-content)] dark:bg-[var(--card-bg)] transition rounded-md mr-2"></div>}
+<a href={href} aria-label={label} class="tag-button btn-regular h-8 text-sm px-3" style={style}>
+    {dot && <div class="h-1 w-1 bg-[var(--btn-content)] dark:bg-[var(--card-solid)] transition rounded-md mr-2"></div>}
     <slot></slot>
 </a>
+
+<style>
+    /* A pill in the colour that `style` sets as `--tone`, the site's primary colour if none. */
+    .tag-button {
+        --tone: var(--primary);
+
+        border: 1px solid color-mix(in oklab, var(--tone) 26%, transparent);
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--tone) 12%, transparent);
+        color: var(--tone);
+        font-weight: 600;
+    }
+
+    .tag-button:hover {
+        background: color-mix(in oklab, var(--tone) 20%, transparent);
+    }
+
+    .tag-button:active {
+        background: color-mix(in oklab, var(--tone) 28%, transparent);
+    }
+</style>

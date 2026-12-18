@@ -1,0 +1,80 @@
+/*
+ * 「酸液实验室」：站点的配色和底纹。酸绿 × 青色取自头像里那瓶酸溶液，底纹是淡淡的六边形网格。
+ *
+ * 大部分颜色是 Fuwari 的变量（variables.styl）。变量放不下的东西在这里：
+ * 页面底纹、卡片的描边和阴影、渐变色，以及每个分类一种颜色的那五个颜色。
+ * 哪个名字用第几个颜色由 src/utils/tones.ts 决定，它在元素上设置 `--tone`，
+ * 这里和各组件里的 var(--tone) 就跟着变色。
+ */
+
+:root {
+    --accent-gradient: linear-gradient(90deg, #65a30d 0%, #0d9488 52%, #0891b2 100%);
+    --card-border: #d9e6de;
+    /* The card's colour, opaque: for the places that need to cover something up. */
+    --card-solid: #ffffff;
+    --card-shadow: 0 12px 32px rgb(12 60 40 / 8%);
+
+    /* The first one is a shade darker than the mascot's olive, so that small text in it
+       still reads on white. */
+    --tone-1: #4e7f00;
+    --tone-2: #0b7fa0;
+    --tone-3: #6d36e8;
+    --tone-4: #cf1d6a;
+    --tone-5: #b35c00;
+}
+
+:root.dark {
+    --accent-gradient: linear-gradient(90deg, #a3e635 0%, #34e3b0 50%, #22d3ee 100%);
+    --card-border: rgb(163 230 53 / 18%);
+    --card-solid: #111d18;
+    --card-shadow: 0 24px 60px rgb(0 0 0 / 50%);
+
+    --tone-1: #a3e635;
+    --tone-2: #22d3ee;
+    --tone-3: #a78bfa;
+    --tone-4: #f472b6;
+    --tone-5: #fbbf24;
+}
+
+/*
+ * Page background: a glow in each top corner and one at the bottom right, over a
+ * hexagon grid. The grid is one small drawn hexagon, tiled, so no image file is needed.
+ * The glows stretch with the page (the background belongs to the root element).
+ */
+html {
+    background-image:
+        radial-gradient(1000px 520px at 88% -6%, rgb(132 204 22 / 28%), transparent 60%),
+        radial-gradient(900px 520px at 2% 6%, rgb(14 181 214 / 24%), transparent 60%),
+        radial-gradient(760px 420px at 100% 92%, rgb(132 204 22 / 16%), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z' fill='%233b6b4a' fill-opacity='0.10' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-position: 0 0;
+    background-repeat: repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 42px 73.5px;
+}
+
+:root.dark {
+    background-image:
+        radial-gradient(1000px 560px at 86% -6%, rgb(163 230 53 / 26%), transparent 60%),
+        radial-gradient(900px 560px at 2% 8%, rgb(34 211 238 / 22%), transparent 60%),
+        radial-gradient(800px 480px at 100% 94%, rgb(163 230 53 / 14%), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z' fill='%23a3e635' fill-opacity='0.13' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/*
+ * Cards are slightly see-through in dark mode, so the grid glows through. The floating
+ * panels (search, the light/dark switch, the menu) lie over the page's text, so they
+ * blur what is under them instead of letting it show through.
+ */
+:root.dark .float-panel {
+    backdrop-filter: blur(14px);
+}
+
+@media print {
+    html {
+        background-image: none;
+    }
+
+    .card-base {
+        box-shadow: none;
+    }
+}

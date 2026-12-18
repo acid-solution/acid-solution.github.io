@@ -14,8 +14,8 @@ export const siteConfig: SiteConfig = {
 	description: "记录周报、技术学习、算法题解、科研探索和求职复盘。",
 	lang: "zh_CN",
 	themeColor: {
-		hue: 165, // 青绿色，接近旧站的强调色。访客可以在右上角的面板里自行调整
-		fixed: false, // 是否隐藏访客的主题色选择器
+		hue: 165, // 只还用在中性的分隔线和几个接近灰色的地方。强调色是写死的酸绿和青色，见 src/styles/acid.css
+		fixed: true, // 隐藏访客的主题色选择器：这套配色是两种颜色配出来的，调一个色相没有意义
 	},
 	banner: {
 		enable: false,
