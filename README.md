@@ -64,7 +64,7 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 
 ## 改站点
 
-几乎都在 `src/config.ts`：站点标题和描述、导航栏、头像和社交链接、favicon、评论设置。
+几乎都在 `src/config.ts`：站点标题和描述、导航栏、头像和社交链接、个人卡片里的简介、favicon、评论设置。
 
 - 配色是固定的“酸液实验室”（酸绿 × 青色，底纹是六边形网格）。想调整就改 `src/styles/variables.styl` 里的颜色；每个分类一种颜色，五个颜色在 `src/styles/acid.css`，哪个分类用哪个在 `src/utils/tones.ts` 的 `CATEGORY_TONES` 里按顺序排着，标签的颜色由标签名算出来。
 - 首页的分栏顺序在 `src/pages/index.astro` 顶部的 `homeSections`。
@@ -72,11 +72,12 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 - 追番页显示的是 Bangumi 上 `1175001` 这个账号的动画收藏，每天自动同步一次。要换账号，改 `scripts/fetch-bangumi.mjs` 顶部的 `USER`。
 - 歌单页显示的是网易云音乐歌单 `867609124`，同样每天自动同步。要换歌单，改 `scripts/fetch-music.mjs` 顶部的 `PLAYLISTS`；换播放时用的解析服务，改同一个文件里的 `METING_API`，然后重新同步一次。
 - “最近计划”页（`/plans/`）的内容在 `src/content/plans/`，一个文件是一期，大约每月新建一个；写法和新开一期的方法写在 `2026-12.md` 开头的注释里。
+- 侧栏个人卡片下面的“本站已被访问 N 次”来自不蒜子（busuanzi.ibruce.info），一个免费的公开计数服务，按站点累计访问次数：每打开一个页面记一次，站内跳转也各记一次。页面只向它请求一个数字，不运行它的脚本，也只告诉它站点的来源，不带具体页面的地址。本地预览时显示的数字不作数，因为所有人在本地用的都是同一个来源（`127.0.0.1`）。它连不上的时候这一行不显示，其余不受影响。代码在 `src/utils/visits.ts`；不想要了，删掉 `src/components/widget/Profile.astro` 里带 `data-visits` 的那一行和文件底部的 `<script>`。
 - 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
 
-## 八处和上游模板不同的地方
+## 九处和上游模板不同的地方
 
-这个主题有八处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
+这个主题有九处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
 
 1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
 2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。
@@ -86,3 +87,4 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 6. 播放器（`src/components/music/GlobalPlayer.svelte`、`src/components/music/MusicPage.svelte`，状态在 `src/utils/player.svelte.ts`），上游没有。整站只有一个 `<audio>` 元素，挂在 `src/layouts/Layout.astro` 里页面容器的外面，所以站内跳转时歌不会断：在歌单页以外的页面，它是右下角的悬浮播放器；在歌单页里，歌曲信息和滚动歌词由页面自己显示。歌曲列表、封面和歌词都是仓库里的静态文件，只有音频的地址不保存：解析服务给出的链接几个小时后就失效，所以每次播放时才向它要。因此播放依赖 `scripts/fetch-music.mjs` 里的 `METING_API` 在线；连续三首取不到就停下并给出提示。
 7. 上游的“关于”页去掉了，换成“最近计划”页（`/plans/`，内容在 `src/content/plans/`，卡片在 `src/components/plans/PlanPanel.astro`）。一期一个文件：文件名是这一期的地址（`2026-12.md` 对应 `/plans/2026-12/`），也决定先后，排在最后的那个文件显示在 `/plans/`，其余各在自己的地址下，页面上可以切换。期内改当前文件就行；大约每月新建一个文件作为下一期，把没做完的接着写，旧文件原样留作往期。升级时不要把导航里的“关于”加回来：`src/constants/link-presets.ts` 里的 `LinkPreset.About` 仍然指向已经不存在的 `/about/`。
 8. 配色是“酸液实验室”（酸绿 × 青色），不是上游默认的“由一个色相推出全部颜色”。色板分两个文件：`src/styles/variables.styl` 是 Fuwari 原有的那些变量，浅色、深色各一个值；`src/styles/acid.css` 是上游没有的，放着页面底纹、渐变色、卡片的描边和阴影，以及每个分类一种颜色的那五个颜色（`--tone-1` 到 `--tone-5`）。哪个分类、哪个标签用哪个颜色由 `src/utils/tones.ts` 决定：分类按 `CATEGORY_TONES` 里的顺序，标签按名字算出来，所以同一个标签在哪里都是同一个颜色，相邻的两个不会撞色。它在元素上设置 `--tone`，样式里写 `var(--tone)`。用到它的地方是首页的各个分栏和最新文章卡片（`src/pages/index.astro`）、侧栏的分类和标签（`ButtonLink.astro`、`ButtonTag.astro`）、文章页的分类和标签（`PostMeta.astro`）。上游给访客的主题色选择器关掉了（`src/config.ts` 里的 `themeColor.fixed`）：这套配色不是由一个色相推出来的，调色相只会改动几处接近灰色的地方。升级时还有几处上游也有、这里改过的样式会被覆盖回去：`main.css` 里的 `.card-base`（多了描边和阴影），`markdown.css` 里的小节标题、引用块和表格，`expressive-code.css` 里代码块的描边，以及 `Profile.astro`（头像的渐变环）、`WidgetLayout.astro`（标题的渐变竖条）和文章页标题旁的竖条（`src/pages/posts/[...slug].astro`）。
+9. 访问次数（`src/utils/visits.ts`，显示在 `src/components/widget/Profile.astro` 的链接下面），上游没有。数字来自不蒜子，一个第三方服务：页面每请求一次它就记一次访问，站内跳转靠 swup 的 `page:view` 事件再请求一次。拿到数字之前那一行是隐藏的。
