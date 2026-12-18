@@ -54,6 +54,11 @@ export const navBarConfig: NavBarConfig = {
 			name: "追番",
 			url: "/bangumi/",
 		},
+		{
+			// 列表、封面和歌词由 GitHub Actions 每天同步，见 scripts/fetch-music.mjs
+			name: "歌单",
+			url: "/music/",
+		},
 		LinkPreset.About,
 		{
 			name: "GitHub",

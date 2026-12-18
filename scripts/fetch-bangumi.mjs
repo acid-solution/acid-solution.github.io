@@ -3,7 +3,7 @@
  * src/data/bangumi.json and the covers into public/bangumi/, as plain files that the
  * /bangumi/ page reads at build time.
  *
- * It is meant to run on GitHub Actions (.github/workflows/bangumi-sync.yml). The
+ * It is meant to run on GitHub Actions (.github/workflows/data-sync.yml). The
  * visitor's browser is never asked to reach bgm.tv, because the API and its image host
  * are not reachable from every network.
  *
@@ -14,19 +14,27 @@
  * Options, for tests: --data <file>, --images <dir>, --summary <file>, and the
  * environment variable BANGUMI_API for the API's base URL.
  */
-
 import { existsSync } from "node:fs";
-import { appendFile, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import sharp from "sharp";
+import {
+	argument,
+	download,
+	getJson,
+	mapLimit,
+	removeOrphans,
+	run,
+	siteUrlOf,
+	sizeOf,
+	sleep,
+	storeImage,
+} from "./sync-utils.mjs";
 
 // The Bangumi user to follow: a numeric ID or a username, as in bgm.tv/user/<user>.
 const USER = "1175001";
 
 const API = "https://api.bgm.tv";
-const AGENT =
-	"acid-solution-blog-bangumi-sync/1.0 (https://github.com/acid-solution/acid-solution.github.io)";
 const DATA_FILE = "src/data/bangumi.json";
 const IMAGE_DIR = "public/bangumi";
 const ANIME = 2; // subject_type: 1 book, 2 anime, 3 music, 4 game, 6 real
@@ -44,53 +52,6 @@ const STATUSES = [
 	{ id: 4, key: "onhold", limit: 50 },
 	{ id: 5, key: "dropped", limit: 50 },
 ];
-
-const sleep = (ms) =>
-	new Promise((resolve) => {
-		setTimeout(resolve, ms);
-	});
-
-function argument(name, fallback) {
-	const index = process.argv.indexOf(name);
-	return index === -1 ? fallback : process.argv[index + 1];
-}
-
-/** GET a URL with retries. Bangumi turns requests away that carry no User-Agent. */
-async function request(url, { tries = 3, timeout = 30_000 } = {}) {
-	let failure;
-	for (let attempt = 1; attempt <= tries; attempt++) {
-		let response;
-		try {
-			response = await fetch(url, {
-				headers: { "User-Agent": AGENT },
-				signal: AbortSignal.timeout(timeout),
-			});
-		} catch (error) {
-			failure = error instanceof Error ? error : new Error(String(error));
-		}
-		if (response) {
-			if (response.ok) {
-				return response;
-			}
-			failure = new Error(`HTTP ${response.status} from ${url}`);
-			// A rejected request will be rejected again; only trouble on the line is worth another try.
-			if (response.status !== 429 && response.status < 500) {
-				throw failure;
-			}
-		}
-		if (attempt < tries) {
-			await sleep(2000 * attempt);
-		}
-	}
-	throw failure;
-}
-
-const getJson = async (url) => (await request(url)).json();
-
-async function download(url) {
-	const response = await request(url, { tries: 2, timeout: 60_000 });
-	return Buffer.from(await response.arrayBuffer());
-}
 
 /** One tab's collection, most recent first, cut to the tab's limit. */
 async function listCollection(api, user, status) {
@@ -138,66 +99,36 @@ function toEntry(item) {
 	};
 }
 
-/** Run `worker` over `items`, at most `limit` at a time, and keep the results in order. */
-async function mapLimit(items, limit, worker) {
-	const results = new Array(items.length);
-	let next = 0;
-	await Promise.all(
-		Array.from({ length: Math.min(limit, items.length) }, async () => {
-			while (next < items.length) {
-				const index = next;
-				next += 1;
-				results[index] = await worker(items[index], index);
-			}
-		}),
-	);
-	return results;
-}
-
-/** Shrink an image to at most `width` pixels wide and store it as WebP. */
-async function storeImage(bytes, file, width) {
-	const { data, info } = await sharp(bytes)
-		.resize({ width, withoutEnlargement: true })
-		.webp({ quality: 82 })
-		.toBuffer({ resolveWithObject: true });
-	await writeFile(file, data);
-	return { width: info.width, height: info.height };
-}
-
-async function sizeOf(file) {
-	const { width, height } = await sharp(file).metadata();
-	return { width, height };
-}
-
-async function sync(options) {
+async function sync() {
 	const api = process.env.BANGUMI_API || API;
-	const urlOf = (file) =>
-		`/${path.relative("public", file).split(path.sep).join("/")}`;
+	const user = argument("--user", USER);
+	const dataFile = argument("--data", DATA_FILE);
+	const imageDir = argument("--images", IMAGE_DIR);
 
-	const user = await getJson(`${api}/v0/users/${options.user}`);
+	const profile = await getJson(`${api}/v0/users/${user}`);
 
 	const counts = {};
 	const entries = [];
 	for (const status of STATUSES) {
-		const { total, items } = await listCollection(api, options.user, status);
+		const { total, items } = await listCollection(api, user, status);
 		counts[status.key] = total;
 		entries.push(...items.map(toEntry));
 		await sleep(300);
 	}
 
 	// Everything has been fetched by now, so from here on nothing can leave the data half replaced.
-	await mkdir(options.images, { recursive: true });
+	await mkdir(imageDir, { recursive: true });
 
 	const failures = [];
-	const avatarFile = path.join(options.images, "avatar.webp");
+	const avatarFile = path.join(imageDir, "avatar.webp");
 	let avatar = null;
-	const avatarUrl = user.avatar?.large || user.avatar?.medium;
+	const avatarUrl = profile.avatar?.large || profile.avatar?.medium;
 	if (avatarUrl || existsSync(avatarFile)) {
 		try {
 			if (!existsSync(avatarFile)) {
 				await storeImage(await download(avatarUrl), avatarFile, AVATAR_WIDTH);
 			}
-			avatar = urlOf(avatarFile);
+			avatar = siteUrlOf(avatarFile);
 		} catch (error) {
 			failures.push(`avatar: ${error.message}`);
 		}
@@ -205,10 +136,10 @@ async function sync(options) {
 
 	const tally = { downloaded: 0, unchanged: 0, failed: 0 };
 	await mapLimit(entries, DOWNLOADS_AT_ONCE, async (entry) => {
-		const file = path.join(options.images, `${entry.id}.webp`);
+		const file = path.join(imageDir, `${entry.id}.webp`);
 		try {
 			if (existsSync(file)) {
-				entry.cover = { src: urlOf(file), ...(await sizeOf(file)) };
+				entry.cover = { src: siteUrlOf(file), ...(await sizeOf(file)) };
 				tally.unchanged += 1;
 			} else if (entry.coverUrl) {
 				const size = await storeImage(
@@ -216,7 +147,7 @@ async function sync(options) {
 					file,
 					COVER_WIDTH,
 				);
-				entry.cover = { src: urlOf(file), ...size };
+				entry.cover = { src: siteUrlOf(file), ...size };
 				tally.downloaded += 1;
 			} else {
 				tally.failed += 1;
@@ -227,34 +158,29 @@ async function sync(options) {
 			tally.failed += 1;
 			failures.push(`${entry.id}: ${error.message}`);
 		}
-	});
-	for (const entry of entries) {
 		delete entry.coverUrl;
-	}
+	});
 
 	// Covers of items that are no longer listed would otherwise pile up.
-	const wanted = new Set([
-		"avatar.webp",
-		...entries.map((entry) => `${entry.id}.webp`),
-	]);
-	for (const name of await readdir(options.images)) {
-		if (!wanted.has(name)) {
-			await rm(path.join(options.images, name), { recursive: true });
-		}
-	}
+	await removeOrphans(
+		imageDir,
+		(name) =>
+			name === "avatar.webp" ||
+			entries.some((entry) => name === `${entry.id}.webp`),
+	);
 
 	const data = {
 		user: {
-			id: user.id,
-			username: user.username ?? "",
-			nickname: user.nickname ?? "",
+			id: profile.id,
+			username: profile.username ?? "",
+			nickname: profile.nickname ?? "",
 			avatar,
 		},
 		counts,
 		items: entries,
 	};
-	await mkdir(path.dirname(options.data), { recursive: true });
-	await writeFile(options.data, `${JSON.stringify(data, null, "\t")}\n`);
+	await mkdir(path.dirname(dataFile), { recursive: true });
+	await writeFile(dataFile, `${JSON.stringify(data, null, "\t")}\n`);
 
 	const stored = (status) =>
 		entries.filter((entry) => entry.status === status.id).length;
@@ -275,31 +201,4 @@ async function sync(options) {
 	].join("\n");
 }
 
-async function main() {
-	const options = {
-		user: argument("--user", USER),
-		data: argument("--data", DATA_FILE),
-		images: argument("--images", IMAGE_DIR),
-		summary: argument("--summary", ""),
-	};
-	const writeSummary = (text) =>
-		options.summary ? appendFile(options.summary, `${text}\n`) : undefined;
-	try {
-		const report = await sync(options);
-		process.stdout.write(`${report}\n`);
-		await writeSummary(report);
-	} catch (error) {
-		const report = [
-			"### Bangumi sync failed",
-			"",
-			error instanceof Error ? error.message : String(error),
-			"",
-			"The previous data was left untouched.",
-		].join("\n");
-		process.stderr.write(`${report}\n`);
-		await writeSummary(report);
-		process.exitCode = 1;
-	}
-}
-
-await main();
+await run("Bangumi sync", sync);

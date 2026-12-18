@@ -8,6 +8,7 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import GlobalPlayer from "@components/music/GlobalPlayer.svelte";
 import { profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
@@ -166,6 +167,11 @@ const bannerOffset =
 		     page's own containers on purpose: those are transformed while they animate, which
 		     would anchor a fixed element to them instead of to the viewport. -->
 		<div id="reading-progress" hidden aria-hidden="true"><div id="reading-progress-bar"></div></div>
+
+		<!-- The site's one music player. Outside the page's containers on purpose: swup does not
+		     replace it, so a song goes on playing across page changes. It shows nothing until
+		     a song is played, and the playlist page shows the song itself instead. -->
+		<GlobalPlayer client:load />
 
 		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>

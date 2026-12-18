@@ -1,0 +1,2730 @@
+{
+	"api": "https://163.hyc.moe/",
+	"playlists": [
+		{
+			"id": "867609124",
+			"title": "酸溶液喜欢的音乐",
+			"url": "https://music.163.com/playlist?id=867609124",
+			"songs": [
+				{
+					"id": "548556505",
+					"server": "netease",
+					"title": "アルクアラウンド",
+					"artist": "サカナクション",
+					"album": "魚図鑑",
+					"cover": "/music/cover-netease-109951163212870144.webp",
+					"lyrics": "/music/lyrics/548556505.txt"
+				},
+				{
+					"id": "3435261426",
+					"server": "netease",
+					"title": "ポップス (Prod. n-buna from ヨルシカ)",
+					"artist": "JQ/n-buna",
+					"album": "ポップス (Prod. n-buna from ヨルシカ)",
+					"cover": "/music/cover-netease-109951173926588037.webp",
+					"lyrics": "/music/lyrics/3435261426.txt"
+				},
+				{
+					"id": "2074462291",
+					"server": "netease",
+					"title": "夏が来るたび",
+					"artist": "あたらよ",
+					"album": "季億の箱",
+					"cover": "/music/cover-netease-109951168829113419.webp",
+					"lyrics": "/music/lyrics/2074462291.txt"
+				},
+				{
+					"id": "1357953774",
+					"server": "netease",
+					"title": "踊ろうぜ",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357953774.txt"
+				},
+				{
+					"id": "419238089",
+					"server": "netease",
+					"title": "僕らの戦場",
+					"artist": "ワルキューレ",
+					"album": "Walküre Attack!",
+					"cover": "/music/cover-netease-2946691184922332.webp",
+					"lyrics": "/music/lyrics/419238089.txt"
+				},
+				{
+					"id": "1387098937",
+					"server": "netease",
+					"title": "歩く",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387098937.txt"
+				},
+				{
+					"id": "548556496",
+					"server": "netease",
+					"title": "アイデンティティ",
+					"artist": "サカナクション",
+					"album": "魚図鑑",
+					"cover": "/music/cover-netease-109951163212870144.webp",
+					"lyrics": "/music/lyrics/548556496.txt"
+				},
+				{
+					"id": "548556501",
+					"server": "netease",
+					"title": "ミュージック",
+					"artist": "サカナクション",
+					"album": "魚図鑑",
+					"cover": "/music/cover-netease-109951163212870144.webp",
+					"lyrics": "/music/lyrics/548556501.txt"
+				},
+				{
+					"id": "3443033060",
+					"server": "netease",
+					"title": "一诺为家",
+					"artist": "铁痕电台-MSR/Miaa/CC",
+					"album": "一诺为家",
+					"cover": "/music/cover-netease-109951174396706231.webp",
+					"lyrics": "/music/lyrics/3443033060.txt"
+				},
+				{
+					"id": "432698934",
+					"server": "netease",
+					"title": "忘れじの言の葉",
+					"artist": "安次嶺希和子",
+					"album": "グリムノーツ オリジナル・サウンドトラック",
+					"cover": "/music/cover-netease-1373290038991137.webp",
+					"lyrics": "/music/lyrics/432698934.txt"
+				},
+				{
+					"id": "3442644155",
+					"server": "netease",
+					"title": "咲き誇れ",
+					"artist": "YOASOBI",
+					"album": "咲き誇れ",
+					"cover": "/music/cover-netease-109951174027643153.webp",
+					"lyrics": "/music/lyrics/3442644155.txt"
+				},
+				{
+					"id": "1397619674",
+					"server": "netease",
+					"title": "ハゼ馳せる果てるまで",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "潜潜話",
+					"cover": "/music/cover-netease-109951171178918869.webp",
+					"lyrics": "/music/lyrics/1397619674.txt"
+				},
+				{
+					"id": "1348704277",
+					"server": "netease",
+					"title": "眩しいDNAだけ",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "眩しいDNAだけ",
+					"cover": "/music/cover-netease-109951171178920768.webp",
+					"lyrics": "/music/lyrics/1348704277.txt"
+				},
+				{
+					"id": "1371306566",
+					"server": "netease",
+					"title": "彷徨い酔い温度",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "今は今で誓いは笑みで",
+					"cover": "/music/cover-netease-109951171178944596.webp",
+					"lyrics": "/music/lyrics/1371306566.txt"
+				},
+				{
+					"id": "1325357382",
+					"server": "netease",
+					"title": "君がいて水になる",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "正しい偽りからの起床",
+					"cover": "/music/cover-netease-109951171178959502.webp",
+					"lyrics": "/music/lyrics/1325357382.txt"
+				},
+				{
+					"id": "1325357380",
+					"server": "netease",
+					"title": "雲丹と栗",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "正しい偽りからの起床",
+					"cover": "/music/cover-netease-109951171178959502.webp",
+					"lyrics": "/music/lyrics/1325357380.txt"
+				},
+				{
+					"id": "1325356411",
+					"server": "netease",
+					"title": "サターン",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "正しい偽りからの起床",
+					"cover": "/music/cover-netease-109951171178959502.webp",
+					"lyrics": "/music/lyrics/1325356411.txt"
+				},
+				{
+					"id": "1325357379",
+					"server": "netease",
+					"title": "ヒューマノイド",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "正しい偽りからの起床",
+					"cover": "/music/cover-netease-109951171178959502.webp",
+					"lyrics": "/music/lyrics/1325357379.txt"
+				},
+				{
+					"id": "1449537101",
+					"server": "netease",
+					"title": "何なんw",
+					"artist": "藤井風",
+					"album": "HELP EVER HURT NEVER",
+					"cover": "/music/cover-netease-109951167876237145.webp",
+					"lyrics": "/music/lyrics/1449537101.txt"
+				},
+				{
+					"id": "1841909290",
+					"server": "netease",
+					"title": "きらり",
+					"artist": "藤井風",
+					"album": "きらり",
+					"cover": "/music/cover-netease-109951165943182354.webp",
+					"lyrics": "/music/lyrics/1841909290.txt"
+				},
+				{
+					"id": "3447749509",
+					"server": "netease",
+					"title": "雲を抜け風下へ私だけ",
+					"artist": "ヨルシカ",
+					"album": "雲を抜け風下へ私だけ",
+					"cover": "/music/cover-netease-109951174106176775.webp",
+					"lyrics": "/music/lyrics/3447749509.txt"
+				},
+				{
+					"id": "28928723",
+					"server": "netease",
+					"title": "花月夜",
+					"artist": "Yonder Voice",
+					"album": "花月夜",
+					"cover": "/music/cover-netease-109951169315418071.webp",
+					"lyrics": "/music/lyrics/28928723.txt"
+				},
+				{
+					"id": "3355479296",
+					"server": "netease",
+					"title": "ヒッチコック (Re-Recording)",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355479296.txt"
+				},
+				{
+					"id": "1466520413",
+					"server": "netease",
+					"title": "爆弾魔 (Re-Recording)",
+					"artist": "ヨルシカ",
+					"album": "盗作",
+					"cover": "/music/cover-netease-109951165180340452.webp",
+					"lyrics": "/music/lyrics/1466520413.txt"
+				},
+				{
+					"id": "3400022208",
+					"server": "netease",
+					"title": "さよならモルテン",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951173486374782.webp",
+					"lyrics": "/music/lyrics/3400022208.txt"
+				},
+				{
+					"id": "3355480215",
+					"server": "netease",
+					"title": "火葬",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355480215.txt"
+				},
+				{
+					"id": "1357960252",
+					"server": "netease",
+					"title": "エルマ",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357960252.txt"
+				},
+				{
+					"id": "1464737240",
+					"server": "netease",
+					"title": "盗作",
+					"artist": "ヨルシカ",
+					"album": "盗作",
+					"cover": "/music/cover-netease-109951165180340452.webp",
+					"lyrics": "/music/lyrics/1464737240.txt"
+				},
+				{
+					"id": "3348909132",
+					"server": "netease",
+					"title": "いらない",
+					"artist": "サカナクション",
+					"album": "いらない",
+					"cover": "/music/cover-netease-109951172730559221.webp",
+					"lyrics": "/music/lyrics/3348909132.txt"
+				},
+				{
+					"id": "548556497",
+					"server": "netease",
+					"title": "ライトダンス",
+					"artist": "サカナクション",
+					"album": "魚図鑑",
+					"cover": "/music/cover-netease-109951163212870144.webp",
+					"lyrics": "/music/lyrics/548556497.txt"
+				},
+				{
+					"id": "2084103006",
+					"server": "netease",
+					"title": "01",
+					"artist": "女王蜂",
+					"album": "01",
+					"cover": "/music/cover-netease-109951168930976695.webp",
+					"lyrics": "/music/lyrics/2084103006.txt"
+				},
+				{
+					"id": "2036803051",
+					"server": "netease",
+					"title": "メフィスト",
+					"artist": "女王蜂",
+					"album": "メフィスト",
+					"cover": "/music/cover-netease-109951168526842833.webp",
+					"lyrics": "/music/lyrics/2036803051.txt"
+				},
+				{
+					"id": "3395677679",
+					"server": "netease",
+					"title": "星",
+					"artist": "女王蜂",
+					"album": "星",
+					"cover": "/music/cover-netease-109951173423612116.webp",
+					"lyrics": "/music/lyrics/3395677679.txt"
+				},
+				{
+					"id": "1387098936",
+					"server": "netease",
+					"title": "雨晴るる",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387098936.txt"
+				},
+				{
+					"id": "1357953770",
+					"server": "netease",
+					"title": "詩書きとコーヒー",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357953770.txt"
+				},
+				{
+					"id": "3416656008",
+					"server": "netease",
+					"title": "うちゅうのふしぎ",
+					"artist": "夢限大みゅーたいぷ",
+					"album": "うちゅうのふしぎ",
+					"cover": "/music/cover-netease-109951173712483894.webp",
+					"lyrics": "/music/lyrics/3416656008.txt"
+				},
+				{
+					"id": "2666842841",
+					"server": "netease",
+					"title": "へび",
+					"artist": "ヨルシカ",
+					"album": "へび",
+					"cover": "/music/cover-netease-109951170385896950.webp",
+					"lyrics": "/music/lyrics/2666842841.txt"
+				},
+				{
+					"id": "536623501",
+					"server": "netease",
+					"title": "Ref:rain",
+					"artist": "Aimer",
+					"album": "Ref:rain / 眩いばかり",
+					"cover": "/music/cover-netease-109951166663296887.webp",
+					"lyrics": "/music/lyrics/536623501.txt"
+				},
+				{
+					"id": "2056324975",
+					"server": "netease",
+					"title": "8月31日",
+					"artist": "クレナズム",
+					"album": "8月31日",
+					"cover": "/music/cover-netease-109951168682096658.webp",
+					"lyrics": "/music/lyrics/2056324975.txt"
+				},
+				{
+					"id": "536623413",
+					"server": "netease",
+					"title": "ワルキューレがとまらない ～without Freyja～",
+					"artist": "ワルキューレ",
+					"album": "ワルキューレは裏切らない",
+					"cover": "/music/cover-netease-109951163145850182.webp",
+					"lyrics": "/music/lyrics/536623413.txt"
+				},
+				{
+					"id": "28823239",
+					"server": "netease",
+					"title": "Rage Your Dream",
+					"artist": "m.o.v.e",
+					"album": "頭文字D Final Best Collection",
+					"cover": "/music/cover-netease-18568552371674199.webp",
+					"lyrics": "/music/lyrics/28823239.txt"
+				},
+				{
+					"id": "1851022762",
+					"server": "netease",
+					"title": "死神",
+					"artist": "米津玄師",
+					"album": "Pale Blue",
+					"cover": "/music/cover-netease-109951166064919157.webp",
+					"lyrics": "/music/lyrics/1851022762.txt"
+				},
+				{
+					"id": "557583335",
+					"server": "netease",
+					"title": "爆弾魔",
+					"artist": "ヨルシカ",
+					"album": "負け犬にアンコールはいらない",
+					"cover": "/music/cover-netease-109951163289889776.webp",
+					"lyrics": "/music/lyrics/557583335.txt"
+				},
+				{
+					"id": "3348279830",
+					"server": "netease",
+					"title": "Sell a Friend",
+					"artist": "Azari",
+					"album": "Sell a Friend",
+					"cover": "/music/cover-netease-109951172721219874.webp",
+					"lyrics": "/music/lyrics/3348279830.txt"
+				},
+				{
+					"id": "1973608593",
+					"server": "netease",
+					"title": "また夏を追う",
+					"artist": "あたらよ",
+					"album": "また夏を追う",
+					"cover": "/music/cover-netease-109951167795762268.webp",
+					"lyrics": "/music/lyrics/1973608593.txt"
+				},
+				{
+					"id": "488388942",
+					"server": "netease",
+					"title": "願い～あの頃のキミへ～",
+					"artist": "當山みれい",
+					"album": "願い E.P.",
+					"cover": "/music/cover-netease-109951171924374807.webp",
+					"lyrics": "/music/lyrics/488388942.txt"
+				},
+				{
+					"id": "1910623420",
+					"server": "netease",
+					"title": "悪魔の子",
+					"artist": "ヒグチアイ",
+					"album": "悪魔の子",
+					"cover": "/music/cover-netease-109951167763143089.webp",
+					"lyrics": "/music/lyrics/1910623420.txt"
+				},
+				{
+					"id": "3400023088",
+					"server": "netease",
+					"title": "パドドゥ",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951173486374782.webp",
+					"lyrics": "/music/lyrics/3400023088.txt"
+				},
+				{
+					"id": "3400023090",
+					"server": "netease",
+					"title": "いさな",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951173486374782.webp",
+					"lyrics": "/music/lyrics/3400023090.txt"
+				},
+				{
+					"id": "1387099644",
+					"server": "netease",
+					"title": "憂一乗",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387099644.txt"
+				},
+				{
+					"id": "3400022202",
+					"server": "netease",
+					"title": "夏の肖像",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951173486374782.webp",
+					"lyrics": "/music/lyrics/3400022202.txt"
+				},
+				{
+					"id": "2013921197",
+					"server": "netease",
+					"title": "テレパス",
+					"artist": "ヨルシカ",
+					"album": "テレパス",
+					"cover": "/music/cover-netease-109951168306711614.webp",
+					"lyrics": "/music/lyrics/2013921197.txt"
+				},
+				{
+					"id": "557583336",
+					"server": "netease",
+					"title": "冬眠",
+					"artist": "ヨルシカ",
+					"album": "負け犬にアンコールはいらない",
+					"cover": "/music/cover-netease-109951163289889776.webp",
+					"lyrics": "/music/lyrics/557583336.txt"
+				},
+				{
+					"id": "557581314",
+					"server": "netease",
+					"title": "負け犬にアンコールはいらない",
+					"artist": "ヨルシカ",
+					"album": "負け犬にアンコールはいらない",
+					"cover": "/music/cover-netease-109951163289889776.webp",
+					"lyrics": "/music/lyrics/557581314.txt"
+				},
+				{
+					"id": "3355480210",
+					"server": "netease",
+					"title": "花も騒めく",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355480210.txt"
+				},
+				{
+					"id": "786015",
+					"server": "netease",
+					"title": "birth of a new witch",
+					"artist": "M.Graveyard",
+					"album": "うみねこのなく顷に散musicbox雾のピトス",
+					"cover": "/music/cover-netease-792747883626755.webp",
+					"lyrics": "/music/lyrics/786015.txt"
+				},
+				{
+					"id": "1466519472",
+					"server": "netease",
+					"title": "レプリカント",
+					"artist": "ヨルシカ",
+					"album": "盗作",
+					"cover": "/music/cover-netease-109951165180340452.webp",
+					"lyrics": "/music/lyrics/1466519472.txt"
+				},
+				{
+					"id": "2607716396",
+					"server": "netease",
+					"title": "忘れてください",
+					"artist": "ヨルシカ",
+					"album": "忘れてください",
+					"cover": "/music/cover-netease-109951169778596650.webp",
+					"lyrics": "/music/lyrics/2607716396.txt"
+				},
+				{
+					"id": "1485319473",
+					"server": "netease",
+					"title": "風を食む",
+					"artist": "ヨルシカ",
+					"album": "風を食む",
+					"cover": "/music/cover-netease-109951165373693055.webp",
+					"lyrics": "/music/lyrics/1485319473.txt"
+				},
+				{
+					"id": "1884380173",
+					"server": "netease",
+					"title": "月に吠える",
+					"artist": "ヨルシカ",
+					"album": "月に吠える",
+					"cover": "/music/cover-netease-109951166493532516.webp",
+					"lyrics": "/music/lyrics/1884380173.txt"
+				},
+				{
+					"id": "1452829556",
+					"server": "netease",
+					"title": "春ひさぎ",
+					"artist": "ヨルシカ",
+					"album": "春ひさぎ",
+					"cover": "/music/cover-netease-109951165035250494.webp",
+					"lyrics": "/music/lyrics/1452829556.txt"
+				},
+				{
+					"id": "1976411695",
+					"server": "netease",
+					"title": "チノカテ",
+					"artist": "ヨルシカ",
+					"album": "チノカテ",
+					"cover": "/music/cover-netease-109951167826624684.webp",
+					"lyrics": "/music/lyrics/1976411695.txt"
+				},
+				{
+					"id": "3389394581",
+					"server": "netease",
+					"title": "これはぼくたちの生存のあらすじ",
+					"artist": "夢限大みゅーたいぷ",
+					"album": "これはぼくたちの生存のあらすじ",
+					"cover": "/music/cover-netease-109951173321852671.webp",
+					"lyrics": "/music/lyrics/3389394581.txt"
+				},
+				{
+					"id": "1387099649",
+					"server": "netease",
+					"title": "声",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387099649.txt"
+				},
+				{
+					"id": "2704166360",
+					"server": "netease",
+					"title": "Watch me!",
+					"artist": "YOASOBI",
+					"album": "Watch me!",
+					"cover": "/music/cover-netease-109951170976847402.webp",
+					"lyrics": "/music/lyrics/2704166360.txt"
+				},
+				{
+					"id": "681613",
+					"server": "netease",
+					"title": "誓響のイグレージャ",
+					"artist": "Asriel",
+					"album": "誓響のイグレージャ",
+					"cover": "/music/cover-netease-109951173620313989.webp",
+					"lyrics": "/music/lyrics/681613.txt"
+				},
+				{
+					"id": "557579321",
+					"server": "netease",
+					"title": "ただ君に晴れ",
+					"artist": "ヨルシカ",
+					"album": "負け犬にアンコールはいらない",
+					"cover": "/music/cover-netease-109951163289889776.webp",
+					"lyrics": "/music/lyrics/557579321.txt"
+				},
+				{
+					"id": "1815109509",
+					"server": "netease",
+					"title": "嘘月",
+					"artist": "ヨルシカ",
+					"album": "創作",
+					"cover": "/music/cover-netease-109951165666599650.webp",
+					"lyrics": "/music/lyrics/1815109509.txt"
+				},
+				{
+					"id": "3355479294",
+					"server": "netease",
+					"title": "うめき",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355479294.txt"
+				},
+				{
+					"id": "1357953769",
+					"server": "netease",
+					"title": "五月は花緑青の窓辺から",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357953769.txt"
+				},
+				{
+					"id": "1357953772",
+					"server": "netease",
+					"title": "八月、某、月明かり",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357953772.txt"
+				},
+				{
+					"id": "1381706151",
+					"server": "netease",
+					"title": "雨とカプチーノ",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1381706151.txt"
+				},
+				{
+					"id": "487527983",
+					"server": "netease",
+					"title": "靴の花火",
+					"artist": "ヨルシカ",
+					"album": "夏草が邪魔をする",
+					"cover": "/music/cover-netease-19162288649094546.webp",
+					"lyrics": "/music/lyrics/487527983.txt"
+				},
+				{
+					"id": "2020247157",
+					"server": "netease",
+					"title": "アルジャーノン",
+					"artist": "ヨルシカ",
+					"album": "アルジャーノン",
+					"cover": "/music/cover-netease-109951168289561881.webp",
+					"lyrics": "/music/lyrics/2020247157.txt"
+				},
+				{
+					"id": "2090567800",
+					"server": "netease",
+					"title": "月光浴",
+					"artist": "ヨルシカ",
+					"album": "月光浴",
+					"cover": "/music/cover-netease-109951168980090020.webp",
+					"lyrics": "/music/lyrics/2090567800.txt"
+				},
+				{
+					"id": "2036444271",
+					"server": "netease",
+					"title": "第一夜",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951168523411427.webp",
+					"lyrics": "/music/lyrics/2036444271.txt"
+				},
+				{
+					"id": "2036445126",
+					"server": "netease",
+					"title": "都落ち",
+					"artist": "ヨルシカ",
+					"album": "幻燈",
+					"cover": "/music/cover-netease-109951168523411427.webp",
+					"lyrics": "/music/lyrics/2036445126.txt"
+				},
+				{
+					"id": "1457709580",
+					"server": "netease",
+					"title": "思想犯",
+					"artist": "ヨルシカ",
+					"album": "思想犯",
+					"cover": "/music/cover-netease-109951165084906395.webp",
+					"lyrics": "/music/lyrics/1457709580.txt"
+				},
+				{
+					"id": "1466520409",
+					"server": "netease",
+					"title": "昼鳶",
+					"artist": "ヨルシカ",
+					"album": "盗作",
+					"cover": "/music/cover-netease-109951165180340452.webp",
+					"lyrics": "/music/lyrics/1466520409.txt"
+				},
+				{
+					"id": "487527984",
+					"server": "netease",
+					"title": "雲と幽霊",
+					"artist": "ヨルシカ",
+					"album": "夏草が邪魔をする",
+					"cover": "/music/cover-netease-19162288649094546.webp",
+					"lyrics": "/music/lyrics/487527984.txt"
+				},
+				{
+					"id": "1966766526",
+					"server": "netease",
+					"title": "左右盲",
+					"artist": "ヨルシカ",
+					"album": "左右盲",
+					"cover": "/music/cover-netease-109951167712319656.webp",
+					"lyrics": "/music/lyrics/1966766526.txt"
+				},
+				{
+					"id": "1387098938",
+					"server": "netease",
+					"title": "エイミー",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387098938.txt"
+				},
+				{
+					"id": "3355480219",
+					"server": "netease",
+					"title": "櫂",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355480219.txt"
+				},
+				{
+					"id": "1810759765",
+					"server": "netease",
+					"title": "春泥棒",
+					"artist": "ヨルシカ",
+					"album": "春泥棒",
+					"cover": "/music/cover-netease-109951165616927101.webp",
+					"lyrics": "/music/lyrics/1810759765.txt"
+				},
+				{
+					"id": "1387098940",
+					"server": "netease",
+					"title": "ノーチラス",
+					"artist": "ヨルシカ",
+					"album": "エルマ",
+					"cover": "/music/cover-netease-109951164327687331.webp",
+					"lyrics": "/music/lyrics/1387098940.txt"
+				},
+				{
+					"id": "1428153831",
+					"server": "netease",
+					"title": "夜行",
+					"artist": "ヨルシカ",
+					"album": "夜行",
+					"cover": "/music/cover-netease-109951164767615222.webp",
+					"lyrics": "/music/lyrics/1428153831.txt"
+				},
+				{
+					"id": "3373113236",
+					"server": "netease",
+					"title": "あぶく",
+					"artist": "ヨルシカ",
+					"album": "あぶく",
+					"cover": "/music/cover-netease-109951173102225958.webp",
+					"lyrics": "/music/lyrics/3373113236.txt"
+				},
+				{
+					"id": "2634153295",
+					"server": "netease",
+					"title": "アポリア",
+					"artist": "ヨルシカ",
+					"album": "アポリア",
+					"cover": "/music/cover-netease-109951170023203859.webp",
+					"lyrics": "/music/lyrics/2634153295.txt"
+				},
+				{
+					"id": "2649156123",
+					"server": "netease",
+					"title": "太陽",
+					"artist": "ヨルシカ",
+					"album": "太陽",
+					"cover": "/music/cover-netease-109951170178125584.webp",
+					"lyrics": "/music/lyrics/2649156123.txt"
+				},
+				{
+					"id": "1357960253",
+					"server": "netease",
+					"title": "藍二乗",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357960253.txt"
+				},
+				{
+					"id": "1357628744",
+					"server": "netease",
+					"title": "パレード",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357628744.txt"
+				},
+				{
+					"id": "1466519473",
+					"server": "netease",
+					"title": "花人局",
+					"artist": "ヨルシカ",
+					"album": "盗作",
+					"cover": "/music/cover-netease-109951165180340452.webp",
+					"lyrics": "/music/lyrics/1466519473.txt"
+				},
+				{
+					"id": "557581315",
+					"server": "netease",
+					"title": "ヒッチコック",
+					"artist": "ヨルシカ",
+					"album": "負け犬にアンコールはいらない",
+					"cover": "/music/cover-netease-109951163289889776.webp",
+					"lyrics": "/music/lyrics/557581315.txt"
+				},
+				{
+					"id": "1357953768",
+					"server": "netease",
+					"title": "だから僕は音楽を辞めた",
+					"artist": "ヨルシカ",
+					"album": "だから僕は音楽を辞めた",
+					"cover": "/music/cover-netease-109951170245162530.webp",
+					"lyrics": "/music/lyrics/1357953768.txt"
+				},
+				{
+					"id": "3355479297",
+					"server": "netease",
+					"title": "千鳥",
+					"artist": "ヨルシカ",
+					"album": "二人称",
+					"cover": "/music/cover-netease-109951172835515141.webp",
+					"lyrics": "/music/lyrics/3355479297.txt"
+				},
+				{
+					"id": "1870469768",
+					"server": "netease",
+					"title": "老人と海",
+					"artist": "ヨルシカ",
+					"album": "老人と海",
+					"cover": "/music/cover-netease-109951166295171725.webp",
+					"lyrics": "/music/lyrics/1870469768.txt"
+				},
+				{
+					"id": "487527981",
+					"server": "netease",
+					"title": "あの夏に咲け",
+					"artist": "ヨルシカ",
+					"album": "夏草が邪魔をする",
+					"cover": "/music/cover-netease-19162288649094546.webp",
+					"lyrics": "/music/lyrics/487527981.txt"
+				},
+				{
+					"id": "1850977722",
+					"server": "netease",
+					"title": "又三郎",
+					"artist": "ヨルシカ",
+					"album": "又三郎",
+					"cover": "/music/cover-netease-109951166074391935.webp",
+					"lyrics": "/music/lyrics/1850977722.txt"
+				},
+				{
+					"id": "1345651135",
+					"server": "netease",
+					"title": "Giants",
+					"artist": "ONE OK ROCK",
+					"album": "Eye Of The Storm",
+					"cover": "/music/cover-netease-109951163922329458.webp",
+					"lyrics": "/music/lyrics/1345651135.txt"
+				},
+				{
+					"id": "794035",
+					"server": "netease",
+					"title": "C.h.a.o.s.m.y.t.h.",
+					"artist": "ONE OK ROCK",
+					"album": "残響リファレンス",
+					"cover": "/music/cover-netease-109951163800010218.webp",
+					"lyrics": "/music/lyrics/794035.txt"
+				},
+				{
+					"id": "453176145",
+					"server": "netease",
+					"title": "Listen",
+					"artist": "ONE OK ROCK/Avril Lavigne",
+					"album": "Ambitions [日本盤]",
+					"cover": "/music/cover-netease-18764265441339024.webp",
+					"lyrics": "/music/lyrics/453176145.txt"
+				},
+				{
+					"id": "1948689820",
+					"server": "netease",
+					"title": "Operation Deepness",
+					"artist": "塞壬唱片-MSR/VAS ANGELOV/Bailey Jehl",
+					"album": "危机合约渊默行动OST",
+					"cover": "/music/cover-netease-109951167438901722.webp",
+					"lyrics": "/music/lyrics/1948689820.txt"
+				},
+				{
+					"id": "1975296386",
+					"server": "netease",
+					"title": "Operation Ashring",
+					"artist": "塞壬唱片-MSR/Erik Castro/X. ARI/David Lin",
+					"album": "危机合约尘环行动OST",
+					"cover": "/music/cover-netease-109951167815438117.webp",
+					"lyrics": "/music/lyrics/1975296386.txt"
+				},
+				{
+					"id": "2736706230",
+					"server": "netease",
+					"title": "BATTLEPLAN ARCLIGHT",
+					"artist": "塞壬唱片-MSR/Alaina Cross",
+					"album": "危机合约弧光作战OST",
+					"cover": "/music/cover-netease-109951171874947427.webp",
+					"lyrics": "/music/lyrics/2736706230.txt"
+				},
+				{
+					"id": "1444493657",
+					"server": "netease",
+					"title": "Renegade",
+					"artist": "塞壬唱片-MSR/Substantial/X. ARI/Jason Walsh",
+					"album": "Renegade",
+					"cover": "/music/cover-netease-109951164949003058.webp",
+					"lyrics": "/music/lyrics/1444493657.txt"
+				},
+				{
+					"id": "2700386309",
+					"server": "netease",
+					"title": "Touch of the Law",
+					"artist": "塞壬唱片-MSR/Alec Justice/Echos",
+					"album": "众生行记OST",
+					"cover": "/music/cover-netease-109951170928386693.webp",
+					"lyrics": "/music/lyrics/2700386309.txt"
+				},
+				{
+					"id": "1890402858",
+					"server": "netease",
+					"title": "Radiant",
+					"artist": "塞壬唱片-MSR/Forts",
+					"album": "Radiant",
+					"cover": "/music/cover-netease-109951166563280906.webp",
+					"lyrics": "/music/lyrics/1890402858.txt"
+				},
+				{
+					"id": "2700386313",
+					"server": "netease",
+					"title": "Somniomancer [null set]",
+					"artist": "塞壬唱片-MSR/Crywolf",
+					"album": "众生行记OST",
+					"cover": "/music/cover-netease-109951170928386693.webp",
+					"lyrics": "/music/lyrics/2700386313.txt"
+				},
+				{
+					"id": "2070351310",
+					"server": "netease",
+					"title": "Misty Memory (Night Version)",
+					"artist": "塞壬唱片-MSR/Elvin Shen/ZT/Erik Castro/David Lin/左乙",
+					"album": "火山旅梦OST",
+					"cover": "/music/cover-netease-109951168813447097.webp",
+					"lyrics": "/music/lyrics/2070351310.txt"
+				},
+				{
+					"id": "3342981041",
+					"server": "netease",
+					"title": "铁花飞",
+					"artist": "Mili/塞壬唱片-MSR",
+					"album": "铁花飞",
+					"cover": "/music/cover-netease-109951172642955222.webp",
+					"lyrics": "/music/lyrics/3342981041.txt"
+				},
+				{
+					"id": "3376569082",
+					"server": "netease",
+					"title": "All by My Design",
+					"artist": "塞壬唱片-MSR",
+					"album": "All by My Design",
+					"cover": "/music/cover-netease-109951173146125874.webp",
+					"lyrics": "/music/lyrics/3376569082.txt"
+				},
+				{
+					"id": "1372726244",
+					"server": "netease",
+					"title": "多分、風。",
+					"artist": "サカナクション",
+					"album": "834.194",
+					"cover": "/music/cover-netease-109951164158289281.webp",
+					"lyrics": "/music/lyrics/1372726244.txt"
+				},
+				{
+					"id": "2676706396",
+					"server": "netease",
+					"title": "怪獣",
+					"artist": "サカナクション",
+					"album": "怪獣",
+					"cover": "/music/cover-netease-109951170498691535.webp",
+					"lyrics": "/music/lyrics/2676706396.txt"
+				},
+				{
+					"id": "1917835637",
+					"server": "netease",
+					"title": "ステンドノクターン",
+					"artist": "とあ/初音ミク/鏡音リン",
+					"album": "ステンドノクターン",
+					"cover": "/music/cover-netease-109951167017888034.webp",
+					"lyrics": "/music/lyrics/1917835637.txt"
+				},
+				{
+					"id": "1452449052",
+					"server": "netease",
+					"title": "夜明けの詩-「め」弾き語りver.-",
+					"artist": "さユり",
+					"album": "め",
+					"cover": "/music/cover-netease-109951167070470666.webp",
+					"lyrics": "/music/lyrics/1452449052.txt"
+				},
+				{
+					"id": "2149794626",
+					"server": "netease",
+					"title": "私は雨",
+					"artist": "稲葉曇/歌愛ユキ",
+					"album": "",
+					"cover": "/music/cover-netease-109951169534041127.webp",
+					"lyrics": "/music/lyrics/2149794626.txt"
+				},
+				{
+					"id": "3346324534",
+					"server": "netease",
+					"title": "茜",
+					"artist": "ヨルシカ",
+					"album": "茜",
+					"cover": "/music/cover-netease-109951172690408248.webp",
+					"lyrics": "/music/lyrics/3346324534.txt"
+				},
+				{
+					"id": "1905030850",
+					"server": "netease",
+					"title": "桜樹街道",
+					"artist": "Kozato snow",
+					"album": "WAVEAT ReLIGHT Original Soundtrack",
+					"cover": "/music/cover-netease-109951168459590245.webp",
+					"lyrics": "/music/lyrics/1905030850.txt"
+				},
+				{
+					"id": "3314692780",
+					"server": "netease",
+					"title": "カイコ(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "カイコ",
+					"cover": "/music/cover-netease-109951172240436598.webp",
+					"lyrics": "/music/lyrics/3314692780.txt"
+				},
+				{
+					"id": "22751504",
+					"server": "netease",
+					"title": "恋ゴコロ",
+					"artist": "ぷりますてら",
+					"album": "EXIT TRANCE PRESENTS SPEED Anime Trance BEST 10",
+					"cover": "/music/cover-netease-109951163597905238.webp",
+					"lyrics": "/music/lyrics/22751504.txt"
+				},
+				{
+					"id": "1952191507",
+					"server": "netease",
+					"title": "リップ",
+					"artist": "鈴木みのり",
+					"album": "BROKEN IDENTITY",
+					"cover": "/music/cover-netease-109951170423247132.webp",
+					"lyrics": "/music/lyrics/1952191507.txt"
+				},
+				{
+					"id": "2082330819",
+					"server": "netease",
+					"title": "言っちゃいけないことばっか浮かぶよな",
+					"artist": "Guiano/理芽",
+					"album": "imagine",
+					"cover": "/music/cover-netease-109951168916555109.webp",
+					"lyrics": "/music/lyrics/2082330819.txt"
+				},
+				{
+					"id": "1385117201",
+					"server": "netease",
+					"title": "愛言葉III",
+					"artist": "DECO*27/初音ミク",
+					"album": "アンドロイドガール",
+					"cover": "/music/cover-netease-109951170600289625.webp",
+					"lyrics": "/music/lyrics/1385117201.txt"
+				},
+				{
+					"id": "2089954749",
+					"server": "netease",
+					"title": "Discord-disco",
+					"artist": "十明",
+					"album": "Discord-disco",
+					"cover": "/music/cover-netease-109951168975305050.webp",
+					"lyrics": "/music/lyrics/2089954749.txt"
+				},
+				{
+					"id": "33516239",
+					"server": "netease",
+					"title": "少女A",
+					"artist": "椎名もた/鏡音リン",
+					"album": "生きる",
+					"cover": "/music/cover-netease-109951163393412039.webp",
+					"lyrics": "/music/lyrics/33516239.txt"
+				},
+				{
+					"id": "41672402",
+					"server": "netease",
+					"title": "光と闇-弾き語りver-",
+					"artist": "さユり",
+					"album": "それは小さな光のような-special edition",
+					"cover": "/music/cover-netease-109951167070993261.webp",
+					"lyrics": "/music/lyrics/41672402.txt"
+				},
+				{
+					"id": "2008521148",
+					"server": "netease",
+					"title": "アイワナムチュー",
+					"artist": "MAISONdes/asmi/すりぃ",
+					"album": "アイワナムチュー",
+					"cover": "/music/cover-netease-109951168165959241.webp",
+					"lyrics": "/music/lyrics/2008521148.txt"
+				},
+				{
+					"id": "33190621",
+					"server": "netease",
+					"title": "蒼月の懺悔詩～Universal Nemesis",
+					"artist": "Yonder Voice/瑶山百霊",
+					"album": "蒼月の懺悔詩 (Universal Nemesis)",
+					"cover": "/music/cover-netease-109951173517991170.webp",
+					"lyrics": "/music/lyrics/33190621.txt"
+				},
+				{
+					"id": "1952853537",
+					"server": "netease",
+					"title": "幻想症候群",
+					"artist": "Marcia",
+					"album": "幻想症候群",
+					"cover": "/music/cover-netease-109951173516969633.webp",
+					"lyrics": "/music/lyrics/1952853537.txt"
+				},
+				{
+					"id": "3341026792",
+					"server": "netease",
+					"title": "月が綺麗ねと言われたい！",
+					"artist": "柿崎ユウタ",
+					"album": "月が綺麗ねと言われたい！",
+					"cover": "/music/cover-netease-109951172617879525.webp",
+					"lyrics": "/music/lyrics/3341026792.txt"
+				},
+				{
+					"id": "2158979382",
+					"server": "netease",
+					"title": "ハミング",
+					"artist": "幾田りら",
+					"album": "ハミング",
+					"cover": "/music/cover-netease-109951169617519518.webp",
+					"lyrics": "/music/lyrics/2158979382.txt"
+				},
+				{
+					"id": "1833346853",
+					"server": "netease",
+					"title": "シニカルナイトプラン",
+					"artist": "Ayase/初音ミク",
+					"album": "VOCALOID歌曲集2020",
+					"cover": "/music/cover-netease-109951165790210904.webp",
+					"lyrics": "/music/lyrics/1833346853.txt"
+				},
+				{
+					"id": "2608712925",
+					"server": "netease",
+					"title": "エンパープル",
+					"artist": "25時、ナイトコードで。/宵崎奏/朝比奈まふゆ/東雲絵名/暁山瑞希/鏡音リン/はるまきごはん",
+					"album": "",
+					"cover": "/music/cover-netease-109951169846578650.webp",
+					"lyrics": "/music/lyrics/2608712925.txt"
+				},
+				{
+					"id": "529823828",
+					"server": "netease",
+					"title": "過ぎゆく日と君へ (feat. nayuta)",
+					"artist": "Aiobahn +81/nayuta",
+					"album": "過ぎゆく日と君へ (feat. nayuta)",
+					"cover": "/music/cover-netease-109951170976315989.webp",
+					"lyrics": "/music/lyrics/529823828.txt"
+				},
+				{
+					"id": "2006520232",
+					"server": "netease",
+					"title": "プシ (feat. 初音ミク)",
+					"artist": "r-906/初音ミク",
+					"album": "プシ",
+					"cover": "/music/cover-netease-109951168144793946.webp",
+					"lyrics": "/music/lyrics/2006520232.txt"
+				},
+				{
+					"id": "1452686657",
+					"server": "netease",
+					"title": "レキシコン",
+					"artist": "wotaku/初音ミク",
+					"album": "トラゴイディア",
+					"cover": "/music/cover-netease-109951165033921413.webp",
+					"lyrics": "/music/lyrics/1452686657.txt"
+				},
+				{
+					"id": "1874071402",
+					"server": "netease",
+					"title": "snooze (feat. 初音ミク)",
+					"artist": "wotaku/初音ミク",
+					"album": "snooze",
+					"cover": "/music/cover-netease-109951166337154740.webp",
+					"lyrics": "/music/lyrics/1874071402.txt"
+				},
+				{
+					"id": "1423990087",
+					"server": "netease",
+					"title": "心予報",
+					"artist": "Eve",
+					"album": "Smile",
+					"cover": "/music/cover-netease-109951165627597244.webp",
+					"lyrics": "/music/lyrics/1423990087.txt"
+				},
+				{
+					"id": "526464312",
+					"server": "netease",
+					"title": "ドラマツルギー",
+					"artist": "Eve",
+					"album": "文化",
+					"cover": "/music/cover-netease-109951167119071927.webp",
+					"lyrics": "/music/lyrics/526464312.txt"
+				},
+				{
+					"id": "26565985",
+					"server": "netease",
+					"title": "Three Magic",
+					"artist": "3L",
+					"album": "BEST OF WiNG",
+					"cover": "/music/cover-netease-109951173518101218.webp",
+					"lyrics": "/music/lyrics/26565985.txt"
+				},
+				{
+					"id": "1824874200",
+					"server": "netease",
+					"title": "絶対零度 feat. Cereus",
+					"artist": "藤末樹/Cereus",
+					"album": "絶対零度 feat. Cereus",
+					"cover": "/music/cover-netease-109951172081309858.webp",
+					"lyrics": "/music/lyrics/1824874200.txt"
+				},
+				{
+					"id": "2706333765",
+					"server": "netease",
+					"title": "Dim. (feat. 重音テト)",
+					"artist": "EN0N/重音テト",
+					"album": "Dim. (feat. 重音テト)",
+					"cover": "/music/cover-netease-109951171000186810.webp",
+					"lyrics": "/music/lyrics/2706333765.txt"
+				},
+				{
+					"id": "1888864514",
+					"server": "netease",
+					"title": "踊り子",
+					"artist": "Vaundy",
+					"album": "踊り子",
+					"cover": "/music/cover-netease-109951168916977293.webp",
+					"lyrics": "/music/lyrics/1888864514.txt"
+				},
+				{
+					"id": "2061225325",
+					"server": "netease",
+					"title": "灰かぶり",
+					"artist": "十明",
+					"album": "灰かぶり",
+					"cover": "/music/cover-netease-109951168717178539.webp",
+					"lyrics": "/music/lyrics/2061225325.txt"
+				},
+				{
+					"id": "577438",
+					"server": "netease",
+					"title": "promise",
+					"artist": "広瀬香美",
+					"album": "promise",
+					"cover": "/music/cover-netease-109951167352123171.webp",
+					"lyrics": "/music/lyrics/577438.txt"
+				},
+				{
+					"id": "3345623512",
+					"server": "netease",
+					"title": "愛言葉V(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "愛言葉V",
+					"cover": "/music/cover-netease-109951172681231853.webp",
+					"lyrics": "/music/lyrics/3345623512.txt"
+				},
+				{
+					"id": "2621539078",
+					"server": "netease",
+					"title": "蝶に結いた赤い糸",
+					"artist": "トゲナシトゲアリ",
+					"album": "棘ナシ",
+					"cover": "/music/cover-netease-109951170148303857.webp",
+					"lyrics": "/music/lyrics/2621539078.txt"
+				},
+				{
+					"id": "2137997391",
+					"server": "netease",
+					"title": "僕らの記憶を掠わないで",
+					"artist": "ヰ世界情緒",
+					"album": "",
+					"cover": "/music/cover-netease-109951169431862202.webp",
+					"lyrics": "/music/lyrics/2137997391.txt"
+				},
+				{
+					"id": "2688790544",
+					"server": "netease",
+					"title": "シスターに懺悔を (feat. 重音テト)",
+					"artist": "廃原メモリ/重音テト",
+					"album": "シスターに懺悔を (feat. 重音テト)",
+					"cover": "/music/cover-netease-109951170654060162.webp",
+					"lyrics": "/music/lyrics/2688790544.txt"
+				},
+				{
+					"id": "2054555607",
+					"server": "netease",
+					"title": "散り散り",
+					"artist": "読谷あかね/重音テト",
+					"album": "散り散り",
+					"cover": "/music/cover-netease-109951168669849626.webp",
+					"lyrics": "/music/lyrics/2054555607.txt"
+				},
+				{
+					"id": "2749049796",
+					"server": "netease",
+					"title": "愛属性",
+					"artist": "ピノキオピー",
+					"album": "愛属性",
+					"cover": "/music/cover-netease-109951172055533023.webp",
+					"lyrics": "/music/lyrics/2749049796.txt"
+				},
+				{
+					"id": "3322638372",
+					"server": "netease",
+					"title": "タイムイズマイン (feat. 重音テト&初音ミク)",
+					"artist": "真島ゆろ/重音テト/初音ミク",
+					"album": "タイムイズマイン",
+					"cover": "/music/cover-netease-109951172354358955.webp",
+					"lyrics": "/music/lyrics/3322638372.txt"
+				},
+				{
+					"id": "3340112782",
+					"server": "netease",
+					"title": "星降る海",
+					"artist": "Aqu3ra/月見ヤチヨ(cv.早見沙織)/超かぐや姫！",
+					"album": "超かぐや姫！",
+					"cover": "/music/cover-netease-109951172602675059.webp",
+					"lyrics": "/music/lyrics/3340112782.txt"
+				},
+				{
+					"id": "3329131146",
+					"server": "netease",
+					"title": "アドレナ",
+					"artist": "YOASOBI",
+					"album": "アドレナ",
+					"cover": "/music/cover-netease-109951172443434339.webp",
+					"lyrics": "/music/lyrics/3329131146.txt"
+				},
+				{
+					"id": "3322691810",
+					"server": "netease",
+					"title": "ループザルーム (feat. 初音ミク)",
+					"artist": "ルシノ/初音ミク",
+					"album": "ループザルーム / ランベントアリア",
+					"cover": "/music/cover-netease-109951172354817632.webp",
+					"lyrics": "/music/lyrics/3322691810.txt"
+				},
+				{
+					"id": "2738977436",
+					"server": "netease",
+					"title": "マジック・メイド (feat. 重音テト)",
+					"artist": "MIMI/重音テト",
+					"album": "マジック・メイド (feat. 重音テト)",
+					"cover": "/music/cover-netease-109951171914759422.webp",
+					"lyrics": "/music/lyrics/2738977436.txt"
+				},
+				{
+					"id": "2656567752",
+					"server": "netease",
+					"title": "サイエンス (feat. 重音テト)",
+					"artist": "MIMI/重音テト",
+					"album": "サイエンス (feat. 重音テト)",
+					"cover": "/music/cover-netease-109951170261457989.webp",
+					"lyrics": "/music/lyrics/2656567752.txt"
+				},
+				{
+					"id": "3335544260",
+					"server": "netease",
+					"title": "トリックハート (feat. 重音テト)",
+					"artist": "MIMI/重音テト",
+					"album": "トリックハート (feat. 重音テト)",
+					"cover": "/music/cover-netease-109951172536903953.webp",
+					"lyrics": "/music/lyrics/3335544260.txt"
+				},
+				{
+					"id": "2702706957",
+					"server": "netease",
+					"title": "熱異常 (feat. 宵崎奏&朝比奈まふゆ&東雲絵名&暁山瑞希&KAITO)",
+					"artist": "25時、ナイトコードで。/KAITO",
+					"album": "25時、ナイトコードで。 SEKAI ALBUM vol.3",
+					"cover": "/music/cover-netease-109951170958970815.webp",
+					"lyrics": "/music/lyrics/2702706957.txt"
+				},
+				{
+					"id": "3331932190",
+					"server": "netease",
+					"title": "にゅー！支配者のキャロル",
+					"artist": "藤原ハガネ",
+					"album": "にゅー！支配者のキャロル",
+					"cover": "/music/cover-netease-109951172551926473.webp",
+					"lyrics": "/music/lyrics/3331932190.txt"
+				},
+				{
+					"id": "2132169876",
+					"server": "netease",
+					"title": "ころしちゃった! (feat. 初音ミク)",
+					"artist": "夏山よつぎ/初音ミク",
+					"album": "ころしちゃった!",
+					"cover": "/music/cover-netease-109951169384689042.webp",
+					"lyrics": "/music/lyrics/2132169876.txt"
+				},
+				{
+					"id": "2070352215",
+					"server": "netease",
+					"title": "Misty Memory (Day Version)",
+					"artist": "塞壬唱片-MSR/Erik Castro/Elvin Shen/David Lin/左乙",
+					"album": "火山旅梦OST",
+					"cover": "/music/cover-netease-109951168813447097.webp",
+					"lyrics": "/music/lyrics/2070352215.txt"
+				},
+				{
+					"id": "2722042948",
+					"server": "netease",
+					"title": "往欄印",
+					"artist": "MyGO!!!!!",
+					"album": "往欄印",
+					"cover": "/music/cover-netease-109951171396921026.webp",
+					"lyrics": "/music/lyrics/2722042948.txt"
+				},
+				{
+					"id": "3333417213",
+					"server": "netease",
+					"title": "シリーテラー (feat. IA)",
+					"artist": "r-906/IA",
+					"album": "sanctuary",
+					"cover": "/music/cover-netease-109951172500315686.webp",
+					"lyrics": "/music/lyrics/3333417213.txt"
+				},
+				{
+					"id": "672607",
+					"server": "netease",
+					"title": "神様のいうとおり",
+					"artist": "やくしまるえつこ/いしわたり淳治/砂原良徳",
+					"album": "神様のいうとおり",
+					"cover": "/music/cover-netease-109951166199755856.webp",
+					"lyrics": "/music/lyrics/672607.txt"
+				},
+				{
+					"id": "1907751320",
+					"server": "netease",
+					"title": "シリウスの心臓",
+					"artist": "ヰ世界情緒",
+					"album": "創生",
+					"cover": "/music/cover-netease-109951168567591834.webp",
+					"lyrics": "/music/lyrics/1907751320.txt"
+				},
+				{
+					"id": "2730639960",
+					"server": "netease",
+					"title": "いますぐ輪廻",
+					"artist": "なきそ/初音ミク",
+					"album": "いますぐ輪廻",
+					"cover": "/music/cover-netease-109951171530414726.webp",
+					"lyrics": "/music/lyrics/2730639960.txt"
+				},
+				{
+					"id": "2742965504",
+					"server": "netease",
+					"title": "PPPP (feat. Hatsune Miku, Kasane Teto)",
+					"artist": "TAK/初音ミク/重音テト",
+					"album": "PPPP",
+					"cover": "/music/cover-netease-109951171970132546.webp",
+					"lyrics": "/music/lyrics/2742965504.txt"
+				},
+				{
+					"id": "431259256",
+					"server": "netease",
+					"title": "カタオモイ",
+					"artist": "Aimer",
+					"album": "daydream",
+					"cover": "/music/cover-netease-109951169065020621.webp",
+					"lyrics": "/music/lyrics/431259256.txt"
+				},
+				{
+					"id": "511332759",
+					"server": "netease",
+					"title": "Pain, Pain Go Away",
+					"artist": "ベリーグッドマン",
+					"album": "Sing Sing Sing 5",
+					"cover": "/music/cover-netease-109951167833057061.webp",
+					"lyrics": "/music/lyrics/511332759.txt"
+				},
+				{
+					"id": "34179228",
+					"server": "netease",
+					"title": "ミカヅキ",
+					"artist": "さユり",
+					"album": "ミカヅキ",
+					"cover": "/music/cover-netease-7943971512750366.webp",
+					"lyrics": "/music/lyrics/34179228.txt"
+				},
+				{
+					"id": "2053002545",
+					"server": "netease",
+					"title": "スピカ",
+					"artist": "ロクデナシ",
+					"album": "スピカ",
+					"cover": "/music/cover-netease-109951168658186614.webp",
+					"lyrics": "/music/lyrics/2053002545.txt"
+				},
+				{
+					"id": "3313253205",
+					"server": "netease",
+					"title": "目撃！テト31世 (feat. 重音テト & 雨衣)",
+					"artist": "はろける/重音テト/雨衣",
+					"album": "目撃！テト31世 (feat. 重音テト & 雨衣)",
+					"cover": "/music/cover-netease-109951172223456091.webp",
+					"lyrics": "/music/lyrics/3313253205.txt"
+				},
+				{
+					"id": "22782025",
+					"server": "netease",
+					"title": "美しきもの",
+					"artist": "Sound Horizon",
+					"album": "Roman",
+					"cover": "/music/cover-netease-109951172809489951.webp",
+					"lyrics": "/music/lyrics/22782025.txt"
+				},
+				{
+					"id": "505336",
+					"server": "netease",
+					"title": "ツキアカリのミチシルベ (TV size)",
+					"artist": "ステレオポニー",
+					"album": "DARKER THAN BLACK-流星の双子-オリジナル?サウンドトラック",
+					"cover": "/music/cover-netease-799344953437208.webp",
+					"lyrics": "/music/lyrics/505336.txt"
+				},
+				{
+					"id": "721401",
+					"server": "netease",
+					"title": "ことのは",
+					"artist": "紫咲ほたる",
+					"album": "Limited Dimension",
+					"cover": "/music/cover-netease-794946906882347.webp",
+					"lyrics": "/music/lyrics/721401.txt"
+				},
+				{
+					"id": "2145269432",
+					"server": "netease",
+					"title": "誰にもなれない私だから",
+					"artist": "トゲナシトゲアリ",
+					"album": "誰にもなれない私だから",
+					"cover": "/music/cover-netease-109951169491617755.webp",
+					"lyrics": "/music/lyrics/2145269432.txt"
+				},
+				{
+					"id": "29744626",
+					"server": "netease",
+					"title": "月灯り",
+					"artist": "雨宮天",
+					"album": "月灯り",
+					"cover": "/music/cover-netease-109951171983173364.webp",
+					"lyrics": "/music/lyrics/29744626.txt"
+				},
+				{
+					"id": "1417621861",
+					"server": "netease",
+					"title": "恋音と雨空",
+					"artist": "Lefty Hand Cream",
+					"album": "1LDK",
+					"cover": "/music/cover-netease-109951164637407252.webp",
+					"lyrics": "/music/lyrics/1417621861.txt"
+				},
+				{
+					"id": "2057696725",
+					"server": "netease",
+					"title": "spiral",
+					"artist": "LONGMAN",
+					"album": "spiral",
+					"cover": "/music/cover-netease-109951168691905184.webp",
+					"lyrics": "/music/lyrics/2057696725.txt"
+				},
+				{
+					"id": "1403774122",
+					"server": "netease",
+					"title": "Speed of Light",
+					"artist": "塞壬唱片-MSR/DJ OKAWARI/二宮愛",
+					"album": "Speed of Light",
+					"cover": "/music/cover-netease-109951164497982814.webp",
+					"lyrics": "/music/lyrics/1403774122.txt"
+				},
+				{
+					"id": "2731325796",
+					"server": "netease",
+					"title": "Little Wish",
+					"artist": "塞壬唱片-MSR/WS MUSIC",
+					"album": "Little Wish",
+					"cover": "/music/cover-netease-109951171541053219.webp",
+					"lyrics": "/music/lyrics/2731325796.txt"
+				},
+				{
+					"id": "2059807644",
+					"server": "netease",
+					"title": "朧月夜",
+					"artist": "ナナツカゼ/PIKASONIC/なこたんまる",
+					"album": "朧月夜",
+					"cover": "/music/cover-netease-109951168706037284.webp",
+					"lyrics": "/music/lyrics/2059807644.txt"
+				},
+				{
+					"id": "2088204761",
+					"server": "netease",
+					"title": "Chronicle A",
+					"artist": "Empty old City",
+					"album": "Chronicle A",
+					"cover": "/music/cover-netease-109951168965918871.webp",
+					"lyrics": "/music/lyrics/2088204761.txt"
+				},
+				{
+					"id": "1919134611",
+					"server": "netease",
+					"title": "生きるよすが",
+					"artist": "月詠み",
+					"album": "生きるよすが",
+					"cover": "/music/cover-netease-109951170539410168.webp",
+					"lyrics": "/music/lyrics/1919134611.txt"
+				},
+				{
+					"id": "1840862630",
+					"server": "netease",
+					"title": "もう少しだけ",
+					"artist": "YOASOBI",
+					"album": "もう少しだけ",
+					"cover": "/music/cover-netease-109951165930283941.webp",
+					"lyrics": "/music/lyrics/1840862630.txt"
+				},
+				{
+					"id": "1905586708",
+					"server": "netease",
+					"title": "ただ声一つ",
+					"artist": "ロクデナシ/MIMI",
+					"album": "ただ声一つ",
+					"cover": "/music/cover-netease-109951166778043030.webp",
+					"lyrics": "/music/lyrics/1905586708.txt"
+				},
+				{
+					"id": "1990743306",
+					"server": "netease",
+					"title": "I Really Want to Stay at Your House",
+					"artist": "Samuel Kim/Lorien",
+					"album": "I Really Want to Stay at Your House",
+					"cover": "/music/cover-netease-109951168143056350.webp",
+					"lyrics": "/music/lyrics/1990743306.txt"
+				},
+				{
+					"id": "26082104",
+					"server": "netease",
+					"title": "Rolling star",
+					"artist": "YUI",
+					"album": "Rolling star",
+					"cover": "/music/cover-netease-109951167932293903.webp",
+					"lyrics": "/music/lyrics/26082104.txt"
+				},
+				{
+					"id": "1317285056",
+					"server": "netease",
+					"title": "真夜中のドア〜stay with me (シングルver.)",
+					"artist": "松原みき",
+					"album": "Light Mellow 松原みき",
+					"cover": "/music/cover-netease-109951172387752494.webp",
+					"lyrics": "/music/lyrics/1317285056.txt"
+				},
+				{
+					"id": "2106836588",
+					"server": "netease",
+					"title": "フレグランス",
+					"artist": "茉ひる/RINZO",
+					"album": "フレグランス",
+					"cover": "/music/cover-netease-109951169146989747.webp",
+					"lyrics": "/music/lyrics/2106836588.txt"
+				},
+				{
+					"id": "509106775",
+					"server": "netease",
+					"title": "彼女は旅に出る",
+					"artist": "鎖那",
+					"album": "Hush a by little girl",
+					"cover": "/music/cover-netease-109951166222733663.webp",
+					"lyrics": "/music/lyrics/509106775.txt"
+				},
+				{
+					"id": "1961880646",
+					"server": "netease",
+					"title": "ツクヨミステップ (feat. nameless)",
+					"artist": "ユリイ・カノン/nameless",
+					"album": "カゲロウリレイション CHUNITHM Original Sound Track",
+					"cover": "/music/cover-netease-109951167633832538.webp",
+					"lyrics": "/music/lyrics/1961880646.txt"
+				},
+				{
+					"id": "761594",
+					"server": "netease",
+					"title": "鳥の詩",
+					"artist": "Lia",
+					"album": "Ornithopter -AIR Original Compilation-",
+					"cover": "/music/cover-netease-109951170456491274.webp",
+					"lyrics": "/music/lyrics/761594.txt"
+				},
+				{
+					"id": "1862822901",
+					"server": "netease",
+					"title": "Avid",
+					"artist": "SawanoHiroyuki[nZk]/瑞葵(mizuki)",
+					"album": "Avid",
+					"cover": "/music/cover-netease-109951166198105959.webp",
+					"lyrics": "/music/lyrics/1862822901.txt"
+				},
+				{
+					"id": "666283",
+					"server": "netease",
+					"title": "Beautiful World -PLANiTb Acoustica Mix-",
+					"artist": "宇多田ヒカル",
+					"album": "Beautiful World -PLANiTb Acoustica Mix",
+					"cover": "/music/cover-netease-109951166195028572.webp",
+					"lyrics": "/music/lyrics/666283.txt"
+				},
+				{
+					"id": "676568",
+					"server": "netease",
+					"title": "終わりの世界から",
+					"artist": "麻枝准/やなぎなぎ",
+					"album": "Killer Song",
+					"cover": "/music/cover-netease-109951169976661759.webp",
+					"lyrics": "/music/lyrics/676568.txt"
+				},
+				{
+					"id": "668479",
+					"server": "netease",
+					"title": "again",
+					"artist": "YUI",
+					"album": "again",
+					"cover": "/music/cover-netease-109951167932174480.webp",
+					"lyrics": "/music/lyrics/668479.txt"
+				},
+				{
+					"id": "2742468679",
+					"server": "netease",
+					"title": "in your blue eyes",
+					"artist": "Ave Mujica/塞壬唱片-MSR",
+					"album": "in your blue eyes",
+					"cover": "/music/cover-netease-109951171964411252.webp",
+					"lyrics": "/music/lyrics/2742468679.txt"
+				},
+				{
+					"id": "1485858993",
+					"server": "netease",
+					"title": "秋绪",
+					"artist": "塞壬唱片-MSR/タイナカ彩智",
+					"album": "秋绪",
+					"cover": "/music/cover-netease-109951165379323215.webp",
+					"lyrics": "/music/lyrics/1485858993.txt"
+				},
+				{
+					"id": "29827560",
+					"server": "netease",
+					"title": "おちゃめ機能",
+					"artist": "重音テト/ラマーズP",
+					"album": "Download feat.初音ミク",
+					"cover": "/music/cover-netease-6669637535458789.webp",
+					"lyrics": "/music/lyrics/29827560.txt"
+				},
+				{
+					"id": "2700788167",
+					"server": "netease",
+					"title": "臙脂 ft. 重音テト",
+					"artist": "bk/重音テト",
+					"album": "臙脂 ft. 重音テト",
+					"cover": "/music/cover-netease-109951170934896694.webp",
+					"lyrics": "/music/lyrics/2700788167.txt"
+				},
+				{
+					"id": "432486474",
+					"server": "netease",
+					"title": "妄想感傷代償連盟",
+					"artist": "DECO*27/初音ミク",
+					"album": "GHOST",
+					"cover": "/music/cover-netease-18495984602893574.webp",
+					"lyrics": "/music/lyrics/432486474.txt"
+				},
+				{
+					"id": "2068041065",
+					"server": "netease",
+					"title": "リレイアウター",
+					"artist": "稲葉曇/歌愛ユキ",
+					"album": "リレイアウター",
+					"cover": "/music/cover-netease-109951168771802625.webp",
+					"lyrics": "/music/lyrics/2068041065.txt"
+				},
+				{
+					"id": "666443",
+					"server": "netease",
+					"title": "Beautiful World",
+					"artist": "宇多田ヒカル",
+					"album": "Beautiful World / Kiss & Cry",
+					"cover": "/music/cover-netease-18298072510006687.webp",
+					"lyrics": "/music/lyrics/666443.txt"
+				},
+				{
+					"id": "1824020871",
+					"server": "netease",
+					"title": "One Last Kiss",
+					"artist": "宇多田ヒカル",
+					"album": "One Last Kiss",
+					"cover": "/music/cover-netease-109951165791860501.webp",
+					"lyrics": "/music/lyrics/1824020871.txt"
+				},
+				{
+					"id": "2633304572",
+					"server": "netease",
+					"title": "TAIDADA",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "TAIDADA",
+					"cover": "/music/cover-netease-109951170013456729.webp",
+					"lyrics": "/music/lyrics/2633304572.txt"
+				},
+				{
+					"id": "1325357378",
+					"server": "netease",
+					"title": "秒針を噛む",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "正しい偽りからの起床",
+					"cover": "/music/cover-netease-109951171178959502.webp",
+					"lyrics": "/music/lyrics/1325357378.txt"
+				},
+				{
+					"id": "1442466883",
+					"server": "netease",
+					"title": "花に亡霊",
+					"artist": "ヨルシカ",
+					"album": "花に亡霊",
+					"cover": "/music/cover-netease-109951164927614269.webp",
+					"lyrics": "/music/lyrics/1442466883.txt"
+				},
+				{
+					"id": "2045828022",
+					"server": "netease",
+					"title": "斜陽",
+					"artist": "ヨルシカ",
+					"album": "斜陽",
+					"cover": "/music/cover-netease-109951168599595799.webp",
+					"lyrics": "/music/lyrics/2045828022.txt"
+				},
+				{
+					"id": "2114614108",
+					"server": "netease",
+					"title": "晴る",
+					"artist": "ヨルシカ",
+					"album": "晴る",
+					"cover": "/music/cover-netease-109951169237033693.webp",
+					"lyrics": "/music/lyrics/2114614108.txt"
+				},
+				{
+					"id": "1874298270",
+					"server": "netease",
+					"title": "大正浪漫",
+					"artist": "YOASOBI",
+					"album": "大正浪漫",
+					"cover": "/music/cover-netease-109951166340345046.webp",
+					"lyrics": "/music/lyrics/1874298270.txt"
+				},
+				{
+					"id": "2600874339",
+					"server": "netease",
+					"title": "UNDEAD",
+					"artist": "YOASOBI",
+					"album": "UNDEAD",
+					"cover": "/music/cover-netease-109951169724367907.webp",
+					"lyrics": "/music/lyrics/2600874339.txt"
+				},
+				{
+					"id": "1970455800",
+					"server": "netease",
+					"title": "もしも命が描けたら",
+					"artist": "YOASOBI",
+					"album": "もしも命が描けたら",
+					"cover": "/music/cover-netease-109951167758390169.webp",
+					"lyrics": "/music/lyrics/1970455800.txt"
+				},
+				{
+					"id": "1417236632",
+					"server": "netease",
+					"title": "あの夢をなぞって",
+					"artist": "YOASOBI",
+					"album": "あの夢をなぞって",
+					"cover": "/music/cover-netease-109951164632728541.webp",
+					"lyrics": "/music/lyrics/1417236632.txt"
+				},
+				{
+					"id": "1444071945",
+					"server": "netease",
+					"title": "ハルジオン",
+					"artist": "YOASOBI",
+					"album": "ハルジオン",
+					"cover": "/music/cover-netease-109951164945006694.webp",
+					"lyrics": "/music/lyrics/1444071945.txt"
+				},
+				{
+					"id": "1459343252",
+					"server": "netease",
+					"title": "たぶん",
+					"artist": "YOASOBI",
+					"album": "たぶん",
+					"cover": "/music/cover-netease-109951165101444453.webp",
+					"lyrics": "/music/lyrics/1459343252.txt"
+				},
+				{
+					"id": "1983593929",
+					"server": "netease",
+					"title": "STAR WALKIN' (League of Legends Worlds Anthem)",
+					"artist": "Lil Nas X",
+					"album": "STAR WALKIN' (League of Legends Worlds Anthem)",
+					"cover": "/music/cover-netease-109951167899434817.webp",
+					"lyrics": "/music/lyrics/1983593929.txt"
+				},
+				{
+					"id": "35090536",
+					"server": "netease",
+					"title": "RADIANT FORCE",
+					"artist": "悠木碧/水樹奈々/高垣彩陽",
+					"album": "RADIANT FORCE / Just Loving X-Edge",
+					"cover": "/music/cover-netease-3388694836825137.webp",
+					"lyrics": "/music/lyrics/35090536.txt"
+				},
+				{
+					"id": "2669794387",
+					"server": "netease",
+					"title": "そこに在る、光。",
+					"artist": "25時、ナイトコードで。/DECO*27",
+					"album": "そこに在る、光。",
+					"cover": "/music/cover-netease-109951170428995752.webp",
+					"lyrics": "/music/lyrics/2669794387.txt"
+				},
+				{
+					"id": "2699629221",
+					"server": "netease",
+					"title": "Heavenly Me",
+					"artist": "AIYUE/理名/塞壬唱片-MSR",
+					"album": "Heavenly Me",
+					"cover": "/music/cover-netease-109951170918941392.webp",
+					"lyrics": "/music/lyrics/2699629221.txt"
+				},
+				{
+					"id": "2639291583",
+					"server": "netease",
+					"title": "モニタリング(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "モニタリング",
+					"cover": "/music/cover-netease-109951170067309376.webp",
+					"lyrics": "/music/lyrics/2639291583.txt"
+				},
+				{
+					"id": "2039114646",
+					"server": "netease",
+					"title": "レクイエム (feat. 星街すいせい)",
+					"artist": "Kanaria/星街すいせい",
+					"album": "レクイエム (feat. 星街すいせい)",
+					"cover": "/music/cover-netease-109951168543522380.webp",
+					"lyrics": "/music/lyrics/2039114646.txt"
+				},
+				{
+					"id": "38689094",
+					"server": "netease",
+					"title": "恋の才能",
+					"artist": "nameless",
+					"album": "212",
+					"cover": "/music/cover-netease-109951163338335039.webp",
+					"lyrics": "/music/lyrics/38689094.txt"
+				},
+				{
+					"id": "2719630556",
+					"server": "netease",
+					"title": "チェリーポップ(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "チェリーポップ",
+					"cover": "/music/cover-netease-109951171361779017.webp",
+					"lyrics": "/music/lyrics/2719630556.txt"
+				},
+				{
+					"id": "2105374808",
+					"server": "netease",
+					"title": "オーバーライド",
+					"artist": "吉田夜世/重音テト",
+					"album": "オーバーライド",
+					"cover": "/music/cover-netease-109951169135087452.webp",
+					"lyrics": "/music/lyrics/2105374808.txt"
+				},
+				{
+					"id": "2085117638",
+					"server": "netease",
+					"title": "黒のバースデイ",
+					"artist": "Ave Mujica",
+					"album": "Alea jacta est",
+					"cover": "/music/cover-netease-109951170222211415.webp",
+					"lyrics": "/music/lyrics/2085117638.txt"
+				},
+				{
+					"id": "447279046",
+					"server": "netease",
+					"title": "Alice in 冷凍庫",
+					"artist": "Orangestar/IA",
+					"album": "Alice in 冷凍庫",
+					"cover": "/music/cover-netease-18720284976164935.webp",
+					"lyrics": "/music/lyrics/447279046.txt"
+				},
+				{
+					"id": "2689981077",
+					"server": "netease",
+					"title": "天球(そら)のMúsica",
+					"artist": "Ave Mujica",
+					"album": "天球(そら)のMúsica",
+					"cover": "/music/cover-netease-109951170674320010.webp",
+					"lyrics": "/music/lyrics/2689981077.txt"
+				},
+				{
+					"id": "28732503",
+					"server": "netease",
+					"title": "童遊",
+					"artist": "めらみぽっぷ",
+					"album": "望",
+					"cover": "/music/cover-netease-109951173517929953.webp",
+					"lyrics": "/music/lyrics/28732503.txt"
+				},
+				{
+					"id": "2734387620",
+					"server": "netease",
+					"title": "No title -10 Years Later Edition-",
+					"artist": "Reol",
+					"album": "“No title” in NIPPON BUDOKAN",
+					"cover": "/music/cover-netease-109951171817417918.webp",
+					"lyrics": "/music/lyrics/2734387620.txt"
+				},
+				{
+					"id": "2693116966",
+					"server": "netease",
+					"title": "顔",
+					"artist": "Ave Mujica",
+					"album": "顔",
+					"cover": "/music/cover-netease-109951170709031886.webp",
+					"lyrics": "/music/lyrics/2693116966.txt"
+				},
+				{
+					"id": "737955",
+					"server": "netease",
+					"title": "Thank you for dears.",
+					"artist": "GET IN THE RING",
+					"album": "AQ -永久-",
+					"cover": "/music/cover-netease-920291232448746.webp",
+					"lyrics": "/music/lyrics/737955.txt"
+				},
+				{
+					"id": "487527980",
+					"server": "netease",
+					"title": "言って。",
+					"artist": "ヨルシカ",
+					"album": "夏草が邪魔をする",
+					"cover": "/music/cover-netease-19162288649094546.webp",
+					"lyrics": "/music/lyrics/487527980.txt"
+				},
+				{
+					"id": "1854474192",
+					"server": "netease",
+					"title": "あいつら全員同窓会",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "あいつら全員同窓会",
+					"cover": "/music/cover-netease-109951166099784628.webp",
+					"lyrics": "/music/lyrics/1854474192.txt"
+				},
+				{
+					"id": "27746534",
+					"server": "netease",
+					"title": "カゲロウ",
+					"artist": "Stack",
+					"album": "NO SIGNAL",
+					"cover": "/music/cover-netease-2113261348602654.webp",
+					"lyrics": "/music/lyrics/27746534.txt"
+				},
+				{
+					"id": "1306498255",
+					"server": "netease",
+					"title": "ノット・グッド・ワールド",
+					"artist": "あやぽんず*/あよ",
+					"album": "ネタミニティ",
+					"cover": "/music/cover-netease-109951173517760112.webp",
+					"lyrics": "/music/lyrics/1306498255.txt"
+				},
+				{
+					"id": "2702706005",
+					"server": "netease",
+					"title": "Bad Apple!! feat.SEKAI",
+					"artist": "25時、ナイトコードで。",
+					"album": "25時、ナイトコードで。 SEKAI ALBUM vol.3",
+					"cover": "/music/cover-netease-109951170958970815.webp",
+					"lyrics": "/music/lyrics/2702706005.txt"
+				},
+				{
+					"id": "27506191",
+					"server": "netease",
+					"title": "えれくとりっく・えんじぇぅ",
+					"artist": "ななひら/Reol",
+					"album": "ぎがばなな ざ べすと ~NORISHIO味~",
+					"cover": "/music/cover-netease-5650390255212366.webp",
+					"lyrics": "/music/lyrics/27506191.txt"
+				},
+				{
+					"id": "474739195",
+					"server": "netease",
+					"title": "Tough & Alone",
+					"artist": "MYTH & ROID",
+					"album": "MYTH ＆ ROID 1stアルバム「eYe's」【通常盤】※読み：eYe's＝アイズ",
+					"cover": "/music/cover-netease-109951171363037414.webp",
+					"lyrics": "/music/lyrics/474739195.txt"
+				},
+				{
+					"id": "1358852398",
+					"server": "netease",
+					"title": "響音 -kotone-",
+					"artist": "Senya",
+					"album": "All that is. Is that all?",
+					"cover": "/music/cover-netease-109951166102261471.webp",
+					"lyrics": "/music/lyrics/1358852398.txt"
+				},
+				{
+					"id": "2688448360",
+					"server": "netease",
+					"title": "混沌ブギ (Game size.)",
+					"artist": "ワンダーランズ×ショウタイム/KAITO/天馬司/鳳えむ/草薙寧々/神代類",
+					"album": "",
+					"cover": "/music/cover-netease-109951170650068561.webp",
+					"lyrics": "/music/lyrics/2688448360.txt"
+				},
+				{
+					"id": "27571849",
+					"server": "netease",
+					"title": "三千世界",
+					"artist": "Senya",
+					"album": "三千世界",
+					"cover": "/music/cover-netease-109951173518290492.webp",
+					"lyrics": "/music/lyrics/27571849.txt"
+				},
+				{
+					"id": "28457388",
+					"server": "netease",
+					"title": "えれくとりっく・えんじぇぅ",
+					"artist": "Giga/ヤスオP/鏡音リン/鏡音レン",
+					"album": "ぎがばなな ざ べすと~USUSHIO味~",
+					"cover": "/music/cover-netease-5998935441331068.webp",
+					"lyrics": "/music/lyrics/28457388.txt"
+				},
+				{
+					"id": "2159057240",
+					"server": "netease",
+					"title": "嘘じゃない",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "嘘じゃない",
+					"cover": "/music/cover-netease-109951169618099511.webp",
+					"lyrics": "/music/lyrics/2159057240.txt"
+				},
+				{
+					"id": "28524863",
+					"server": "netease",
+					"title": "恋ノ蟲",
+					"artist": "花たん",
+					"album": "デジウィ LEGEND",
+					"cover": "/music/cover-netease-109951173517884017.webp",
+					"lyrics": "/music/lyrics/28524863.txt"
+				},
+				{
+					"id": "29150473",
+					"server": "netease",
+					"title": "Scarlet Rose",
+					"artist": "Lily",
+					"album": "LILIUM DOLL",
+					"cover": "/music/cover-netease-6666339000195223.webp",
+					"lyrics": "/music/lyrics/29150473.txt"
+				},
+				{
+					"id": "745221",
+					"server": "netease",
+					"title": "物凄い勢いでけーねが物凄いうた (feat. ななひら)",
+					"artist": "ななひら",
+					"album": "Starry Presto",
+					"cover": "/music/cover-netease-109951168980383364.webp",
+					"lyrics": "/music/lyrics/745221.txt"
+				},
+				{
+					"id": "2695910914",
+					"server": "netease",
+					"title": "D/N/A",
+					"artist": "Azari/25時、ナイトコードで。/宵崎奏/鏡音リン/朝比奈まふゆ/東雲絵名/暁山瑞希",
+					"album": "",
+					"cover": "/music/cover-netease-109951170731443789.webp",
+					"lyrics": "/music/lyrics/2695910914.txt"
+				},
+				{
+					"id": "2690153653",
+					"server": "netease",
+					"title": "弱虫モンブラン (Reloaded)(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "弱虫モンブラン (Reloaded)",
+					"cover": "/music/cover-netease-109951170676296656.webp",
+					"lyrics": "/music/lyrics/2690153653.txt"
+				},
+				{
+					"id": "1833392131",
+					"server": "netease",
+					"title": "明日散る運命なら",
+					"artist": "Marcia",
+					"album": "明日散る運命なら",
+					"cover": "/music/cover-netease-109951173516896947.webp",
+					"lyrics": "/music/lyrics/1833392131.txt"
+				},
+				{
+					"id": "2112531307",
+					"server": "netease",
+					"title": "「僕は...」",
+					"artist": "あたらよ",
+					"album": "「僕は...」",
+					"cover": "/music/cover-netease-109951169217397474.webp",
+					"lyrics": "/music/lyrics/2112531307.txt"
+				},
+				{
+					"id": "2672829798",
+					"server": "netease",
+					"title": "テレパシ(feat. 初音ミク)",
+					"artist": "DECO*27/初音ミク",
+					"album": "テレパシ",
+					"cover": "/music/cover-netease-109951170461213135.webp",
+					"lyrics": "/music/lyrics/2672829798.txt"
+				},
+				{
+					"id": "2683843127",
+					"server": "netease",
+					"title": "ダレモ",
+					"artist": "トゲナシトゲアリ",
+					"album": "ダレモ",
+					"cover": "/music/cover-netease-109951170604676679.webp",
+					"lyrics": "/music/lyrics/2683843127.txt"
+				},
+				{
+					"id": "2624495089",
+					"server": "netease",
+					"title": "晴る",
+					"artist": "ヨルシカ",
+					"album": "Harajuku Buzz Tracks 2024",
+					"cover": "/music/cover-netease-109951169934738721.webp",
+					"lyrics": "/music/lyrics/2624495089.txt"
+				},
+				{
+					"id": "1332894281",
+					"server": "netease",
+					"title": "R·I·O·T",
+					"artist": "RAISE A SUILEN",
+					"album": "R·I·O·T",
+					"cover": "/music/cover-netease-109951170536918712.webp",
+					"lyrics": "/music/lyrics/1332894281.txt"
+				},
+				{
+					"id": "26260757",
+					"server": "netease",
+					"title": "You're the Shine (Night Butterflies)",
+					"artist": "FELT",
+					"album": "Rebirth Story",
+					"cover": "/music/cover-netease-2343059278838229.webp",
+					"lyrics": "/music/lyrics/26260757.txt"
+				},
+				{
+					"id": "2653231377",
+					"server": "netease",
+					"title": "Georgette Me, Georgette You",
+					"artist": "Ave Mujica",
+					"album": "Georgette Me, Georgette You",
+					"cover": "/music/cover-netease-109951170221395248.webp",
+					"lyrics": "/music/lyrics/2653231377.txt"
+				},
+				{
+					"id": "2047048071",
+					"server": "netease",
+					"title": "無意識レクイエム (cosmobsp rmx)",
+					"artist": "あよ/cosMo@暴走P",
+					"album": "リカレイド",
+					"cover": "/music/cover-netease-109951173518355130.webp",
+					"lyrics": "/music/lyrics/2047048071.txt"
+				},
+				{
+					"id": "22736708",
+					"server": "netease",
+					"title": "カノジョ",
+					"artist": "THE MUSMUS",
+					"album": "Uplift Spice",
+					"cover": "/music/cover-netease-866415162711526.webp",
+					"lyrics": "/music/lyrics/22736708.txt"
+				},
+				{
+					"id": "1386294515",
+					"server": "netease",
+					"title": "紅煙月下、惨生ノ絶",
+					"artist": "nayuta",
+					"album": "Egoistic Flame",
+					"cover": "/music/cover-netease-109951173516827035.webp",
+					"lyrics": "/music/lyrics/1386294515.txt"
+				},
+				{
+					"id": "1343016814",
+					"server": "netease",
+					"title": "白猫海賊船",
+					"artist": "日南結里/Yunomi",
+					"album": "未来茶屋 vol.0",
+					"cover": "/music/cover-netease-109951164647211717.webp",
+					"lyrics": "/music/lyrics/1343016814.txt"
+				},
+				{
+					"id": "2062133139",
+					"server": "netease",
+					"title": "Beautiful World",
+					"artist": "宇多田ヒカル",
+					"album": "Anime Movie Hits",
+					"cover": "/music/cover-netease-109951168723125486.webp",
+					"lyrics": "/music/lyrics/2062133139.txt"
+				},
+				{
+					"id": "22785270",
+					"server": "netease",
+					"title": "死奏憐音、玲瓏ノ終",
+					"artist": "nayuta",
+					"album": "Scattered Destiny",
+					"cover": "/music/cover-netease-109951173516206003.webp",
+					"lyrics": "/music/lyrics/22785270.txt"
+				},
+				{
+					"id": "722013",
+					"server": "netease",
+					"title": "緋色月下、狂咲ノ絶 (1st Anniversary Remix)",
+					"artist": "nayuta",
+					"album": "Sacred Factor",
+					"cover": "/music/cover-netease-109951173516210024.webp",
+					"lyrics": "/music/lyrics/722013.txt"
+				},
+				{
+					"id": "2612747239",
+					"server": "netease",
+					"title": "Mystic Light Quest",
+					"artist": "塞壬唱片-MSR/RANASOL/KOTONOHOUSE/Machico",
+					"album": "Mystic Light Quest",
+					"cover": "/music/cover-netease-109951169830039862.webp",
+					"lyrics": "/music/lyrics/2612747239.txt"
+				},
+				{
+					"id": "425280053",
+					"server": "netease",
+					"title": "Shelter",
+					"artist": "Porter Robinson/Madeon",
+					"album": "Shelter",
+					"cover": "/music/cover-netease-109951174298844315.webp",
+					"lyrics": "/music/lyrics/425280053.txt"
+				},
+				{
+					"id": "1913268598",
+					"server": "netease",
+					"title": "限りなく灰色へ (feat. 宵崎奏&朝比奈まふゆ&東雲絵名&暁山瑞希&鏡音リン)",
+					"artist": "すりぃ/25時、ナイトコードで。/鏡音リン",
+					"album": "限りなく灰色へ/アイディスマイル",
+					"cover": "/music/cover-netease-109951166954160727.webp",
+					"lyrics": "/music/lyrics/1913268598.txt"
+				},
+				{
+					"id": "4888328",
+					"server": "netease",
+					"title": "炉心融解",
+					"artist": "iroha(sasaki)/kuma/鏡音リン",
+					"album": "初音ミク-Project DIVA- 2nd NONSTOP MIX COLLECTION",
+					"cover": "/music/cover-netease-6036318836780705.webp",
+					"lyrics": "/music/lyrics/4888328.txt"
+				},
+				{
+					"id": "1369723738",
+					"server": "netease",
+					"title": "勘冴えて悔しいわ",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "今は今で誓いは笑みで",
+					"cover": "/music/cover-netease-109951171178944596.webp",
+					"lyrics": "/music/lyrics/1369723738.txt"
+				},
+				{
+					"id": "435166264",
+					"server": "netease",
+					"title": "Utopiosphere -Platonism-",
+					"artist": "Mili",
+					"album": "Miracle Milk",
+					"cover": "/music/cover-netease-18801648835570109.webp",
+					"lyrics": "/music/lyrics/435166264.txt"
+				},
+				{
+					"id": "1306498257",
+					"server": "netease",
+					"title": "無間嫉妬劇場『666』",
+					"artist": "あやぽんず*/あよ",
+					"album": "ネタミニティ",
+					"cover": "/music/cover-netease-109951173517760112.webp",
+					"lyrics": "/music/lyrics/1306498257.txt"
+				},
+				{
+					"id": "2007052448",
+					"server": "netease",
+					"title": "綺羅キラー (feat. Mori Calliope)",
+					"artist": "ずっと真夜中でいいのに。/森カリオペ",
+					"album": "綺羅キラー",
+					"cover": "/music/cover-netease-109951168150261043.webp",
+					"lyrics": "/music/lyrics/2007052448.txt"
+				},
+				{
+					"id": "1936011826",
+					"server": "netease",
+					"title": "ミラーチューン",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "ミラーチューン",
+					"cover": "/music/cover-netease-109951167258135439.webp",
+					"lyrics": "/music/lyrics/1936011826.txt"
+				},
+				{
+					"id": "22699121",
+					"server": "netease",
+					"title": "ローリンガール",
+					"artist": "wowaka/初音ミク",
+					"album": "SEVEN GIRLS' DISCORD",
+					"cover": "/music/cover-netease-884007348755435.webp",
+					"lyrics": "/music/lyrics/22699121.txt"
+				},
+				{
+					"id": "2077756659",
+					"server": "netease",
+					"title": "ボイドロイド",
+					"artist": "r-906",
+					"album": "ボイドロイド",
+					"cover": "/music/cover-netease-109951168879111474.webp",
+					"lyrics": "/music/lyrics/2077756659.txt"
+				},
+				{
+					"id": "1939575649",
+					"server": "netease",
+					"title": "まにまに",
+					"artist": "r-906/初音ミク",
+					"album": "まにまに",
+					"cover": "/music/cover-netease-109951167314446463.webp",
+					"lyrics": "/music/lyrics/1939575649.txt"
+				},
+				{
+					"id": "1840235144",
+					"server": "netease",
+					"title": "パノプティコン 2021",
+					"artist": "r-906/初音ミク",
+					"album": "in my hands",
+					"cover": "/music/cover-netease-109951165924021606.webp",
+					"lyrics": "/music/lyrics/1840235144.txt"
+				},
+				{
+					"id": "1835122771",
+					"server": "netease",
+					"title": "One Last Kiss",
+					"artist": "Sawako碎花/Sawako碎花",
+					"album": "one last kiss",
+					"cover": "/music/cover-netease-109951168638989071.webp",
+					"lyrics": "/music/lyrics/1835122771.txt"
+				},
+				{
+					"id": "26310273",
+					"server": "netease",
+					"title": "オレンジ",
+					"artist": "トーマ/初音ミク",
+					"album": "アザレアの心臓",
+					"cover": "/music/cover-netease-2524478697429863.webp",
+					"lyrics": "/music/lyrics/26310273.txt"
+				},
+				{
+					"id": "1492827692",
+					"server": "netease",
+					"title": "ラグトレイン",
+					"artist": "稲葉曇/歌愛ユキ",
+					"album": "",
+					"cover": "/music/cover-netease-109951165438848735.webp",
+					"lyrics": "/music/lyrics/1492827692.txt"
+				},
+				{
+					"id": "1849309117",
+					"server": "netease",
+					"title": "ノンブレス・オブリージュ",
+					"artist": "ピノキオピー/初音ミク",
+					"album": "ノンブレス・オブリージュ",
+					"cover": "/music/cover-netease-109951166047813417.webp",
+					"lyrics": "/music/lyrics/1849309117.txt"
+				},
+				{
+					"id": "22635185",
+					"server": "netease",
+					"title": "letter song",
+					"artist": "doriko/初音ミク",
+					"album": "花束~the best of doriko feat.初音ミク~",
+					"cover": "/music/cover-netease-925788790612409.webp",
+					"lyrics": "/music/lyrics/22635185.txt"
+				},
+				{
+					"id": "409926",
+					"server": "netease",
+					"title": "夕日坂",
+					"artist": "doriko/初音ミク",
+					"album": "夕日坂",
+					"cover": "/music/cover-netease-109951165741698823.webp",
+					"lyrics": "/music/lyrics/409926.txt"
+				},
+				{
+					"id": "1873231849",
+					"server": "netease",
+					"title": "秒針を噛む",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "ZUTOMAYO’s Playlist for Mainland China",
+					"cover": "/music/cover-netease-109951171178901742.webp",
+					"lyrics": "/music/lyrics/1873231849.txt"
+				},
+				{
+					"id": "2052933626",
+					"server": "netease",
+					"title": "花一匁",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "花一匁",
+					"cover": "/music/cover-netease-109951168657437538.webp",
+					"lyrics": "/music/lyrics/2052933626.txt"
+				},
+				{
+					"id": "1462389992",
+					"server": "netease",
+					"title": "MILABO",
+					"artist": "ずっと真夜中でいいのに。",
+					"album": "朗らかな皮膚とて不服",
+					"cover": "/music/cover-netease-109951165196319850.webp",
+					"lyrics": "/music/lyrics/1462389992.txt"
+				},
+				{
+					"id": "502455381",
+					"server": "netease",
+					"title": "アンノウン・マザーグース",
+					"artist": "wowaka/初音ミク",
+					"album": "Re:Start",
+					"cover": "/music/cover-netease-109951163014923061.webp",
+					"lyrics": "/music/lyrics/502455381.txt"
+				},
+				{
+					"id": "26440351",
+					"server": "netease",
+					"title": "蜘蛛糸モノポリー",
+					"artist": "sasakure.UK/初音ミク",
+					"album": "トンデモ未来空奏図",
+					"cover": "/music/cover-netease-109951163352158677.webp",
+					"lyrics": "/music/lyrics/26440351.txt"
+				},
+				{
+					"id": "1358895862",
+					"server": "netease",
+					"title": "Harajuku Iyahoi",
+					"artist": "きゃりーぱみゅぱみゅ",
+					"album": "Harajuku Iyahoi",
+					"cover": "/music/cover-netease-109951164000636575.webp",
+					"lyrics": "/music/lyrics/1358895862.txt"
+				},
+				{
+					"id": "833011",
+					"server": "netease",
+					"title": "Zillion Lights",
+					"artist": "めらみぽっぷ",
+					"album": "Poptrick",
+					"cover": "/music/cover-netease-109951164162778048.webp",
+					"lyrics": "/music/lyrics/833011.txt"
+				},
+				{
+					"id": "25704085",
+					"server": "netease",
+					"title": "Magia[quattro]",
+					"artist": "Kalafina",
+					"album": "ひかりふる",
+					"cover": "/music/cover-netease-109951167953913190.webp",
+					"lyrics": "/music/lyrics/25704085.txt"
+				},
+				{
+					"id": "869119",
+					"server": "netease",
+					"title": "華鳥風月 (幻想万華鏡 花の異変の章 OP主題歌)",
+					"artist": "Senya",
+					"album": "華鳥風月 (幻想万華鏡 花の異変の章OP主題歌「華鳥風月」収録)",
+					"cover": "/music/cover-netease-109951173518173060.webp",
+					"lyrics": "/music/lyrics/869119.txt"
+				},
+				{
+					"id": "1350330823",
+					"server": "netease",
+					"title": "マイライフ",
+					"artist": "CY8ER",
+					"album": "デッドボーイ、デッドガール",
+					"cover": "/music/cover-netease-109951164647229281.webp",
+					"lyrics": "/music/lyrics/1350330823.txt"
+				},
+				{
+					"id": "22677436",
+					"server": "netease",
+					"title": "裏表ラバーズ",
+					"artist": "wowaka/初音ミク",
+					"album": "初音ミク 5thバースデーベスト ～impacts～",
+					"cover": "/music/cover-netease-109951169042224695.webp",
+					"lyrics": "/music/lyrics/22677436.txt"
+				},
+				{
+					"id": "692193",
+					"server": "netease",
+					"title": "永夜のパレード",
+					"artist": "JUMA/ケーキ姫☆優海",
+					"album": "幻想遊園郷 ～Fantastic Park～",
+					"cover": "/music/cover-netease-109951163136011717.webp",
+					"lyrics": "/music/lyrics/692193.txt"
+				},
+				{
+					"id": "458231454",
+					"server": "netease",
+					"title": "DAYBREAK FRONTLINE",
+					"artist": "Orangestar/IA",
+					"album": "SEASIDE SOLILOQUIES",
+					"cover": "/music/cover-netease-109951165868174091.webp",
+					"lyrics": "/music/lyrics/458231454.txt"
+				},
+				{
+					"id": "469699517",
+					"server": "netease",
+					"title": "奏穹のラプソディア",
+					"artist": "瑶山百霊",
+					"album": "奏穹のラプソディア",
+					"cover": "/music/cover-netease-109951173517978281.webp",
+					"lyrics": "/music/lyrics/469699517.txt"
+				},
+				{
+					"id": "1309896289",
+					"server": "netease",
+					"title": "In the End",
+					"artist": "Tommee Profitt/Jung Youth/Fleurie",
+					"album": "IN THE END (Cinematic Cover)",
+					"cover": "/music/cover-netease-109951163555229213.webp",
+					"lyrics": "/music/lyrics/1309896289.txt"
+				},
+				{
+					"id": "27548257",
+					"server": "netease",
+					"title": "Wave",
+					"artist": "花たん",
+					"album": "Flower",
+					"cover": "/music/cover-netease-5752644836589495.webp",
+					"lyrics": "/music/lyrics/27548257.txt"
+				},
+				{
+					"id": "27548281",
+					"server": "netease",
+					"title": "歌に形はないけれど",
+					"artist": "花たん",
+					"album": "Flower",
+					"cover": "/music/cover-netease-5752644836589495.webp",
+					"lyrics": "/music/lyrics/27548281.txt"
+				},
+				{
+					"id": "28160278",
+					"server": "netease",
+					"title": "いつもこの場所で [Movie Size]",
+					"artist": "彩音",
+					"album": "劇場版 STEINS;GATE 負荷領域のデジャヴ OST",
+					"cover": "/music/cover-netease-5851600883052075.webp",
+					"lyrics": "/music/lyrics/28160278.txt"
+				}
+			]
+		}
+	]
+}

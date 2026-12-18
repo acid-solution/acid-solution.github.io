@@ -1,0 +1,46 @@
+---
+/**
+ * 歌单页。列表、封面和歌词都是 scripts/fetch-music.mjs 同步进仓库的静态文件，
+ * 只有音频的地址是在点播放的那一刻才向解析服务要的。播放器本身（那个 audio
+ * 元素）在 GlobalPlayer.svelte 里，挂在 Layout 中页面容器的外面，站内跳转时不中断。
+ */
+import MusicPage from "@components/music/MusicPage.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import type { Song } from "@utils/player.svelte.ts";
+
+type Data = {
+	api: string;
+	playlists: { id: string; title: string; url: string; songs: Song[] }[];
+};
+
+// 仓库里还没有数据文件时（第一次同步之前）页面照常构建，只是没有内容。
+// 目前页面展示 PLAYLISTS 里的第一个歌单。
+const dataFiles = import.meta.glob("../data/music.json", { eager: true });
+const data = dataFiles["../data/music.json"] as Data | undefined;
+const playlist = data?.playlists[0];
+---
+
+<MainGridLayout title="歌单" description="我在网易云音乐里喜欢的歌">
+	<div class="card-base px-6 md:px-10 pt-8 pb-8 mb-4">
+		{
+			!playlist || playlist.songs.length === 0 ? (
+				<p class="music-pending">歌单还没有同步进来。</p>
+			) : (
+				<MusicPage
+					client:load
+					api={data!.api}
+					title={playlist.title}
+					href={playlist.url}
+					songs={playlist.songs}
+				/>
+			)
+		}
+	</div>
+</MainGridLayout>
+
+<style>
+	.music-pending {
+		margin: 0;
+		color: var(--btn-content);
+	}
+</style>

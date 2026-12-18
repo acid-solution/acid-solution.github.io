@@ -1,0 +1,97 @@
+name: Sync data
+
+# 拉取 Bangumi 收藏和网易云音乐歌单，写进仓库：src/data/、public/bangumi/、
+# public/music/。有变化就提交；在 main 上时接着重新部署站点。
+#
+# 两个脚本都要等列表全部取到才开始写文件，所以失败的一次不会动上一次的数据。
+# 一个脚本失败不影响另一个的数据照常提交和部署，但这次运行最后会标成失败，
+# 不会被悄悄略过。
+
+on:
+  schedule:
+    - cron: "40 21 * * *" # 每天北京时间 05:40
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      bangumi: ${{ steps.bangumi.outcome }}
+      music: ${{ steps.music.outcome }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false # 由下面的步骤统一安装
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 两个脚本把结果写进步骤摘要，打开这次运行的页面就能看到拉到了什么。
+      # 失败与否留到最后再算，这样一个失败不会拦住另一个。
+      - name: Fetch bangumi data
+        id: bangumi
+        continue-on-error: true
+        run: node scripts/fetch-bangumi.mjs --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Fetch music data
+        id: music
+        continue-on-error: true
+        run: node scripts/fetch-music.mjs --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the data if it changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data public/bangumi public/music
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: sync bangumi and music data"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: sync
+    # 开发分支只同步数据，不部署。同时只部署一次由被调用的工作流自己保证
+    if: needs.sync.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages-deploy.yml
+
+  # 排在部署之后：有脚本失败时，另一个取到的数据照样上线，但这次运行要是红的
+  report:
+    name: Report a failed fetch
+    needs: [sync, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when one of the fetches failed
+        run: |
+          if [ "${{ needs.sync.outputs.bangumi }}" = "failure" ] || [ "${{ needs.sync.outputs.music }}" = "failure" ]; then
+            echo "One of the sync scripts failed. Details are in the summary of the sync job."
+            exit 1
+          fi
