@@ -1,0 +1,122 @@
+/*
+ * Motion for the whole site: easing tokens, the entrance on arrival, the scroll reveal,
+ * the circular theme reveal and the reading progress bar.
+ *
+ * The OS setting "reduce motion" is the master switch. Everything added here is skipped
+ * when it is on, and so is everything in src/utils/motion.ts that drives these styles.
+ */
+
+:root {
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes motion-rise {
+	from {
+		opacity: 0;
+		translate: 0 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/*
+	 * Entrance on arrival. Pure CSS, so it also runs with scripts off.
+	 * Stagger with `--i`; `--rise-delay` shifts the whole group.
+	 */
+	.motion-rise {
+		animation: motion-rise 680ms var(--ease-out-quint) both;
+		animation-delay: calc(var(--rise-delay, 0ms) + var(--i, 0) * 80ms);
+	}
+
+	/*
+	 * Scroll reveal. src/utils/motion.ts marks which elements wait (`pending`) and
+	 * when they rise (`in`). Rising items stagger with `--reveal-i`.
+	 */
+	[data-reveal="pending"] {
+		opacity: 0;
+	}
+
+	[data-reveal="in"] {
+		animation: motion-rise 680ms var(--ease-out-quint) backwards;
+		animation-delay: calc(var(--reveal-delay, 0ms) + var(--reveal-i, 0) * 70ms);
+	}
+}
+
+/*
+ * Theme reveal. The old colours hold still while the new ones spread as a circle from
+ * the clicked button. src/utils/motion.ts sets the class and the circle's centre and
+ * radius, and falls back to an instant switch where View Transitions are missing.
+ */
+html.theme-reveal::view-transition-old(root) {
+	animation: none;
+}
+
+html.theme-reveal::view-transition-new(root) {
+	animation: theme-reveal 560ms var(--ease-in-out-cubic) both;
+}
+
+@keyframes theme-reveal {
+	from {
+		clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
+	}
+
+	to {
+		clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 50%));
+	}
+}
+
+/*
+ * The new state is captured once, so it must not catch Fuwari's colour transitions
+ * halfway: while the class is on, every colour changes in one step.
+ */
+html.theme-reveal,
+html.theme-reveal *,
+html.theme-reveal *::before,
+html.theme-reveal *::after {
+	transition: none !important;
+}
+
+/* Reading progress bar. src/utils/motion.ts only scales the bar, so nothing reflows while scrolling. */
+#reading-progress {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 60;
+	height: 3px;
+	pointer-events: none;
+}
+
+#reading-progress-bar {
+	height: 100%;
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	background: var(--primary);
+}
+
+/* Reduced motion: nothing animates, nothing slides, everything is simply there. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-delay: 0s !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media print {
+	.motion-rise,
+	[data-reveal] {
+		animation: none !important;
+		opacity: 1 !important;
+		translate: none !important;
+	}
+
+	#reading-progress {
+		display: none;
+	}
+}

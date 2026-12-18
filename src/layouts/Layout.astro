@@ -162,6 +162,11 @@ const bannerOffset =
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 
+		<!-- Reading progress bar, filled by src/utils/motion.ts on post pages. It sits outside the
+		     page's own containers on purpose: those are transformed while they animate, which
+		     would anchor a fixed element to them instead of to the viewport. -->
+		<div id="reading-progress" hidden aria-hidden="true"><div id="reading-progress-bar"></div></div>
+
 		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
 	</body>
@@ -572,4 +577,12 @@ if (window.swup) {
 } else {
 	document.addEventListener("swup:enable", setup)
 }
+</script>
+
+<script>
+	// Scroll reveal and reading progress bar. The module stays loaded across swup
+	// navigations and picks up each new page from swup's page:view hook.
+	import { initMotion } from "../utils/motion";
+
+	initMotion();
 </script>

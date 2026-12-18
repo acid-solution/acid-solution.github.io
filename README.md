@@ -70,10 +70,11 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 - 评论用的是 giscus，组件是 `src/components/Comments.astro`。评论按**页面标题**关联，所以 `src/layouts/Layout.astro` 里标题的分隔符要保持 ` | `。
 - 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
 
-## 三处和上游模板不同的地方
+## 四处和上游模板不同的地方
 
-这个主题有三处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
+这个主题有四处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
 
 1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
 2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。
 3. 中文里紧贴标点的加粗和删除线，靠 `astro.config.mjs` 里的两个插件：`remark-cjk-friendly` 和 `remark-cjk-friendly-gfm-strikethrough`。按 CommonMark 的规则，`**` 内侧是标点、外侧是汉字时不算闭合，`**名词（English）**说明` 会原样显示出星号（旧站用的 kramdown 没有这条限制，迁移时有一篇文章的 11 处加粗因此失效）。这两个插件放宽了这一条，只影响中文、日文、韩文。它们要挂在纯 JavaScript 的解析器上，而 Astro 6.4 起默认改用 Rust 实现（Sätteri），升级到那个版本后要继续使用 `@astrojs/markdown-remark`，否则加粗会失效但不报错。`scripts/check-build.mjs` 发现正文里残留 `**` 时会给出提醒。
+4. 动效集中在 `src/styles/motion.css` 和 `src/utils/motion.ts`，上游模板没有这两个文件。它们负责：切换主题时新颜色从被点的按钮扩散成一个圆（用浏览器的 View Transitions，不支持时直接切换）、首页标题和最新卡片依次入场、首页各分栏和归档列表滚动到时浮现、文章页顶部的阅读进度条。总开关是系统的“减少动态效果”，开着时这些一律不播放。参与入场的元素靠标记：首页 `src/pages/index.astro` 里首屏的用 `.motion-rise`，首屏以下的用 `data-reveal`；归档列表 `src/components/ArchivePanel.svelte` 的每一行带 `data-reveal`。进度条 `#reading-progress` 放在 `src/layouts/Layout.astro` 的页面容器外面，因为容器做动画时带 transform，会把 `position: fixed` 的元素锚在容器里。

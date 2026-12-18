@@ -52,15 +52,21 @@ const sections = homeSections
 ---
 
 <MainGridLayout description={siteConfig.description}>
+<!--
+    Motion, see src/styles/motion.css and src/utils/motion.ts:
+    - The hero, the "latest" heading and its two cards are always on the first screen, so
+      they take the CSS entrance (`.motion-rise`) in turn.
+    - The category sections carry `data-reveal`: what is below the fold rises on scrolling.
+-->
 <div class="card-base px-6 md:px-10 pt-8 pb-6 mb-4">
 	<div class="home-dashboard">
-		<header class="home-hero">
+		<header class="home-hero motion-rise">
 			<p class="home-kicker">ACID SOLUTION</p>
 			<h1>{siteConfig.title}</h1>
 		</header>
 
 		<section class="home-block" aria-labelledby="latest-posts-heading">
-			<div class="home-section-heading">
+			<div class="home-section-heading motion-rise" style="--i: 1">
 				<div>
 					<p class="home-section-kicker">LATEST</p>
 					<h2 id="latest-posts-heading">最新文章</h2>
@@ -69,8 +75,8 @@ const sections = homeSections
 			</div>
 
 			<div class="home-latest-grid">
-				{latestPosts.map((post) => (
-					<a class="home-latest-card" href={getPostUrlBySlug(post.slug)}>
+				{latestPosts.map((post, index) => (
+					<a class="home-latest-card motion-rise" href={getPostUrlBySlug(post.slug)} style={`--i: ${index + 2}`}>
 						<div class="home-card-meta">
 							<span>{post.data.category}</span>
 							<time datetime={formatDateToYYYYMMDD(post.data.published)}>{fullDate(post.data.published)}</time>
@@ -85,7 +91,7 @@ const sections = homeSections
 
 		{sections.map((section) => (
 			<section class="home-block home-category" aria-labelledby={`section-${section.index + 1}-heading`}>
-				<div class="home-section-heading">
+				<div class="home-section-heading" data-reveal>
 					<div>
 						<p class="home-section-kicker">SECTION {String(section.index + 1).padStart(2, "0")}</p>
 						<h2 id={`section-${section.index + 1}-heading`}>{section.name}</h2>
@@ -95,7 +101,7 @@ const sections = homeSections
 
 				<ul class="home-post-list">
 					{section.posts.map((post) => (
-						<li>
+						<li data-reveal>
 							<a href={getPostUrlBySlug(post.slug)}>
 								<span class="home-list-main">
 									<strong>{post.data.title}</strong>
@@ -122,6 +128,8 @@ const sections = homeSections
 		--home-text-muted: color-mix(in oklab, var(--btn-content) 62%, transparent);
 		--home-accent-soft: color-mix(in oklab, var(--btn-content) 12%, transparent);
 		--home-accent-line: color-mix(in oklab, var(--btn-content) 42%);
+		/* The card itself fades in first (Fuwari's own entrance); the items inside start after that. */
+		--rise-delay: 120ms;
 
 		width: 100%;
 		padding-bottom: 1.5rem;

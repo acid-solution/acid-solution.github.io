@@ -3,6 +3,7 @@ import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants.ts";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
+import { revealTheme } from "@utils/motion.ts";
 import {
 	applyThemeToDocument,
 	getStoredTheme,
@@ -36,19 +37,29 @@ onMount(() => {
 	};
 });
 
-function switchScheme(newMode: LIGHT_DARK_MODE) {
+function switchScheme(newMode: LIGHT_DARK_MODE, origin?: Element) {
 	mode = newMode;
-	setTheme(newMode);
+	const dark =
+		newMode === DARK_MODE ||
+		(newMode === AUTO_MODE &&
+			window.matchMedia("(prefers-color-scheme: dark)").matches);
+	if (dark === document.documentElement.classList.contains("dark")) {
+		setTheme(newMode); // Same colours either way, so there is nothing to reveal
+		return;
+	}
+	revealTheme(() => setTheme(newMode), origin);
 }
 
-function toggleScheme() {
+function toggleScheme(
+	event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement },
+) {
 	let i = 0;
 	for (; i < seq.length; i++) {
 		if (seq[i] === mode) {
 			break;
 		}
 	}
-	switchScheme(seq[(i + 1) % seq.length]);
+	switchScheme(seq[(i + 1) % seq.length], event.currentTarget);
 }
 
 function showPanel() {
@@ -80,21 +91,21 @@ function hidePanel() {
         <div class="card-base float-panel p-2">
             <button class="flex transition whitespace-nowrap items-center !justify-start w-full btn-plain scale-animation rounded-lg h-9 px-3 font-medium active:scale-95 mb-0.5"
                     class:current-theme-btn={mode === LIGHT_MODE}
-                    onclick={() => switchScheme(LIGHT_MODE)}
+                    onclick={(event) => switchScheme(LIGHT_MODE, event.currentTarget)}
             >
                 <Icon icon="material-symbols:wb-sunny-outline-rounded" class="text-[1.25rem] mr-3"></Icon>
                 {i18n(I18nKey.lightMode)}
             </button>
             <button class="flex transition whitespace-nowrap items-center !justify-start w-full btn-plain scale-animation rounded-lg h-9 px-3 font-medium active:scale-95 mb-0.5"
                     class:current-theme-btn={mode === DARK_MODE}
-                    onclick={() => switchScheme(DARK_MODE)}
+                    onclick={(event) => switchScheme(DARK_MODE, event.currentTarget)}
             >
                 <Icon icon="material-symbols:dark-mode-outline-rounded" class="text-[1.25rem] mr-3"></Icon>
                 {i18n(I18nKey.darkMode)}
             </button>
             <button class="flex transition whitespace-nowrap items-center !justify-start w-full btn-plain scale-animation rounded-lg h-9 px-3 font-medium active:scale-95"
                     class:current-theme-btn={mode === AUTO_MODE}
-                    onclick={() => switchScheme(AUTO_MODE)}
+                    onclick={(event) => switchScheme(AUTO_MODE, event.currentTarget)}
             >
                 <Icon icon="material-symbols:radio-button-partial-outline" class="text-[1.25rem] mr-3"></Icon>
                 {i18n(I18nKey.systemMode)}

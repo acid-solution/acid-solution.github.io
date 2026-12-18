@@ -87,10 +87,14 @@ onMount(async () => {
 });
 </script>
 
+<!--
+    Rows carry `data-reveal`: the list is rendered here in the browser, so the first screen
+    rises as it arrives and the rest rises on scrolling (src/utils/motion.ts).
+-->
 <div class="card-base px-8 py-6">
     {#each groups as group}
         <div>
-            <div class="flex flex-row w-full items-center h-[3.75rem]">
+            <div class="flex flex-row w-full items-center h-[3.75rem]" data-reveal>
                 <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75">
                     {group.year}
                 </div>
@@ -110,6 +114,7 @@ onMount(async () => {
                         href={getPostUrlBySlug(post.slug)}
                         aria-label={post.data.title}
                         class="group btn-plain !block h-10 w-full rounded-lg hover:text-[initial]"
+                        data-reveal
                 >
                     <div class="flex flex-row justify-start items-center h-full">
                         <!-- date -->
