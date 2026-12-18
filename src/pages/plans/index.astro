@@ -1,0 +1,24 @@
+---
+/**
+ * 最近计划：只显示最新的一期。往期各在自己的地址下，见 [id].astro。
+ */
+import PlanPanel from "@components/plans/PlanPanel.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getPlans } from "@utils/plans.ts";
+
+const plans = await getPlans();
+const current = plans[0];
+---
+
+<MainGridLayout title="最近计划" description="我这一阵子真正在推的几件事">
+	<div class="card-base px-6 md:px-10 pt-8 pb-8 mb-4">
+		{current ? <PlanPanel plan={current} plans={plans} /> : <p class="plans-pending">还没有写过计划。</p>}
+	</div>
+</MainGridLayout>
+
+<style>
+	.plans-pending {
+		margin: 0;
+		color: var(--btn-content);
+	}
+</style>

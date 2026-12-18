@@ -46,7 +46,10 @@ function proseOfPost(html) {
 const sources = readdirSync(POSTS_SOURCE, { recursive: true, encoding: "utf8" })
 	.filter((file) => file.endsWith(".md") || file.endsWith(".mdx"))
 	.map((file) => file.split(/[\\/]/).join("/"));
-const expected = sources.filter((file) => !/^draft:\s*true\s*$/m.test(readFileSync(join(POSTS_SOURCE, file), "utf8")));
+const expected = sources.filter(
+	(file) =>
+		!/^draft:\s*true\s*$/m.test(readFileSync(join(POSTS_SOURCE, file), "utf8")),
+);
 
 // A post's address is its file name without the extension, lower-cased by Astro,
 // unless the front matter pins a `slug` (optionally followed by a comment).
@@ -65,13 +68,18 @@ const pages = existsSync(join(DIST, "posts"))
 	: [];
 
 for (const route of expectedRoutes) {
-	if (!pages.includes(route) || !existsSync(join(DIST, "posts", route, "index.html"))) {
+	if (
+		!pages.includes(route) ||
+		!existsSync(join(DIST, "posts", route, "index.html"))
+	) {
 		problems.push(`missing page: /posts/${route}/`);
 	}
 }
 for (const page of pages) {
 	if (!expectedRoutes.has(page)) {
-		problems.push(`unexpected page (no source post, or a draft was published): /posts/${page}/`);
+		problems.push(
+			`unexpected page (no source post, or a draft was published): /posts/${page}/`,
+		);
 	}
 }
 
@@ -79,12 +87,9 @@ for (const page of pages) {
 for (const page of pages) {
 	const html = readFileSync(join(DIST, "posts", page, "index.html"), "utf8");
 	if (!hasRenderedContent(html, "markdown-content", 'id="comment-section"')) {
-		problems.push(`/posts/${page}/: the post body is empty (the Markdown did not render)`);
-	}
-}
-if (existsSync(join(DIST, "about", "index.html"))) {
-	if (!hasRenderedContent(readFileSync(join(DIST, "about", "index.html"), "utf8"), "custom-md", "</div>")) {
-		problems.push("/about/: the page body is empty (the Markdown did not render)");
+		problems.push(
+			`/posts/${page}/: the post body is empty (the Markdown did not render)`,
+		);
 	}
 }
 
@@ -92,16 +97,29 @@ if (existsSync(join(DIST, "about", "index.html"))) {
 // minor, and a post may show the markers on purpose when it teaches Markdown,
 // so this is a warning rather than a failure.
 for (const page of pages) {
-	const prose = proseOfPost(readFileSync(join(DIST, "posts", page, "index.html"), "utf8"));
+	const prose = proseOfPost(
+		readFileSync(join(DIST, "posts", page, "index.html"), "utf8"),
+	);
 	const at = prose.indexOf("**");
 	if (at !== -1) {
-		const around = prose.slice(Math.max(0, at - 12), at + 16).trim().replaceAll("\n", " ");
-		warnings.push(`/posts/${page}/: a paragraph still shows ** (bold that did not take effect?): …${around}…`);
+		const around = prose
+			.slice(Math.max(0, at - 12), at + 16)
+			.trim()
+			.replaceAll("\n", " ");
+		warnings.push(
+			`/posts/${page}/: a paragraph still shows ** (bold that did not take effect?): …${around}…`,
+		);
 	}
 }
 
 // 3. The site-wide pages must exist.
-for (const route of ["index.html", "about/index.html", "archive/index.html", "rss.xml", "sitemap-index.xml"]) {
+for (const route of [
+	"index.html",
+	"plans/index.html",
+	"archive/index.html",
+	"rss.xml",
+	"sitemap-index.xml",
+]) {
 	if (!existsSync(join(DIST, route))) {
 		problems.push(`missing: ${route}`);
 	}
@@ -122,4 +140,4 @@ if (warnings.length > 0) {
 	}
 }
 
-console.log(`[check-build] OK: ${pages.length} post pages and the about page, all with content.`);
+console.log(`[check-build] OK: ${pages.length} post pages, all with content.`);

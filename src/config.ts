@@ -59,7 +59,11 @@ export const navBarConfig: NavBarConfig = {
 			name: "歌单",
 			url: "/music/",
 		},
-		LinkPreset.About,
+		{
+			// 内容在 src/content/plans/，一期一个文件
+			name: "最近计划",
+			url: "/plans/",
+		},
 		{
 			name: "GitHub",
 			url: "https://github.com/acid-solution", // 站内链接不要带 base 路径，会自动补上

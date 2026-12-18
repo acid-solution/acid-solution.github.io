@@ -1,0 +1,32 @@
+---
+/**
+ * 往期计划，一期一页。最新一期只在 /plans/，所以不在这些页面里。
+ */
+import PlanPanel from "@components/plans/PlanPanel.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getPlans, keyOf, type Plan } from "@utils/plans.ts";
+
+export async function getStaticPaths() {
+	const plans = await getPlans();
+	return plans.slice(1).map((plan) => ({
+		params: { id: keyOf(plan) },
+		props: { plan, plans },
+	}));
+}
+
+interface Props {
+	plan: Plan;
+	plans: Plan[];
+}
+
+const { plan, plans } = Astro.props;
+---
+
+<MainGridLayout
+	title={`${plan.data.period}的计划`}
+	description={`${plan.data.period}在推的几件事（往期）`}
+>
+	<div class="card-base px-6 md:px-10 pt-8 pb-8 mb-4">
+		<PlanPanel plan={plan} plans={plans} />
+	</div>
+</MainGridLayout>

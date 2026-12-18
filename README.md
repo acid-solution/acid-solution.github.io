@@ -70,11 +70,12 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 - 评论用的是 giscus，组件是 `src/components/Comments.astro`。评论按**页面标题**关联，所以 `src/layouts/Layout.astro` 里标题的分隔符要保持 ` | `。
 - 追番页显示的是 Bangumi 上 `1175001` 这个账号的动画收藏，每天自动同步一次。要换账号，改 `scripts/fetch-bangumi.mjs` 顶部的 `USER`。
 - 歌单页显示的是网易云音乐歌单 `867609124`，同样每天自动同步。要换歌单，改 `scripts/fetch-music.mjs` 顶部的 `PLAYLISTS`；换播放时用的解析服务，改同一个文件里的 `METING_API`，然后重新同步一次。
+- “最近计划”页（`/plans/`）的内容在 `src/content/plans/`，一个文件是一期，大约每月新建一个；写法和新开一期的方法写在 `2026-12.md` 开头的注释里。
 - 部署在 `.github/workflows/pages-deploy.yml`，仓库的 Pages 设置需要是“GitHub Actions”。
 
-## 六处和上游模板不同的地方
+## 七处和上游模板不同的地方
 
-这个主题有六处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
+这个主题有七处和上游模板不同，升级 Fuwari 或 Astro 时留意不要被覆盖：
 
 1. `scripts/astro.mjs` 是 Astro 命令的入口。Astro 5.13 自带的启动文件在 Node 22.23 上会报 `ERR_REQUIRE_CYCLE_MODULE`，直接加载它内部的 CLI 模块可以绕开，不需要改依赖或 Node 版本。`package.json` 里的命令都走这个文件。
 2. 样式通过 `src/styles/global.css` 显式引入。上游模板的样式是靠一个“匹配项目里所有文件”的 glob 被顺带引入的，每个文件各自编译，构建会随机失败在“`link` 类不存在”上。现在它们合并成一个编译单元，`scripts/check-build.mjs` 还会在构建后确认每篇文章都有正文：Astro 5.13 遇到渲染失败的文章时不会让构建失败，而是发布一篇空文章。
@@ -82,3 +83,4 @@ VS Code 里对应的任务是“Start dev server”“Build site”“Check late
 4. 动效集中在 `src/styles/motion.css` 和 `src/utils/motion.ts`，上游模板没有这两个文件。它们负责：切换主题时新颜色从被点的按钮扩散成一个圆（用浏览器的 View Transitions，不支持时直接切换）、首页标题和最新卡片依次入场、首页各分栏和归档列表滚动到时浮现、文章页顶部的阅读进度条。总开关是系统的“减少动态效果”，开着时这些一律不播放。参与入场的元素靠标记：首页 `src/pages/index.astro` 里首屏的用 `.motion-rise`，首屏以下的用 `data-reveal`；归档列表 `src/components/ArchivePanel.svelte` 的每一行带 `data-reveal`。进度条 `#reading-progress` 放在 `src/layouts/Layout.astro` 的页面容器外面，因为容器做动画时带 transform，会把 `position: fixed` 的元素锚在容器里。
 5. 追番页（`src/pages/bangumi.astro`）、歌单页（`src/pages/music.astro`）和它们的同步工作流，上游没有。访客的浏览器不会去连 bgm.tv：这个域名和它的图片服务器在国内部分网络下不通，所以数据和封面都先存进仓库。`.github/workflows/data-sync.yml` 每天北京时间 05:40 运行 `scripts/fetch-bangumi.mjs`（收藏列表写进 `src/data/bangumi.json`，封面缩小后放进 `public/bangumi/`）和 `scripts/fetch-music.mjs`（网易云音乐歌单写进 `src/data/music.json`，封面放进 `public/music/`，歌词放进 `public/music/lyrics/`）；有变化就提交并重新部署，也可以在 Actions 页面手动运行。两个脚本都要等列表全部取到才开始写文件，失败的一次不会动上一次的数据。追番每个标签最多保存 100 部（搁置、抛弃各 50 部），超出时页面上会注明。
 6. 播放器（`src/components/music/GlobalPlayer.svelte`、`src/components/music/MusicPage.svelte`，状态在 `src/utils/player.svelte.ts`），上游没有。整站只有一个 `<audio>` 元素，挂在 `src/layouts/Layout.astro` 里页面容器的外面，所以站内跳转时歌不会断：在歌单页以外的页面，它是右下角的悬浮播放器；在歌单页里，歌曲信息和滚动歌词由页面自己显示。歌曲列表、封面和歌词都是仓库里的静态文件，只有音频的地址不保存：解析服务给出的链接几个小时后就失效，所以每次播放时才向它要。因此播放依赖 `scripts/fetch-music.mjs` 里的 `METING_API` 在线；连续三首取不到就停下并给出提示。
+7. 上游的“关于”页去掉了，换成“最近计划”页（`/plans/`，内容在 `src/content/plans/`，卡片在 `src/components/plans/PlanPanel.astro`）。一期一个文件：文件名是这一期的地址（`2026-12.md` 对应 `/plans/2026-12/`），也决定先后，排在最后的那个文件显示在 `/plans/`，其余各在自己的地址下，页面上可以切换。期内改当前文件就行；大约每月新建一个文件作为下一期，把没做完的接着写，旧文件原样留作往期。升级时不要把导航里的“关于”加回来：`src/constants/link-presets.ts` 里的 `LinkPreset.About` 仍然指向已经不存在的 `/about/`。

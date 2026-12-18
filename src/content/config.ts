@@ -19,10 +19,26 @@ const postsCollection = defineCollection({
 		nextSlug: z.string().default(""),
 	}),
 });
-const specCollection = defineCollection({
-	schema: z.object({}),
+
+// One file per stretch of time, see src/content/plans/. What a file is named decides
+// its address and its place in the order; the fields only say what to show.
+const planItem = z.object({
+	title: z.string(),
+	note: z.string().optional(),
 });
+
+const plansCollection = defineCollection({
+	schema: z.object({
+		period: z.string(),
+		updated: z.date(),
+		summary: z.string().optional(),
+		doing: z.array(planItem).default([]),
+		next: z.array(planItem).default([]),
+		done: z.array(planItem).default([]),
+	}),
+});
+
 export const collections = {
 	posts: postsCollection,
-	spec: specCollection,
+	plans: plansCollection,
 };
