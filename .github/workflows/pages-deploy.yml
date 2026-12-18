@@ -6,6 +6,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # 追番数据同步完成后由那个工作流调用，见 bangumi-sync.yml
+  workflow_call:
 
 permissions:
   contents: read

@@ -14,6 +14,7 @@
 *.png binary
 *.jpg binary
 *.ico binary
+*.webp binary
 
 # Keep source files as LF on every platform. Biome reports CRLF as a formatting
 # error, so without this a Windows checkout (core.autocrlf=true) fails locally

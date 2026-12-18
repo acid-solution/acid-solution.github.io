@@ -1,0 +1,75 @@
+name: Sync bangumi
+
+# 拉取 Bangumi 收藏，写进 src/data/bangumi.json 和 public/bangumi/。有变化就提交；
+# 在 main 上时接着重新部署站点。脚本要等所有请求都成功才开始写文件，所以失败的一次
+# 不会动上一次的数据。
+on:
+  schedule:
+    - cron: "40 21 * * *" # 每天北京时间 05:40
+  workflow_dispatch:
+  # 开发期间用：这两个文件有改动时自动跑一次
+  push:
+    branches: [ bangumi ]
+    paths:
+      - ".github/workflows/bangumi-sync.yml"
+      - "scripts/fetch-bangumi.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bangumi-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false # 由下面的步骤统一安装
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 脚本把结果写进步骤摘要，打开这次运行的页面就能看到拉到了什么
+      - name: Fetch bangumi data
+        run: node scripts/fetch-bangumi.mjs --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the data if it changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/bangumi.json public/bangumi
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: sync bangumi data"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: sync
+    # 开发分支只同步数据，不部署。同时只部署一次由被调用的工作流自己保证
+    if: needs.sync.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages-deploy.yml
