@@ -75,7 +75,7 @@ export const navBarConfig: NavBarConfig = {
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/acid.jpg", // 相对 /src 目录；以 '/' 开头时相对 /public 目录
 	name: "acid",
-	bio: siteConfig.description,
+	bio: "记录生活，记录思考", // 侧栏个人卡片里名字下面那句。给搜索引擎看的站点描述是上面那个 description
 	links: [
 		{
 			name: "GitHub",
