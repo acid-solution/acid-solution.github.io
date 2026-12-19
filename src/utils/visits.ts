@@ -1,92 +1,79 @@
-/**
- * The number of visits to the site, shown under the links of the profile card.
- *
- * The number comes from 不蒜子 (busuanzi.ibruce.info), a free public counter that many
- * static blogs use. It adds up visits per site, told apart by the origin in the Referer
- * header, and answers each request with the total. Every request counts as one visit, so
- * one is made for each full page load and one for each in-site navigation. Only the
- * site's origin is sent, never the address of the page.
- *
- * The service answers JSONP and allows no cross-origin requests, hence the script element.
- * Nothing of the service runs on this page. When it cannot be reached, the count stays
- * as it was on that page, or hidden if it never arrived.
- */
+// Send only a fixed path to GoatCounter. Never load JavaScript from the service.
+const site = import.meta.env.PUBLIC_GOATCOUNTER_SITE?.trim().toLowerCase() || "acidsolution.goatcounter.com";
+const origin = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.goatcounter\.com$/.test(site)
+	? `https://${site}`
+	: "";
+const baselineText = import.meta.env.PUBLIC_VISITS_BASELINE?.trim() ?? "";
+const baseline = /^\d+$/.test(baselineText) && Number.isSafeInteger(Number(baselineText))
+	? Number(baselineText)
+	: null;
 
-// The site uses swup for client-side navigation. Its global type is wrong,
-// so describe the little bit that is used here.
-type SwupLike = { hooks: { on: (name: string, handler: () => void) => void } };
-const getSwup = () => (window as unknown as { swup?: SwupLike }).swup;
-
-/** Run `handler` after swup has swapped in a new page. swup enables itself asynchronously. */
-function onPageView(handler: () => void): void {
-	if (getSwup()) {
-		getSwup()?.hooks.on("page:view", handler);
-	} else {
-		document.addEventListener("swup:enable", () =>
-			getSwup()?.hooks.on("page:view", handler),
-		);
-	}
+function parseCount(payload: unknown): number | null {
+	if (!payload || typeof payload !== "object" || !("count" in payload)) return null;
+	const value = payload.count;
+	// The public counter formats thousands with separators.
+	if (
+		typeof value !== "string" ||
+		!/^\d+$|^\d{1,3}(?:[, .\u00a0\u202f]\d{3})+$/.test(value)
+	) return null;
+	const count = Number(value.replace(/\D/g, ""));
+	return Number.isSafeInteger(count) ? count : null;
 }
 
-const ENDPOINT = "https://busuanzi.ibruce.info/busuanzi?jsonpCallback=";
-const ANSWER_TIMEOUT = 8000;
-const RETRY_DELAY = 4000;
-
 export function initVisits(): void {
+	// Preview builds and copies of the site must not increment production traffic.
+	if (location.origin !== new URL(import.meta.env.SITE).origin) return;
 	const line = document.querySelector<HTMLElement>("[data-visits]");
 	const value = line?.querySelector<HTMLElement>("[data-visits-value]");
-	if (!line || !value) return;
-
-	// Astro inlines this script into the page, and swup runs inline scripts again after
-	// every page visit. The card it lives in stays in the page, so a mark on it keeps the
-	// counting from being set up a second time: without it every visit would add a listener.
-	if (line.dataset.visitsReady) return;
+	const label = line?.querySelector<HTMLElement>("[data-visits-label]");
+	if (!line || !value || !label || !origin || line.dataset.visitsReady) return;
 	line.dataset.visitsReady = "true";
 
-	let askedAgain = false;
-	let retryTimer = 0;
+	let highest = -1;
+	let nextReadAt = 0;
+
+	const show = (count: number, historicalOnly = false) => {
+		if (!Number.isSafeInteger(count) || count < highest) return;
+		highest = count;
+		label.textContent = historicalOnly
+			? "历史访问量"
+			: baseline === null ? "换用新计数器后已访问" : "本站已被访问";
+		value.textContent = count.toLocaleString("zh-CN");
+		line.hidden = false;
+	};
+	if (baseline !== null) show(baseline, true);
+
+	const read = async () => {
+		if (Date.now() < nextReadAt) return;
+		nextReadAt = Date.now() + 60_000;
+		try {
+			const response = await fetch(`${origin}/counter/TOTAL.json`, {
+				credentials: "omit",
+				referrerPolicy: "no-referrer",
+				redirect: "error",
+				signal: AbortSignal.timeout(8000),
+			});
+			if (!response.ok) return;
+			const count = parseCount(await response.json());
+			if (count !== null) show((baseline ?? 0) + count);
+		} catch {
+			// Keep the last verified number when the counter is offline or blocked.
+		}
+	};
 
 	const count = () => {
-		// The visitor moved on before the second attempt was due; that page counts on its own.
-		window.clearTimeout(retryTimer);
-
-		// The callback's name is part of the address, so it has to be new every time,
-		// or a cached answer would call a function that no longer exists.
-		const name = `SiteVisits_${Math.random().toString(36).slice(2)}`;
-		const callbacks = window as unknown as Record<string, unknown>;
-		let answered = false;
-		callbacks[name] = (answer: { site_pv?: number }) => {
-			answered = true;
-			if (typeof answer?.site_pv !== "number") return;
-			value.textContent = answer.site_pv.toLocaleString("zh-CN");
-			line.hidden = false;
-		};
-
-		const script = document.createElement("script");
-		// Whether it answered, failed or stayed out too long: the element and the callback
-		// are of no further use.
-		let timer = 0;
-		const done = (failed: boolean) => {
-			window.clearTimeout(timer);
-			script.remove();
-			delete callbacks[name];
-			// A request that failed has not been counted, and a visitor whose first request
-			// fails would see no count at all. So while nothing has been shown yet, ask once more.
-			if (failed && !answered && line.hidden && !askedAgain) {
-				askedAgain = true;
-				retryTimer = window.setTimeout(count, RETRY_DELAY);
-			}
-		};
-		script.addEventListener("load", () => done(!answered));
-		script.addEventListener("error", () => done(true));
-		timer = window.setTimeout(() => done(true), ANSWER_TIMEOUT);
-
-		script.async = true;
-		script.referrerPolicy = "origin";
-		script.src = `${ENDPOINT}${name}`;
-		document.head.append(script);
+		// A GET to the 1×1 tracking pixel. We don't use the response or send cookies.
+		void fetch(`${origin}/count?p=%2F&rnd=${Math.random().toString(36).slice(2)}`, {
+			mode: "no-cors",
+			credentials: "omit",
+			referrerPolicy: "no-referrer",
+			redirect: "error",
+			keepalive: true,
+		}).catch(() => {});
+		void read();
 	};
 
 	count();
-	onPageView(count);
+	// @swup/astro emits this after each client-side navigation.
+	document.addEventListener("astro:page-load", count);
 }
