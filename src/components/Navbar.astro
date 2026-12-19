@@ -91,11 +91,12 @@ function loadButtonScript() {
     }
 
     let menuBtn = document.getElementById("nav-menu-switch");
-    if (menuBtn) {
-        menuBtn.onclick = function () {
-            let menuPanel = document.getElementById("nav-menu-panel");
-            if (menuPanel) {
-                menuPanel.classList.toggle("float-panel-closed");
+    let menuPanel = document.getElementById("nav-menu-panel");
+    if (menuBtn && menuPanel) {
+        menuBtn.onclick = () => menuPanel.classList.toggle("float-panel-closed");
+        menuPanel.onclick = (event) => {
+            if (event.target instanceof Element && event.target.closest("a")) {
+                menuPanel.classList.add("float-panel-closed");
             }
         };
     }
