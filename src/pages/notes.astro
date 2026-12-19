@@ -1,0 +1,130 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { loadNotes, type Note } from "@utils/notes";
+
+const notes = loadNotes(import.meta.glob<string>("../data/notes/*.md", {
+	eager: true,
+	import: "default",
+	query: "?raw",
+}));
+const months = new Map<string, Note[]>();
+for (const note of notes) {
+	const group = months.get(note.month) ?? [];
+	group.push(note);
+	months.set(note.month, group);
+}
+const monthLabel = (month: string) =>
+	`${month.slice(0, 4)} 年 ${Number(month.slice(5))} 月`;
+const hourLabel = (hour: string) =>
+	`${Number(hour.slice(5, 7))} 月 ${Number(hour.slice(8, 10))} 日 ${hour.slice(11)} 时`;
+---
+
+<MainGridLayout title="随记" description="记下一两句想法、发现和日常。">
+	<section class="card-base px-6 md:px-10 pt-8 pb-8 mb-4 notes" aria-labelledby="notes-title">
+		<header class="notes-header">
+			<p class="notes-kicker">QUICK NOTES</p>
+			<h1 id="notes-title">随记</h1>
+			<p>想留住的事，写一两句就好。</p>
+		</header>
+		{months.size === 0 ? (
+			<p class="notes-empty">第一条随记还没写。</p>
+		) : (
+			<div class="notes-feed">
+				<p class="notes-zone">时间均为北京时间</p>
+				{[...months].map(([month, entries]) => (
+					<section aria-labelledby={`notes-${month}`}>
+						<h2 id={`notes-${month}`}>{monthLabel(month)}</h2>
+						<ol class="notes-list">
+							{entries.map((note) => (
+								<li>
+									<time datetime={`${note.hour}:00:00+08:00`}>{hourLabel(note.hour)}</time>
+									<p class="notes-text">{note.text}</p>
+								</li>
+							))}
+						</ol>
+					</section>
+				))}
+			</div>
+		)}
+	</section>
+</MainGridLayout>
+
+<style>
+	.notes {
+		--notes-muted: color-mix(in oklab, var(--btn-content) 70%, transparent);
+		color: var(--btn-content);
+	}
+	.notes-header {
+		padding-bottom: 1.35rem;
+		border-bottom: 1px solid var(--line-divider);
+	}
+	.notes-header h1 {
+		margin: 0 0 0.55rem;
+		font-size: clamp(2.1rem, 5vw, 3rem);
+		font-weight: 750;
+		letter-spacing: -0.045em;
+		line-height: 1.1;
+	}
+	.notes-header p, .notes-empty, .notes-zone {
+		color: var(--notes-muted);
+	}
+	.notes-header .notes-kicker {
+		margin-bottom: 0.5rem;
+		color: var(--primary);
+		font-size: 0.74rem;
+		font-weight: 750;
+		letter-spacing: 0.14em;
+	}
+	.notes-empty {
+		margin-top: 1.3rem;
+		padding: 1.1rem 1.25rem;
+		border: 1px dashed var(--line-divider);
+		border-radius: 0.9rem;
+	}
+	.notes-zone {
+		margin: 0.95rem 0 1.45rem;
+		font-size: 0.78rem;
+	}
+	.notes-feed section + section {
+		margin-top: 1.6rem;
+	}
+	.notes-feed h2 {
+		margin-bottom: 0.75rem;
+		font-weight: 700;
+	}
+	.notes-list {
+		margin: 0 0 0 0.3rem;
+		padding-left: 1.05rem;
+		border-left: 1px solid var(--line-divider);
+		list-style: none;
+	}
+	.notes-list li {
+		position: relative;
+		padding-bottom: 1.2rem;
+	}
+	.notes-list li:last-child {
+		padding-bottom: 0.15rem;
+	}
+	.notes-list li::before {
+		position: absolute;
+		top: 0.48rem;
+		left: calc(-1.05rem - 0.26rem);
+		width: 0.46rem;
+		height: 0.46rem;
+		border-radius: 50%;
+		background: var(--primary);
+		content: "";
+	}
+	.notes-list time {
+		color: var(--notes-muted);
+		font-size: 0.82rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.notes-text {
+		margin-top: 0.24rem;
+		max-width: 56ch;
+		line-height: 1.75;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+</style>
