@@ -2,11 +2,13 @@
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { loadNotes, type Note } from "@utils/notes";
 
-const notes = loadNotes(import.meta.glob<string>("../data/notes/*.md", {
-	eager: true,
-	import: "default",
-	query: "?raw",
-}));
+const notes = loadNotes(
+	import.meta.glob<string>("../data/notes/*.md", {
+		eager: true,
+		import: "default",
+		query: "?raw",
+	}),
+);
 const months = new Map<string, Note[]>();
 for (const note of notes) {
 	const group = months.get(note.month) ?? [];
