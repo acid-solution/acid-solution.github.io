@@ -1,0 +1,9 @@
+name = "acid-blog-visits"
+main = "worker.mjs"
+compatibility_date = "2025-05-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "acid-blog-visits"
+# Replace with the ID of the D1 database owned by this site's maintainer.
+database_id = "00000000-0000-0000-0000-000000000000"
