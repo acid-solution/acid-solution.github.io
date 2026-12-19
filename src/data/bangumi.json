@@ -6,9 +6,9 @@
 		"avatar": "/bangumi/avatar.webp"
 	},
 	"counts": {
-		"doing": 11,
-		"wish": 37,
-		"watched": 207,
+		"doing": 7,
+		"wish": 38,
+		"watched": 210,
 		"onhold": 4,
 		"dropped": 5
 	},
@@ -22,7 +22,7 @@
 			"rate": 0,
 			"progress": 11,
 			"episodes": 12,
-			"score": 6.7,
+			"score": 6.6,
 			"updated": "2026-12-12T12:05:06+08:00",
 			"cover": {
 				"src": "/bangumi/622288.webp",
@@ -56,7 +56,7 @@
 			"rate": 8,
 			"progress": 9,
 			"episodes": 12,
-			"score": 7.8,
+			"score": 7.9,
 			"updated": "2026-12-06T19:58:51+08:00",
 			"cover": {
 				"src": "/bangumi/554779.webp",
@@ -133,67 +133,16 @@
 			}
 		},
 		{
-			"id": 373247,
-			"status": 3,
-			"title": "无职转生 第二季 ～到了异世界就拿出真本事～",
-			"original": "無職転生Ⅱ ～異世界行ったら本気だす～",
-			"date": "2023-07-02",
-			"rate": 8,
-			"progress": 0,
-			"episodes": 13,
-			"score": 7.3,
-			"updated": "2025-12-30T18:33:48+08:00",
-			"cover": {
-				"src": "/bangumi/373247.webp",
-				"width": 320,
-				"height": 451
-			}
-		},
-		{
-			"id": 325585,
-			"status": 3,
-			"title": "无职转生～到了异世界就拿出真本事～ 第2部分",
-			"original": "無職転生 ～異世界行ったら本気だす～ 第2クール",
-			"date": "2021-10-03",
-			"rate": 8,
-			"progress": 6,
-			"episodes": 12,
-			"score": 8.3,
-			"updated": "2025-12-30T18:33:25+08:00",
-			"cover": {
-				"src": "/bangumi/325585.webp",
-				"width": 320,
-				"height": 455
-			}
-		},
-		{
-			"id": 430699,
-			"status": 3,
-			"title": "金牌得主",
-			"original": "メダリスト",
-			"date": "2025-01-04",
-			"rate": 0,
-			"progress": 0,
-			"episodes": 13,
-			"score": 8,
-			"updated": "2025-12-15T19:05:24+08:00",
-			"cover": {
-				"src": "/bangumi/430699.webp",
-				"width": 320,
-				"height": 454
-			}
-		},
-		{
 			"id": 508958,
-			"status": 3,
+			"status": 1,
 			"title": "绝妙舞步",
 			"original": "ワンダンス",
 			"date": "2025-10-08",
 			"rate": 0,
 			"progress": 1,
 			"episodes": 12,
-			"score": 6.1,
-			"updated": "2025-11-22T19:07:45+08:00",
+			"score": 6.2,
+			"updated": "2026-12-18T18:46:23+08:00",
 			"cover": {
 				"src": "/bangumi/508958.webp",
 				"width": 320,
@@ -830,6 +779,57 @@
 			}
 		},
 		{
+			"id": 430699,
+			"status": 2,
+			"title": "金牌得主",
+			"original": "メダリスト",
+			"date": "2025-01-04",
+			"rate": 9,
+			"progress": 0,
+			"episodes": 13,
+			"score": 8,
+			"updated": "2026-12-18T18:46:35+08:00",
+			"cover": {
+				"src": "/bangumi/430699.webp",
+				"width": 320,
+				"height": 454
+			}
+		},
+		{
+			"id": 373247,
+			"status": 2,
+			"title": "无职转生 第二季 ～到了异世界就拿出真本事～",
+			"original": "無職転生Ⅱ ～異世界行ったら本気だす～",
+			"date": "2023-07-02",
+			"rate": 8,
+			"progress": 0,
+			"episodes": 13,
+			"score": 7.3,
+			"updated": "2026-12-18T18:46:27+08:00",
+			"cover": {
+				"src": "/bangumi/373247.webp",
+				"width": 320,
+				"height": 451
+			}
+		},
+		{
+			"id": 325585,
+			"status": 2,
+			"title": "无职转生～到了异世界就拿出真本事～ 第2部分",
+			"original": "無職転生 ～異世界行ったら本気だす～ 第2クール",
+			"date": "2021-10-03",
+			"rate": 8,
+			"progress": 12,
+			"episodes": 12,
+			"score": 8.3,
+			"updated": "2026-12-18T18:46:12+08:00",
+			"cover": {
+				"src": "/bangumi/325585.webp",
+				"width": 320,
+				"height": 455
+			}
+		},
+		{
 			"id": 395378,
 			"status": 2,
 			"title": "迷宫饭",
@@ -1025,7 +1025,7 @@
 			"rate": 9,
 			"progress": 12,
 			"episodes": 12,
-			"score": 8,
+			"score": 8.1,
 			"updated": "2026-10-01T15:52:09+08:00",
 			"cover": {
 				"src": "/bangumi/545917.webp",
@@ -2476,56 +2476,6 @@
 				"src": "/bangumi/249637.webp",
 				"width": 320,
 				"height": 457
-			}
-		},
-		{
-			"id": 126173,
-			"status": 2,
-			"title": "ReLIFE",
-			"date": "2016-07-01",
-			"rate": 7,
-			"progress": 0,
-			"episodes": 13,
-			"score": 7.7,
-			"updated": "2026-06-15T23:27:03+08:00",
-			"cover": {
-				"src": "/bangumi/126173.webp",
-				"width": 320,
-				"height": 456
-			}
-		},
-		{
-			"id": 277954,
-			"status": 2,
-			"title": "我的青春恋爱物语果然有问题 完",
-			"original": "やはり俺の青春ラブコメはまちがっている。完",
-			"date": "2020-07-09",
-			"rate": 7,
-			"progress": 0,
-			"episodes": 12,
-			"score": 6.7,
-			"updated": "2026-06-15T23:26:56+08:00",
-			"cover": {
-				"src": "/bangumi/277954.webp",
-				"width": 320,
-				"height": 447
-			}
-		},
-		{
-			"id": 114685,
-			"status": 2,
-			"title": "可塑性记忆",
-			"original": "プラスティック・メモリーズ",
-			"date": "2015-04-04",
-			"rate": 7,
-			"progress": 0,
-			"episodes": 13,
-			"score": 7,
-			"updated": "2026-06-15T23:26:31+08:00",
-			"cover": {
-				"src": "/bangumi/114685.webp",
-				"width": 320,
-				"height": 452
 			}
 		},
 		{
