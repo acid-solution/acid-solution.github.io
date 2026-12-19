@@ -1,5 +1,6 @@
 <script lang="ts">
 import PlayerIcon from "@components/music/PlayerIcon.svelte";
+import VolumeControl from "@components/music/VolumeControl.svelte";
 import { activeLine, type LyricLine, parseLyrics } from "@utils/lyrics.ts";
 import { motionEnabled } from "@utils/motion.ts";
 import {
@@ -165,6 +166,7 @@ function hold() {
 					<PlayerIcon name="next" />
 				</button>
 			</div>
+			<VolumeControl />
 			{#if player.notice}
 				<p class="now-notice" role="status">{player.notice}</p>
 			{/if}

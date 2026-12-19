@@ -1,5 +1,6 @@
 <script lang="ts">
 import PlayerIcon from "@components/music/PlayerIcon.svelte";
+import VolumeControl from "@components/music/VolumeControl.svelte";
 import {
 	attachAudio,
 	current,
@@ -103,6 +104,7 @@ function disarm() {
 				<PlayerIcon name="next" />
 			</button>
 		</div>
+		<div class="mini-volume"><VolumeControl /></div>
 		<span class="mini-bar" style:transform={`scaleX(${progress})`}></span>
 	</aside>
 {/if}
@@ -151,7 +153,8 @@ function disarm() {
 		z-index: 40;
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 0.1rem 0.75rem;
+		flex-wrap: wrap;
 		width: min(21rem, calc(100vw - 2rem));
 		padding: 0.5rem 0.6rem 0.5rem 0.5rem;
 		overflow: hidden;
@@ -256,6 +259,10 @@ function disarm() {
 		opacity: 0.9;
 	}
 
+	.mini-volume {
+		flex: 0 0 100%;
+	}
+
 	.mini-bar {
 		position: absolute;
 		bottom: 0;
@@ -270,7 +277,7 @@ function disarm() {
 	/* The player is fixed, so it covers whatever ends the page. The footer gets room
 	   instead of the body: the body's padding is lost to the custom scrollbar. */
 	:global(body:has(.music-mini)) :global(#main-grid .footer) {
-		padding-bottom: 3.5rem;
+		padding-bottom: 5rem;
 	}
 
 	@media (max-width: 767px) {
@@ -282,7 +289,7 @@ function disarm() {
 		}
 
 		:global(body:has(.music-mini)) :global(#main-grid .footer) {
-			padding-bottom: 5rem;
+			padding-bottom: 6rem;
 		}
 	}
 </style>

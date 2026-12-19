@@ -1,3 +1,5 @@
+import { untrack } from "svelte";
+
 /**
  * The site's one music player, shared by the playlist page (MusicPage.svelte) and the
  * floating player (GlobalPlayer.svelte).
@@ -36,6 +38,8 @@ export const player = $state({
 	playing: false,
 	time: 0,
 	duration: 0,
+	volume: 1,
+	volumeSupported: true,
 	/** The current song could not be loaded. */
 	failed: false,
 	/** A short-lived message about the last failure, shown by both players. */
@@ -45,6 +49,41 @@ export const player = $state({
 });
 
 let audio: HTMLAudioElement | null = null;
+let volumeRestored = false;
+const VOLUME_KEY = "music-player-volume";
+
+export function setVolume(volume: number) {
+	if (!Number.isFinite(volume) || !player.volumeSupported) return;
+	player.volume = Math.min(1, Math.max(0, volume));
+	if (audio) audio.volume = player.volume;
+	try {
+		localStorage.setItem(VOLUME_KEY, String(player.volume));
+	} catch {
+		// Playback and volume control still work when storage is blocked.
+	}
+}
+
+function attachVolume(element: HTMLAudioElement) {
+	// Some mobile browsers leave output volume under system control.
+	const probe = new Audio();
+	probe.volume = 0.5;
+	player.volumeSupported = probe.volume === 0.5;
+	if (!player.volumeSupported) return;
+
+	if (!volumeRestored) {
+		volumeRestored = true;
+		try {
+			const stored = localStorage.getItem(VOLUME_KEY);
+			const value = stored === null ? 1 : Number(stored);
+			if (Number.isFinite(value) && value >= 0 && value <= 1) {
+				player.volume = value;
+			}
+		} catch {
+			// Keep the default volume.
+		}
+	}
+	element.volume = player.volume;
+}
 
 export const current = (): Song | null =>
 	player.index >= 0 ? (player.queue[player.index] ?? null) : null;
@@ -56,6 +95,7 @@ export const sourceOf = (song: Song) =>
 /** Give the player the element to play on. Called by GlobalPlayer.svelte. */
 export function attachAudio(element: HTMLAudioElement | undefined) {
 	audio = element ?? null;
+	if (element) untrack(() => attachVolume(element));
 	// A song may have been chosen before the element was there.
 	if (audio && player.index >= 0 && !audio.getAttribute("src")) {
 		load(player.playing);
