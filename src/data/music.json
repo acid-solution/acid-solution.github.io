@@ -7,6 +7,15 @@
 			"url": "https://music.163.com/playlist?id=867609124",
 			"songs": [
 				{
+					"id": "2078221338",
+					"server": "netease",
+					"title": "ナイロンの糸 (Kuniyuki Takahashi Long Dub Version)",
+					"artist": "サカナクション",
+					"album": "月の幻 ～ Remix works ～",
+					"cover": "/music/cover-netease-109951170539465899.webp",
+					"lyrics": "/music/lyrics/2078221338.txt"
+				},
+				{
 					"id": "548556505",
 					"server": "netease",
 					"title": "アルクアラウンド",
