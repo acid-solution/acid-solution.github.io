@@ -1,6 +1,6 @@
 ---
 /**
- * 一期计划的卡片：进行中 / 待完成 / 已完成 三组，每条是一张轻量卡片。
+ * 每月方向与文字进展，不使用任务状态或进度百分比。
  * 有往期时，标题下面列出各期的入口。
  */
 import { formatPlanDate, keyOf, type Plan } from "@utils/plans.ts";
@@ -20,16 +20,12 @@ const current = keyOf(plan) === keyOf(latest);
 const hrefOf = (entry: Plan) =>
 	keyOf(entry) === keyOf(latest) ? "/plans/" : `/plans/${keyOf(entry)}/`;
 
-const GROUPS = [
-	{ key: "doing", label: "进行中" },
-	{ key: "next", label: "待完成" },
-	{ key: "done", label: "已完成" },
-] as const;
-
-const count = GROUPS.reduce(
-	(sum, group) => sum + plan.data[group.key].length,
-	0,
-);
+// Older monthly files remain readable without showing their task-status groups.
+const directions = plan.data.directions ?? [
+	...plan.data.doing.map((item) => ({ title: item.title, progress: item.note, nextStep: undefined })),
+	...plan.data.done.map((item) => ({ title: item.title, progress: item.note, nextStep: undefined })),
+	...plan.data.next.map((item) => ({ title: item.title, progress: undefined, nextStep: item.note })),
+];
 ---
 
 <section class="plans" aria-label={current ? "每月计划" : `${period}的计划`}>
@@ -41,12 +37,6 @@ const count = GROUPS.reduce(
 			<span>更新于 {formatPlanDate(updated)}</span>
 		</p>
 		{summary && <p class="plans-summary">{summary}</p>}
-		{count > 0 && (
-			<div class="plans-progress">
-				<span>已完成 {plan.data.done.length} / {count}</span>
-				<progress aria-label="本月计划完成进度" value={plan.data.done.length} max={count}></progress>
-			</div>
-		)}
 	</header>
 
 	{plans.length > 1 && (
@@ -64,44 +54,29 @@ const count = GROUPS.reduce(
 		</nav>
 	)}
 
-	{
-		count === 0 ? (
-			<p class="plans-empty">这个月还没有写计划。</p>
-		) : (
-			<div class="plans-groups">
-				{GROUPS.map((group) => {
-					const items = plan.data[group.key];
-					return (
-						items.length > 0 && (
-							<section class="plans-group" aria-label={group.label}>
-								<h2 class="plans-group-heading">
-									{group.label}
-									<span class="plans-count">{items.length}</span>
-								</h2>
-								<ul class="plans-items">
-									{items.map((item) => (
-										<li class="plan" data-state={group.key} data-reveal>
-											<span class="plan-mark" aria-hidden="true">
-												{group.key === "done" && (
-													<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-														<path d="M3 8.5l3.2 3.2L13 5" />
-													</svg>
-												)}
-											</span>
-											<div class="plan-text">
-												<p class="plan-title">{item.title}</p>
-												{item.note && <p class="plan-note">{item.note}</p>}
-											</div>
-										</li>
-									))}
-								</ul>
-							</section>
-						)
-					);
-				})}
-			</div>
-		)
-	}
+	{directions.length === 0 ? (
+		<p class="plans-empty">这个月还没有记录方向。</p>
+	) : (
+		<div class="directions">
+			{directions.map((item) => (
+				<article class="direction" data-reveal>
+					<h2 class="direction-title">{item.title}</h2>
+					{item.progress && (
+						<div class="direction-section">
+							<h3>目前进展</h3>
+							<p>{item.progress}</p>
+						</div>
+					)}
+					{item.nextStep && (
+						<div class="direction-section">
+							<h3>接下来</h3>
+							<p>{item.nextStep}</p>
+						</div>
+					)}
+				</article>
+			))}
+		</div>
+	)}
 </section>
 
 <style>
@@ -154,10 +129,8 @@ const count = GROUPS.reduce(
 		color: var(--text);
 		font-size: 1rem;
 		line-height: 1.7;
+		white-space: pre-wrap;
 	}
-
-	.plans-progress { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.85rem; font-size: 0.85rem; color: var(--muted); }
-	.plans-progress progress { flex: 1; height: 0.6rem; accent-color: var(--primary); }
 
 	/* One pill per period, the same look as the tabs of the bangumi page. */
 	.plans-periods {
@@ -201,108 +174,44 @@ const count = GROUPS.reduce(
 		color: var(--primary);
 	}
 
-	.plans-group + .plans-group {
-		margin-top: 1.9rem;
-	}
 
-	.plans-group-heading {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
-		margin: 0 0 0.75rem;
-		color: var(--muted);
-		font-size: 0.78rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-	}
-
-	.plans-count {
-		font-weight: 500;
-		letter-spacing: 0;
-		opacity: 0.8;
-	}
-
-	.plans-items {
+	.directions {
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		gap: 1.25rem;
 	}
 
-	/* What is being worked on sits on a tint; what is finished is outlined and quieter. */
-	.plan {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.8rem;
-		padding: 0.85rem 1rem;
-		border: 1px solid transparent;
-		border-radius: 0.9rem;
-		background: var(--btn-regular-bg);
+	.direction {
+		padding: 1.15rem 0 1rem 1.2rem;
+		border-left: 2px solid var(--primary);
+		border-bottom: 1px solid var(--line-divider);
 	}
 
-	.plan[data-state="done"] {
-		border-color: var(--line-divider);
-		border-style: dashed;
-		background: none;
-	}
-
-	.plan-mark {
-		display: grid;
-		place-items: center;
-		flex: none;
-		width: 1.1rem;
-		height: 1.1rem;
-		margin-top: 0.22rem;
-	}
-
-	/* A filled dot for what is going on, a ring for what is lined up, a tick for what is done. */
-	.plan[data-state="doing"] .plan-mark::before,
-	.plan[data-state="next"] .plan-mark::before {
-		content: "";
-		width: 0.65rem;
-		height: 0.65rem;
-		border-radius: 50%;
-	}
-
-	.plan[data-state="doing"] .plan-mark::before {
-		background: var(--primary);
-		box-shadow: 0 0 0 0.25rem
-			color-mix(in oklab, var(--primary) 18%, transparent);
-	}
-
-	.plan[data-state="next"] .plan-mark::before {
-		border: 2px solid color-mix(in oklab, var(--primary) 75%, transparent);
-	}
-
-	.plan-mark svg {
-		width: 1.1rem;
-		height: 1.1rem;
-	}
-
-	.plan[data-state="done"] .plan-mark {
-		color: var(--primary);
-	}
-
-	.plan-title {
-		margin: 0;
+	.direction-title {
+		margin: 0 0 0.8rem;
 		color: var(--text);
-		font-size: 0.98rem;
+		font-size: 1.18rem;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	.direction-section + .direction-section {
+		margin-top: 0.9rem;
+	}
+
+	.direction-section h3 {
+		margin: 0 0 0.3rem;
+		font-size: 0.8rem;
+		color: var(--muted);
 		font-weight: 600;
-		line-height: 1.5;
 	}
 
-	.plan[data-state="done"] .plan-title {
-		color: var(--muted);
-		font-weight: 500;
-	}
-
-	.plan-note {
-		margin: 0.15rem 0 0;
-		color: var(--muted);
-		font-size: 0.84rem;
-		line-height: 1.6;
+	.direction-section p {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.8;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 
 	.plans-empty {
