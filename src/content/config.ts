@@ -31,6 +31,7 @@ const planDirection = z.object({
 	title: z.string(),
 	progress: z.string().optional(),
 	nextStep: z.string().optional(),
+	review: z.string().optional(),
 });
 
 const plansCollection = defineCollection({
@@ -38,6 +39,7 @@ const plansCollection = defineCollection({
 		period: z.string(),
 		updated: z.date(),
 		summary: z.string().optional(),
+		review: z.string().optional(),
 		directions: z.array(planDirection).optional(),
 		doing: z.array(planItem).default([]),
 		next: z.array(planItem).default([]),

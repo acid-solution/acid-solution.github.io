@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { plan, plans } = Astro.props;
-const { period, updated, summary } = plan.data;
+const { period, updated, summary, review } = plan.data;
 
 // 最新的一期显示在 /plans/，其余各在自己的地址下。
 const latest = plans[0];
@@ -21,23 +21,32 @@ const hrefOf = (entry: Plan) =>
 	keyOf(entry) === keyOf(latest) ? "/plans/" : `/plans/${keyOf(entry)}/`;
 
 // Older monthly files remain readable without showing their task-status groups.
-const directions = plan.data.directions ?? [
-	...plan.data.doing.map((item) => ({
-		title: item.title,
-		progress: item.note,
-		nextStep: undefined,
-	})),
-	...plan.data.done.map((item) => ({
-		title: item.title,
-		progress: item.note,
-		nextStep: undefined,
-	})),
-	...plan.data.next.map((item) => ({
-		title: item.title,
-		progress: undefined,
-		nextStep: item.note,
-	})),
-];
+const directions = (
+	plan.data.directions ?? [
+		...plan.data.doing.map((item) => ({
+			title: item.title,
+			progress: item.note,
+			nextStep: undefined,
+			review: undefined,
+		})),
+		...plan.data.done.map((item) => ({
+			title: item.title,
+			progress: item.note,
+			nextStep: undefined,
+			review: undefined,
+		})),
+		...plan.data.next.map((item) => ({
+			title: item.title,
+			progress: undefined,
+			nextStep: item.note,
+			review: undefined,
+		})),
+	]
+).map((item) => ({
+	title: item.title,
+	text: [item.progress, item.nextStep].filter(Boolean).join("\n\n"),
+	review: item.review,
+}));
 ---
 
 <section class="plans" aria-label={current ? "每月计划" : `${period}的计划`}>
@@ -73,21 +82,26 @@ const directions = plan.data.directions ?? [
 			{directions.map((item) => (
 				<article class="direction" data-reveal>
 					<h2 class="direction-title">{item.title}</h2>
-					{item.progress && (
+					{item.text && (
 						<div class="direction-section">
-							<h3>目前进展</h3>
-							<p>{item.progress}</p>
+							<p>{item.text}</p>
 						</div>
 					)}
-					{item.nextStep && (
-						<div class="direction-section">
-							<h3>接下来</h3>
-							<p>{item.nextStep}</p>
+					{item.review && (
+						<div class="direction-review">
+							<h3>月末自评</h3>
+							<p>{item.review}</p>
 						</div>
 					)}
 				</article>
 			))}
 		</div>
+	)}
+	{review && (
+		<section class="month-review" aria-label="月末总评" data-reveal>
+			<h2>月末总评</h2>
+			<p>{review}</p>
+		</section>
 	)}
 </section>
 
@@ -207,18 +221,53 @@ const directions = plan.data.directions ?? [
 		line-height: 1.4;
 	}
 
-	.direction-section + .direction-section {
-		margin-top: 0.9rem;
-	}
-
-	.direction-section h3 {
-		margin: 0 0 0.3rem;
-		font-size: 0.8rem;
-		color: var(--muted);
-		font-weight: 600;
-	}
 
 	.direction-section p {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.8;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.direction-review {
+		margin-top: 1rem;
+		padding: 0.8rem 1rem;
+		border-radius: 0.65rem;
+		background: color-mix(in oklab, var(--primary) 6%, transparent);
+	}
+
+	.direction-review h3 {
+		margin: 0 0 0.4rem;
+		font-size: 0.83rem;
+		font-weight: 650;
+		color: var(--primary);
+	}
+
+	.direction-review p {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.8;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.month-review {
+		margin-top: 2rem;
+		padding: 1.2rem 1.3rem;
+		border: 1px solid var(--line-divider);
+		border-radius: 0.9rem;
+		background: color-mix(in oklab, var(--primary) 6%, transparent);
+	}
+
+	.month-review h2 {
+		margin: 0 0 0.65rem;
+		color: var(--primary);
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.month-review p {
 		margin: 0;
 		font-size: 0.95rem;
 		line-height: 1.8;
