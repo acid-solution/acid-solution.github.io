@@ -22,9 +22,21 @@ const hrefOf = (entry: Plan) =>
 
 // Older monthly files remain readable without showing their task-status groups.
 const directions = plan.data.directions ?? [
-	...plan.data.doing.map((item) => ({ title: item.title, progress: item.note, nextStep: undefined })),
-	...plan.data.done.map((item) => ({ title: item.title, progress: item.note, nextStep: undefined })),
-	...plan.data.next.map((item) => ({ title: item.title, progress: undefined, nextStep: item.note })),
+	...plan.data.doing.map((item) => ({
+		title: item.title,
+		progress: item.note,
+		nextStep: undefined,
+	})),
+	...plan.data.done.map((item) => ({
+		title: item.title,
+		progress: item.note,
+		nextStep: undefined,
+	})),
+	...plan.data.next.map((item) => ({
+		title: item.title,
+		progress: undefined,
+		nextStep: item.note,
+	})),
 ];
 ---
 
