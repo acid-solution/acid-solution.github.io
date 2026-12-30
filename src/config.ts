@@ -62,7 +62,7 @@ export const navBarConfig: NavBarConfig = {
 		},
 		{
 			// 内容在 src/content/plans/，一期一个文件
-			name: "最近计划",
+			name: "每月计划",
 			url: "/plans/",
 		},
 		{

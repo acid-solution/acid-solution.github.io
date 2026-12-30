@@ -1,6 +1,6 @@
 ---
 /**
- * 一期计划的卡片：进行中 / 排期中 / 刚完成 三组，每条是一张轻量卡片。
+ * 一期计划的卡片：进行中 / 待完成 / 已完成 三组，每条是一张轻量卡片。
  * 有往期时，标题下面列出各期的入口。
  */
 import { formatPlanDate, keyOf, type Plan } from "@utils/plans.ts";
@@ -22,8 +22,8 @@ const hrefOf = (entry: Plan) =>
 
 const GROUPS = [
 	{ key: "doing", label: "进行中" },
-	{ key: "next", label: "排期中" },
-	{ key: "done", label: "刚完成" },
+	{ key: "next", label: "待完成" },
+	{ key: "done", label: "已完成" },
 ] as const;
 
 const count = GROUPS.reduce(
@@ -32,27 +32,33 @@ const count = GROUPS.reduce(
 );
 ---
 
-<section class="plans" aria-label={current ? "最近计划" : `${period}的计划`}>
+<section class="plans" aria-label={current ? "每月计划" : `${period}的计划`}>
 	<header class="plans-header">
-		<p class="plans-kicker">{current ? "NOW" : "往期"}</p>
-		<h1>{current ? "最近计划" : period}</h1>
+		<p class="plans-kicker">{current ? "MONTHLY" : "往期"}</p>
+		<h1>{current ? "每月计划" : period}</h1>
 		<p class="plans-sub">
 			{current && <span>{period}</span>}
 			<span>更新于 {formatPlanDate(updated)}</span>
 		</p>
 		{summary && <p class="plans-summary">{summary}</p>}
+		{count > 0 && (
+			<div class="plans-progress">
+				<span>已完成 {plan.data.done.length} / {count}</span>
+				<progress aria-label="本月计划完成进度" value={plan.data.done.length} max={count}></progress>
+			</div>
+		)}
 	</header>
 
 	{plans.length > 1 && (
-		<nav class="plans-periods" aria-label="各期计划">
-			<span class="plans-periods-label">各期</span>
+		<nav class="plans-periods" aria-label="各月计划">
+			<span class="plans-periods-label">月份</span>
 			{plans.map((entry) => (
 				<a
 					class:list={["plans-period", { active: keyOf(entry) === keyOf(plan) }]}
 					href={hrefOf(entry)}
 					aria-current={keyOf(entry) === keyOf(plan) ? "page" : undefined}
 				>
-					{keyOf(entry) === keyOf(latest) ? "最新" : entry.data.period}
+					{entry.data.period}
 				</a>
 			))}
 		</nav>
@@ -60,7 +66,7 @@ const count = GROUPS.reduce(
 
 	{
 		count === 0 ? (
-			<p class="plans-empty">这一期还没有写计划。</p>
+			<p class="plans-empty">这个月还没有写计划。</p>
 		) : (
 			<div class="plans-groups">
 				{GROUPS.map((group) => {
@@ -149,6 +155,9 @@ const count = GROUPS.reduce(
 		font-size: 1rem;
 		line-height: 1.7;
 	}
+
+	.plans-progress { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.85rem; font-size: 0.85rem; color: var(--muted); }
+	.plans-progress progress { flex: 1; height: 0.6rem; accent-color: var(--primary); }
 
 	/* One pill per period, the same look as the tabs of the bangumi page. */
 	.plans-periods {
