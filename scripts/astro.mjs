@@ -23,6 +23,11 @@ if (isBuild) {
 	process.argv.push("--force");
 }
 
+// Every deployment (including data-only rebuilds) has one version shared by
+// the static HTML and the version endpoint. Set it before Astro/Vite starts.
+const { randomUUID } = await import("node:crypto");
+process.env.PUBLIC_SITE_VERSION ??= randomUUID();
+
 const { cli } = await import("../node_modules/astro/dist/cli/index.js");
 
 await cli(process.argv);

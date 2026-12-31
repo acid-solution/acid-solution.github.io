@@ -110,6 +110,7 @@ const bannerOffset =
 
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="site-version" content={import.meta.env.PUBLIC_SITE_VERSION || "development"} />
 		{favicons.map(favicon => (
 			<link rel={favicon.rel ?? "icon"}
 				  href={favicon.src.startsWith('/') ? url(favicon.src) : favicon.src}
@@ -591,4 +592,10 @@ if (window.swup) {
 	import { initMotion } from "../utils/motion";
 
 	initMotion();
+</script>
+
+<script>
+	import { initSiteVersion } from "../utils/site-version";
+
+	initSiteVersion();
 </script>

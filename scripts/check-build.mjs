@@ -125,6 +125,34 @@ for (const route of [
 	}
 }
 
+// 4. The version marker and every rendered HTML page must identify the
+// same build. Otherwise cache invalidation could repeatedly reload stale pages.
+try {
+	const { version } = JSON.parse(
+		readFileSync(join(DIST, "version.json"), "utf8"),
+	);
+	if (
+		typeof version !== "string" ||
+		!/^[a-zA-Z0-9_-]{1,100}$/.test(version) ||
+		version === "development"
+	) {
+		problems.push("invalid deployment version");
+	} else {
+		for (const file of readdirSync(DIST, {
+			recursive: true,
+			encoding: "utf8",
+		})) {
+			if (!file.endsWith(".html") || file.startsWith("pagefind/")) continue;
+			const html = readFileSync(join(DIST, file), "utf8");
+			if (!html.includes(`name="site-version" content="${version}"`)) {
+				problems.push(`deployment version mismatch: ${file}`);
+			}
+		}
+	}
+} catch (error) {
+	problems.push(`missing or invalid version.json: ${error.message}`);
+}
+
 if (problems.length > 0) {
 	console.error("\n[check-build] The build output is broken:");
 	for (const problem of problems) {
