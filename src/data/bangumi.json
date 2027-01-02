@@ -8,11 +8,28 @@
 	"counts": {
 		"doing": 6,
 		"wish": 38,
-		"watched": 211,
+		"watched": 212,
 		"onhold": 4,
 		"dropped": 5
 	},
 	"items": [
+		{
+			"id": 718694,
+			"status": 3,
+			"title": "魂环",
+			"original": "スピリットサークル",
+			"date": "2026-12-27",
+			"rate": 0,
+			"progress": 0,
+			"episodes": 18,
+			"score": 7.3,
+			"updated": "2027-01-02T00:47:16+08:00",
+			"cover": {
+				"src": "/bangumi/718694.webp",
+				"width": 320,
+				"height": 452
+			}
+		},
 		{
 			"id": 554779,
 			"status": 3,
@@ -20,31 +37,14 @@
 			"original": "生徒会にも穴はある！",
 			"date": "2026-10-03",
 			"rate": 8,
-			"progress": 11,
+			"progress": 12,
 			"episodes": 12,
 			"score": 7.8,
-			"updated": "2026-12-22T23:04:35+08:00",
+			"updated": "2027-01-01T18:47:57+08:00",
 			"cover": {
 				"src": "/bangumi/554779.webp",
 				"width": 320,
 				"height": 456
-			}
-		},
-		{
-			"id": 665390,
-			"status": 3,
-			"title": "冰之城墙 第二季",
-			"original": "氷の城壁 第2期",
-			"date": "2026-10-01",
-			"rate": 8,
-			"progress": 12,
-			"episodes": 13,
-			"score": 7.4,
-			"updated": "2026-12-19T12:37:30+08:00",
-			"cover": {
-				"src": "/bangumi/665390.webp",
-				"width": 320,
-				"height": 448
 			}
 		},
 		{
@@ -759,6 +759,23 @@
 				"src": "/bangumi/147068.webp",
 				"width": 320,
 				"height": 457
+			}
+		},
+		{
+			"id": 665390,
+			"status": 2,
+			"title": "冰之城墙 第二季",
+			"original": "氷の城壁 第2期",
+			"date": "2026-10-01",
+			"rate": 8,
+			"progress": 13,
+			"episodes": 13,
+			"score": 7.4,
+			"updated": "2027-01-01T11:57:49+08:00",
+			"cover": {
+				"src": "/bangumi/665390.webp",
+				"width": 320,
+				"height": 448
 			}
 		},
 		{
@@ -2445,23 +2462,6 @@
 			}
 		},
 		{
-			"id": 2463,
-			"status": 2,
-			"title": "无头骑士异闻录",
-			"original": "デュラララ!!",
-			"date": "2010-01-07",
-			"rate": 8,
-			"progress": 0,
-			"episodes": 26,
-			"score": 7.9,
-			"updated": "2026-06-15T23:27:16+08:00",
-			"cover": {
-				"src": "/bangumi/2463.webp",
-				"width": 320,
-				"height": 452
-			}
-		},
-		{
 			"id": 321885,
 			"status": 4,
 			"title": "链锯人",
@@ -2555,7 +2555,7 @@
 			"rate": 0,
 			"progress": 1,
 			"episodes": 13,
-			"score": 6.6,
+			"score": 6.5,
 			"updated": "2026-09-09T19:13:40+08:00",
 			"cover": {
 				"src": "/bangumi/541285.webp",
